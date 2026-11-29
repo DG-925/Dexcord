@@ -126,7 +126,7 @@ async function runUpdateCheck() {
             await update();
             if (Settings.autoUpdateNotification) {
                 notify({
-                    title: "Vencord has been updated!",
+                    title: "Vencord Pro has been updated!",
                     body: "Click here to restart",
                     onClick: relaunch
                 });

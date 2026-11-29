@@ -10,9 +10,9 @@ on:
             - scripts/build/**
             - package.json
             - pnpm-lock.yaml
+    workflow_dispatch:
 env:
     FORCE_COLOR: true
-    plugins_changed: false
 permissions:
     contents: write
 
@@ -36,61 +36,24 @@ jobs:
             - name: Install dependencies
               run: pnpm install --frozen-lockfile
 
-            - name: Build web
-              run: pnpm buildWebStandalone
-
+            # The updater and "view source" links read this, so builds always point at this repo
             - name: Build
               run: pnpm build --standalone
-
-            - name: Generate plugin list
-              run: pnpm generatePluginJson dist/plugins.json dist/plugin-readmes.json
+              env:
+                  VENCORD_REMOTE: ${{ github.repository }}
 
             - name: Clean up obsolete files
-              run: |
-                  rm -rf dist/*-unpacked dist/vendor Vencord.user.css vencordDesktopRenderer.css vencordDesktopRenderer.css.map
+              run: rm -rf dist/*-unpacked dist/vendor dist/*.map
 
-            - name: Get some values needed for the release
-              id: release_values
-              run: |
-                  echo "release_tag=$(git rev-parse --short HEAD)" >> $GITHUB_ENV
-
+            # The updater compares the last word of the release title with its own short git hash
             - name: Upload DevBuild as release
-              if: github.repository == 'Vendicated/Vencord'
               run: |
+                  RELEASE_TAG=$(git rev-parse --short HEAD)
+                  if ! gh release view devbuild >/dev/null 2>&1; then
+                      gh release create devbuild --latest --title "DevBuild $RELEASE_TAG" \
+                          --notes "Latest Vencord Pro build. The installer and the in-app updater download these files."
+                  fi
                   gh release upload devbuild --clobber dist/*
                   gh release edit devbuild --title "DevBuild $RELEASE_TAG"
               env:
                   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-                  RELEASE_TAG: ${{ env.release_tag }}
-
-            - name: Upload DevBuild to builds repo
-              if: github.repository == 'Vendicated/Vencord'
-              run: |
-                  git config --global user.name "$USERNAME"
-                  git config --global user.email actions@github.com
-
-                  git clone https://$USERNAME:$API_TOKEN@github.com/$GH_REPO.git upload
-                  cd upload
-
-                  GLOBIGNORE=.git:.gitignore:README.md:LICENSE
-                  rm -rf *
-                  cp -r ../dist/* .
-
-                  git add -A
-
-                  if ! git diff --cached --quiet -- plugins.json plugin-readmes.json; then
-                      echo "plugins_changed=true" >> $GITHUB_ENV
-                  fi
-
-                  git commit -m "Builds for https://github.com/$GITHUB_REPOSITORY/commit/$GITHUB_SHA"
-                  git push --force https://$USERNAME:$API_TOKEN@github.com/$GH_REPO.git
-              env:
-                  API_TOKEN: ${{ secrets.BUILDS_TOKEN }}
-                  GH_REPO: Vencord/builds
-                  USERNAME: GitHub-Actions
-
-            - name: Redeploy vencord.dev if plugin data changed
-              if: github.repository == 'Vendicated/Vencord' && env.plugins_changed == 'true'
-              run: curl --fail --silent --show-error -X POST "$CLOUDFLARE_DEPLOY_HOOK"
-              env:
-                  CLOUDFLARE_DEPLOY_HOOK: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK }}

@@ -1,17 +1,17 @@
 {
-    "name": "vencord",
+    "name": "vencord-pro",
     "version": "1.15.19",
     "private": "true",
-    "description": "The cutest Discord client mod",
-    "homepage": "https://github.com/Vendicated/Vencord#readme",
+    "description": "Vencord Pro, a Discord client mod based on Vencord",
+    "homepage": "https://github.com/DG-925/ProCord#readme",
     "bugs": {
-        "url": "https://github.com/Vendicated/Vencord/issues"
+        "url": "https://github.com/DG-925/ProCord/issues"
     },
     "license": "GPL-3.0-or-later",
-    "author": "Vendicated",
+    "author": "DG-925 (based on Vencord by Vendicated)",
     "repository": {
         "type": "git",
-        "url": "git+https://github.com/Vendicated/Vencord.git"
+        "url": "git+https://github.com/DG-925/ProCord.git"
     },
     "scripts": {
         "build": "node --require=./scripts/suppressExperimentalWarnings.js scripts/build/build.mjs",
