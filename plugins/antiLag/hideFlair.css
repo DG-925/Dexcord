@@ -1,0 +1,6 @@
+/* Hide animated avatar decorations and profile effects (looping APNG/WebP overlays). */
+img[class*="avatarDecoration"],
+svg[class*="avatarDecoration"],
+[class*="profileEffects"] {
+    display: none !important;
+}
