@@ -23,6 +23,7 @@
         "paths": {
             "@main/*": ["./src/main/*"],
             "@api/*": ["./src/api/*"],
+            "@pro/*": ["./src/pro/*"],
             "@components/*": ["./src/components/*"],
             "@debug/*": ["./src/debug/*"],
             "@utils/*": ["./src/utils/*"],

@@ -42,6 +42,8 @@ export interface Settings {
     autoUpdateNotification: boolean,
     useQuickCss: boolean;
     eagerPatches: boolean;
+    /** Language of the Vencord Pro settings UI */
+    proLanguage: "ar" | "en";
     disableBackgroundOptimization: boolean;
     enabledThemes: string[];
     enableReactDevtools: boolean;
@@ -100,6 +102,7 @@ const DefaultSettings: Settings = {
     useQuickCss: true,
     themeLinks: [],
     disableBackgroundOptimization: true,
+    proLanguage: "en",
     eagerPatches: false, // Eagerly patching no longer works due to module factories with the same id being able to have different sources now.
     enabledThemes: [],
     enableReactDevtools: false,

@@ -91,3 +91,9 @@
     flex-direction: column;
     gap: 1.25em;
 }
+
+.vc-plugins-language {
+    display: flex;
+    gap: 8px;
+    margin-top: 16px;
+}

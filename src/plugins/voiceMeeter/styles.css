@@ -370,12 +370,16 @@
     width: 40px;
     height: 40px;
     border-radius: 50%;
-    box-shadow: 0 0 0 2px var(--vm-panel), 0 0 0 4px transparent;
+    box-shadow:
+        0 0 0 2px var(--vm-panel),
+        0 0 0 4px transparent;
     transition: box-shadow 120ms;
 }
 
 .vc-vm-speaking .vc-vm-avatar {
-    box-shadow: 0 0 0 2px var(--vm-panel), 0 0 0 4px var(--vm-accent);
+    box-shadow:
+        0 0 0 2px var(--vm-panel),
+        0 0 0 4px var(--vm-accent);
 }
 
 .vc-vm-member-status {
@@ -489,7 +493,12 @@
     left: 0;
     right: 0;
     height: 1px;
-    background: linear-gradient(to right, var(--vm-muted) 0 6px, transparent 6px calc(100% - 6px), var(--vm-muted) calc(100% - 6px));
+    background: linear-gradient(
+        to right,
+        var(--vm-muted) 0 6px,
+        transparent 6px calc(100% - 6px),
+        var(--vm-muted) calc(100% - 6px)
+    );
     opacity: 0.7;
     pointer-events: none;
 }
@@ -515,7 +524,9 @@
 }
 
 .vc-vm-fader-track:focus-visible .vc-vm-fader-thumb {
-    box-shadow: 0 0 0 2px var(--vm-accent), 0 2px 6px rgb(0 0 0 / 45%);
+    box-shadow:
+        0 0 0 2px var(--vm-accent),
+        0 2px 6px rgb(0 0 0 / 45%);
 }
 
 .vc-vm-fader-label {
@@ -613,7 +624,9 @@
     font-weight: 600;
     white-space: nowrap;
     cursor: pointer;
-    transition: background 100ms, color 100ms;
+    transition:
+        background 100ms,
+        color 100ms;
 }
 
 .vc-vm-toggle:hover {

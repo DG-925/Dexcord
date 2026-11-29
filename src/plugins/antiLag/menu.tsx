@@ -10,7 +10,6 @@ import { findComponentByCodeLazy } from "@webpack";
 import { Menu, Popout, useEffect, useRef, useState } from "@webpack/common";
 
 import { openDashboard } from "./dashboard";
-
 import { doClearCache, doFreeRam, fmtMB, getHardwareAcceleration, Native, toggleHardwareAcceleration } from "./features";
 import { usePoll, useTick } from "./hooks";
 import { getLagSummary, getLatestSample } from "./monitor";

@@ -5,6 +5,7 @@
  */
 
 import { Paragraph } from "@components/Paragraph";
+import { t } from "@pro/i18n";
 import { classNameFactory } from "@utils/css";
 import { classes } from "@utils/misc";
 import { wordsFromCamel, wordsToTitle } from "@utils/text";
@@ -58,7 +59,7 @@ export function SettingsSection({ tag: Tag = "div", name, id, description, error
             <div className={classes(cl("content"), inlineSetting && cl("inline"))}>
                 <div className={cl("label")}>
                     <Paragraph size="md" weight="medium" className={cl("title")}>{name ?? wordsToTitle(wordsFromCamel(id))}</Paragraph>
-                    {description && <Paragraph className={cl("description")}>{description}</Paragraph>}
+                    {description && <Paragraph className={cl("description")}>{t(description)}</Paragraph>}
                 </div>
                 {children}
             </div>
