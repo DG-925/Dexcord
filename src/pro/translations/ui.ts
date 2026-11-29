@@ -5,7 +5,6 @@
  */
 
 export default {
-    "Hide DMs from your DM list without closing them. Right-click a DM and choose Archive, and bring it back any time": "خبّي محادثات الخاص من القائمة بدون ما تقفلها. كليك يمين على المحادثة واختر أرشفة، وترجّعها متى ما تبي",
     "Blur names, profile pictures and servers with one shortcut (Ctrl+Shift+B) so you can share screenshots safely": "اطمس الأسماء والصور والسيرفرات باختصار واحد (Ctrl+Shift+B) عشان تشارك سكرين شوت بأمان",
     "One shortcut (Ctrl+Alt+P) instantly hides Discord and its popups, mutes you and switches to a harmless page. Press it again to bring everything back": "اختصار واحد (Ctrl+Alt+P) يخبّي ديسكورد ونوافذه فوراً، يكتم المايك ويروح لصفحة عادية. اضغطه مرة ثانية ويرجع كل شي",
     "Frees memory by unloading messages from servers you haven't opened in a while. They load again when you open them": "يوفّر الرام بإنه يشيل رسايل السيرفرات اللي ما فتحتها من فترة من الذاكرة. ترجع تتحمّل إذا فتحتها",

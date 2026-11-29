@@ -9,7 +9,6 @@ A Discord client mod based on [Vencord](https://github.com/Vendicated/Vencord), 
 - **💬 WhatsApp, Instagram, TikTok and X**: one plugin each. Each adds a button to the title bar that opens the site in a popup window. Log in once and the login is saved.
 - **🕒 LastSeen**: shows when a friend was last online, in their profile, when you right-click them, and with `/lastseen`. It's recorded while your Discord is open and only works for friends.
 - **😴 ServerSleep**: frees memory by unloading messages from servers you haven't opened in a while (15 minutes by default). They load again when you open the server. The server you're looking at and the one you're in voice in never sleep.
-- **🗄️ ArchiveDMs**: right-click a DM and choose Archive to hide it from your DM list without closing it. It comes back when that person messages you, or from the Archived DMs list.
 - **🫥 ScreenshotBlur**: press Ctrl+Shift+B to blur names, profile pictures, server icons and mentions, so screenshots are safe to share.
 - **🚨 PanicButton**: press Ctrl+Alt+P anywhere, even in a game, to hide Discord and its popups, mute your mic and switch to the Friends page. Press it again to bring everything back.
 - **🎨 Theme Library**: a Theme Library page in settings with themes from the Vencord and BetterDiscord theme stores. Press Install and the theme is on.
