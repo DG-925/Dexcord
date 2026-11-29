@@ -7,6 +7,7 @@
 import "./styles.css";
 
 import { definePluginSettings } from "@api/Settings";
+import { addTitleBarButton, removeTitleBarButton, TitleBarOrder } from "@api/TitleBarButtons";
 import ErrorBoundary from "@components/ErrorBoundary";
 import { Devs } from "@utils/constants";
 import { Logger } from "@utils/Logger";
@@ -216,24 +217,15 @@ export default definePlugin({
     description: "Shows the weather for your city in the title bar. Click it for a 3-day forecast",
     authors: [Devs.DG],
     tags: ["Utility"],
+    dependencies: ["TitleBarButtonsAPI"],
     settings,
 
-    patches: [
-        {
-            // Same title bar area as the Inbox / Help buttons, like AntiLag
-            find: '?"BACK_FORWARD_NAVIGATION":',
-            replacement: {
-                match: /(trailing:.{0,120}?\{children:\[)/,
-                replace: "$1$self.renderButton(),"
-            }
-        }
-    ],
 
-    renderButton() {
-        return (
-            <ErrorBoundary key="vc-weather" noop>
-                <WeatherButton />
-            </ErrorBoundary>
-        );
+    start() {
+        addTitleBarButton("vc-weather", WeatherButton, TitleBarOrder.Weather);
+    },
+
+    stop() {
+        removeTitleBarButton("vc-weather");
     }
 });

@@ -7,7 +7,7 @@
 import "./styles.css";
 
 import { disableStyle, enableStyle } from "@api/Styles";
-import ErrorBoundary from "@components/ErrorBoundary";
+import { addTitleBarButton, removeTitleBarButton, TitleBarOrder } from "@api/TitleBarButtons";
 import { Devs } from "@utils/constants";
 import definePlugin from "@utils/types";
 
@@ -29,18 +29,10 @@ export default definePlugin({
     description: "Title bar button to clear Discord's cache, watch RAM / freezes, and turn on lag-reducing tweaks (Potato Mode)",
     authors: [Devs.DG],
 
+    dependencies: ["TitleBarButtonsAPI"],
     settings,
 
     patches: [
-        {
-            // Same title bar area the Inbox / Help buttons live in.
-            // Inserts into the children array so it also works alongside VencordToolbox.
-            find: '?"BACK_FORWARD_NAVIGATION":',
-            replacement: {
-                match: /(trailing:.{0,120}?\{children:\[)/,
-                replace: "$1$self.renderButton(),"
-            }
-        },
         {
             // Discord's wrapper that hands the game list to the native process watcher
             find: "setObservedGamesCallback2",
@@ -57,19 +49,12 @@ export default definePlugin({
         }
     },
 
-    renderButton() {
-        return (
-            <ErrorBoundary key="vc-antilag" noop>
-                <AntiLagButton />
-            </ErrorBoundary>
-        );
-    },
-
     isGameDetectionBlocked() {
         return running && settings.store.blockGameDetection;
     },
 
     start() {
+        addTitleBarButton("vc-antilag", AntiLagButton, TitleBarOrder.AntiLag);
         running = true;
         const s = settings.store;
 
@@ -86,6 +71,7 @@ export default definePlugin({
     },
 
     stop() {
+        removeTitleBarButton("vc-antilag");
         running = false;
 
         disableStyle(LITE_STYLE);

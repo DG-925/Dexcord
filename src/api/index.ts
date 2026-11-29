@@ -35,6 +35,7 @@ import * as $ServerList from "./ServerList";
 import * as $Settings from "./Settings";
 import * as $Styles from "./Styles";
 import * as $Themes from "./Themes";
+import * as $TitleBarButtons from "./TitleBarButtons";
 import * as $UserSettings from "./UserSettings";
 
 /**
@@ -130,6 +131,11 @@ export const UserSettings = $UserSettings;
  * An API allowing you to add sections near "Member Since" in user profiles
  */
 export const ProfileSections = $ProfileSections;
+
+/**
+ * An API allowing you to add buttons to the title bar in a fixed order
+ */
+export const TitleBarButtons = $TitleBarButtons;
 
 /**
  * Don't use this

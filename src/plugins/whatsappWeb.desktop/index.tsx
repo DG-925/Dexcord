@@ -5,6 +5,7 @@
  */
 
 import { definePluginSettings } from "@api/Settings";
+import { addTitleBarButton, removeTitleBarButton, TitleBarOrder } from "@api/TitleBarButtons";
 import { logoutSetting, renderWebAppButton } from "@pro/webApps/ui";
 import { Devs } from "@utils/constants";
 import definePlugin, { PluginNative } from "@utils/types";
@@ -28,24 +29,16 @@ export default definePlugin({
     description: "Adds a WhatsApp button to the title bar that opens WhatsApp Web in a popup window. Your login is saved",
     authors: [Devs.DG],
     tags: ["Utility", "Chat"],
+    dependencies: ["TitleBarButtonsAPI"],
     settings,
 
-    patches: [
-        {
-            // Same title bar area as the Inbox / Help buttons, like AntiLag
-            find: '?"BACK_FORWARD_NAVIGATION":',
-            replacement: {
-                match: /(trailing:.{0,120}?\{children:\[)/,
-                replace: "$1$self.renderButton(),"
-            }
-        }
-    ],
 
-    renderButton() {
-        return renderWebAppButton("WhatsApp", Native, Icon);
+    start() {
+        addTitleBarButton("vc-webapp-WhatsApp", () => renderWebAppButton("WhatsApp", Native, Icon), TitleBarOrder.WhatsApp);
     },
 
     stop() {
+        removeTitleBarButton("vc-webapp-WhatsApp");
         Native.dispose();
     }
 });
