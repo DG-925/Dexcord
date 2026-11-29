@@ -56,7 +56,8 @@ async function listUpdates() {
 }
 
 async function fetchUpdate() {
-    const data = await githubGet("/releases/latest");
+    // Vencord Pro builds and installer builds share this repo, so read the devbuild release by its tag
+    const data = await githubGet("/releases/tags/devbuild");
 
     const hash = data.name.slice(data.name.lastIndexOf(" ") + 1);
     if (hash === gitHash)

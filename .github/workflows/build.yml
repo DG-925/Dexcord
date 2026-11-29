@@ -50,7 +50,7 @@ jobs:
               run: |
                   RELEASE_TAG=$(git rev-parse --short HEAD)
                   if ! gh release view devbuild >/dev/null 2>&1; then
-                      gh release create devbuild --latest --title "DevBuild $RELEASE_TAG" \
+                      gh release create devbuild --title "DevBuild $RELEASE_TAG" \
                           --notes "Latest Vencord Pro build. The installer and the in-app updater download these files."
                   fi
                   gh release upload devbuild --clobber dist/*
