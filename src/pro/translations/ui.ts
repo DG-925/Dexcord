@@ -5,6 +5,7 @@
  */
 
 export default {
+    "Frees memory by unloading messages from servers you haven't opened in a while. They load again when you open them": "يوفّر الرام بإنه يشيل رسايل السيرفرات اللي ما فتحتها من فترة من الذاكرة. ترجع تتحمّل إذا فتحتها",
     "Shows when your friends were last online, in their profile, when you right-click them, and with /lastseen. Recorded while your Discord is open": "يوريك متى كان أصحابك آخر مرة أونلاين، في البروفايل وبالكليك يمين وبأمر /lastseen. ينسجل وديسكوردك مفتوح",
     "Adds an Instagram button to the title bar that opens Instagram in a popup window. Your login is saved": "يضيف زر انستقرام في شريط العنوان يفتح انستقرام في نافذة منبثقة. تسجيل دخولك ينحفظ",
     "Adds a TikTok button to the title bar that opens TikTok in a popup window. Your login is saved": "يضيف زر تيك توك في شريط العنوان يفتح تيك توك في نافذة منبثقة. تسجيل دخولك ينحفظ",

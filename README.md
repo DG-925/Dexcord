@@ -8,6 +8,7 @@ A Discord client mod based on [Vencord](https://github.com/Vendicated/Vencord), 
 - **🎚️ VoiceMeeter**: a mixer button next to camera and screen share in the voice panel. It opens a mixer for your mic (voice activity or push to talk, noise and echo options), your output, and everyone in the call: volume, pan, mute and solo per person, search, sorting, mute all, reset all and saved presets. It can also control a real [Voicemeeter](https://vb-audio.com/Voicemeeter/) install.
 - **💬 WhatsApp, Instagram, TikTok and X**: one plugin each. Each adds a button to the title bar that opens the site in a popup window. Log in once and the login is saved.
 - **🕒 LastSeen**: shows when a friend was last online, in their profile, when you right-click them, and with `/lastseen`. It's recorded while your Discord is open and only works for friends.
+- **😴 ServerSleep**: frees memory by unloading messages from servers you haven't opened in a while (15 minutes by default). They load again when you open the server. The server you're looking at and the one you're in voice in never sleep.
 - **🎨 Theme Library**: a Theme Library page in settings with themes from the Vencord and BetterDiscord theme stores. Press Install and the theme is on.
 - **عربي / English toggle** on the Plugins page: plugin names, descriptions and settings in Arabic. Translations from [BRQCord](https://github.com/Qwwc/BRQCord).
 - Its own installer and updater, which download builds from this repo.
