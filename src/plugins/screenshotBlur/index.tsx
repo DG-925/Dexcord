@@ -14,35 +14,66 @@ import { showToast } from "@webpack/common";
 const SELECTORS = {
     avatars: [
         'img[src*="/avatars/"]',
-        'img[src*="/guilds/"][src*="/avatars/"]',
         'img[src*="/embed/avatars/"]',
+        'img[src*="/avatar-decoration-presets/"]',
+        // Some lists (voice channels, call tiles) draw avatars as background images
+        '[style*="/avatars/"]',
         '[class*="avatarDecoration"]',
-        'img[src*="/avatar-decoration-presets/"]'
+        '[class*="voiceUser_"] [class*="avatar"]',
+        '[class*="userAvatar"]'
     ],
     names: [
+        // Any element Discord calls a username, display name or nickname
+        '[class*="username_"]',
+        '[class*="displayName_"]',
+        '[class*="globalName_"]',
+        '[class*="nickname_"]',
+        '[class*="discriminator_"]',
+        '[class*="userTag"]',
+        '[class*="nameTag"]',
+        '[class*="panelTitle"]',
+        '[class*="panelSubtext"]',
+        '[class*="avatarWrapper_"] [class*="title"]',
+        '[class*="avatarWrapper_"] [class*="subtext"]',
+        // Server tags next to names (EX, KWT, METL...)
+        '[class*="clanTag"]',
+        '[class*="chipletContainer"]',
+        '[class*="guildTag"]',
         '[id^="message-username-"]',
-        '[class*="repliedMessage_"] [class*="username_"]',
         '[class*="member_"] [class*="name_"]',
-        '[class*="voiceUser_"] [class*="username_"]',
         '[data-list-item-id^="private-channels"] [class*="name_"]',
-        '[class*="nameTag_"]',
-        '[class*="panelTitleContainer_"]',
-        '[class*="panelSubtextContainer_"]',
+        // Friends list: names and status lines
+        '[class*="peopleListItem_"] [class*="userInfo_"]',
+        '[class*="peopleListItem_"] [class*="subtext_"]',
+        // Active Now column: who's doing what
+        '[class*="nowPlayingColumn_"] [class*="itemCard_"] h3',
+        '[class*="nowPlayingColumn_"] [class*="itemCard_"] h4',
+        '[class*="nowPlayingColumn_"] [class*="itemCard_"] [class*="title"]',
+        '[class*="nowPlayingColumn_"] [class*="itemCard_"] [class*="header"]',
+        '[class*="nowPlayingColumn_"] [class*="itemCard_"] [class*="subtitle"]',
+        '[class*="nowPlayingColumn_"] [class*="itemCard_"] [class*="details"]',
+        // Name labels on video and screen share tiles in calls
+        '[class*="overlayTitle"]',
+        '[class*="tileName"]',
+        '[class*="participantName"]',
+        '[class*="voiceCallWrapper_"] [class*="title"]',
         '[class*="typing_"] strong',
         '[class*="titleWrapper_"] h1',
-        '[class*="nickname_"]',
-        '[class*="userTag_"]',
-        '[class*="discriminator_"]',
         ".mention"
     ],
     servers: [
         '[data-list-item-id^="guildsnav___"] img',
         '[data-list-item-id^="guildsnav___"] [class*="acronym_"]',
         'img[src*="/icons/"]',
+        '[style*="/icons/"]',
         'img[src*="/banners/"]',
         '[class*="guildName_"]',
+        '[class*="guildIconImage_"]',
         '[class*="sidebar_"] header [class*="name_"]',
-        '[class*="guildIconImage_"]'
+        // "squad-alpha / HAVOC" under Voice Connected
+        '[class*="panels_"] a[href*="/channels/"]',
+        '[class*="rtcConnectionStatus"] ~ * a',
+        '[class*="nowPlayingColumn_"] [class*="itemCard_"] [class*="guild"]'
     ],
     messages: [
         '[id^="message-content-"]',
