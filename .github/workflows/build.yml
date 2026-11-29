@@ -45,15 +45,17 @@ jobs:
             - name: Clean up obsolete files
               run: rm -rf dist/*-unpacked dist/vendor dist/*.map
 
-            # The updater compares the last word of the release title with its own short git hash
+            # The updater compares the last word of the release title with its own short git hash.
+            # Kept as a pre-release so the installer is what people see as the latest release.
             - name: Upload DevBuild as release
               run: |
                   RELEASE_TAG=$(git rev-parse --short HEAD)
+                  TITLE="Update files (not the installer) $RELEASE_TAG"
+                  NOTES="These are the files ProCord's in-app updater and the installer download. You don't need them. To install ProCord, get ProCordInstaller.exe from the installer release: https://github.com/$GITHUB_REPOSITORY/releases/tag/installer"
                   if ! gh release view devbuild >/dev/null 2>&1; then
-                      gh release create devbuild --title "DevBuild $RELEASE_TAG" \
-                          --notes "Latest ProCord build. The installer and the in-app updater download these files."
+                      gh release create devbuild --prerelease --title "$TITLE" --notes "$NOTES"
                   fi
                   gh release upload devbuild --clobber dist/*
-                  gh release edit devbuild --title "DevBuild $RELEASE_TAG"
+                  gh release edit devbuild --prerelease --latest=false --title "$TITLE" --notes "$NOTES"
               env:
                   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

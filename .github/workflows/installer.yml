@@ -94,14 +94,20 @@ jobs:
                   name: ProCordInstaller-linux
                   path: out
 
+            # The self updater compares the last word of the title with its own hash
             - name: Upload to the installer release
               run: |
                   HASH=$(git rev-parse --short=7 HEAD)
+                  TITLE="ProCord Installer $HASH"
+                  NOTES="Download ProCordInstaller.exe, run it, pick your Discord and press Install. Windows may warn you because the exe isn't signed: click More info, then Run anyway."
                   if ! gh release view installer >/dev/null 2>&1; then
-                      gh release create installer --latest=false --title "Installer $HASH" \
-                          --notes "Download ProCordInstaller.exe, run it, pick your Discord and press Install."
+                      gh release create installer --latest --title "$TITLE" --notes "$NOTES"
                   fi
                   gh release upload installer --clobber out/*
-                  gh release edit installer --title "Installer $HASH"
+                  gh release edit installer --latest --prerelease=false --title "$TITLE" --notes "$NOTES"
+                  # Files from before the rename to ProCord
+                  for f in VencordProInstaller.exe VencordProInstallerCli.exe VencordProInstallerCli-linux; do
+                      gh release delete-asset installer "$f" --yes 2>/dev/null || true
+                  done
               env:
                   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

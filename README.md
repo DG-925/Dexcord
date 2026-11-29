@@ -12,7 +12,7 @@ A Discord client mod based on [Vencord](https://github.com/Vendicated/Vencord), 
 
 ## Install (Windows)
 
-1. Download **ProCordInstaller.exe** from the [installer release](https://github.com/DG-925/ProCord/releases/tag/installer).
+1. Download **ProCordInstaller.exe** from the [latest release](https://github.com/DG-925/ProCord/releases/latest).
 2. Run it. Windows SmartScreen may warn you because the exe isn't signed: click **More info → Run anyway**.
 3. Pick your Discord (Stable, PTB or Canary) and press **Install**.
 4. Open Discord and go to **Settings → ProCord → Plugins**. Use the **عربي** button to see plugin names and settings in Arabic, and open **Theme Library** to add themes.
