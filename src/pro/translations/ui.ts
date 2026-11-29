@@ -5,6 +5,7 @@
  */
 
 export default {
+    "Browse themes from the Vencord and BetterDiscord theme stores and install them with one click": "تصفّح ثيمات متجر Vencord ومتجر BetterDiscord وثبّتها بضغطة وحدة",
     "Title bar button to clear Discord's cache, watch RAM / freezes, and turn on lag-reducing tweaks (Potato Mode)": "زر في شريط العنوان يمسح كاش ديسكورد، ويراقب الرام والتهنيج، ويشغّل تعديلات تخفف اللاق (وضع البطاطس)",
     "Built-in voice mixer: mic meter in the voice panel, plus a mixer for your mic, output and everyone in the call. Optional Voicemeeter control": "ميكسر صوت مدمج: مؤشر صوت المايك في لوحة الفويس، وميكسر للمايك والسماعة وكل اللي في المكالمة. مع تحكم اختياري في Voicemeeter",
     "Restart required!": "لازم إعادة تشغيل!",
