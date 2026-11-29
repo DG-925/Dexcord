@@ -9,27 +9,59 @@ import "./styles.css";
 import ErrorBoundary from "@components/ErrorBoundary";
 import { Devs } from "@utils/constants";
 import definePlugin from "@utils/types";
+import type { ReactNode } from "react";
 
 import { openMixer } from "./mixer";
-import { VoicePanel } from "./panel";
 import { settings } from "./settings";
 import { Native } from "./store";
 
+function MixerIcon() {
+    return (
+        <svg viewBox="0 0 24 24" width={20} height={20} aria-hidden>
+            <path
+                fill="currentColor"
+                d="M6 3a1 1 0 0 1 1 1v7.2a3 3 0 0 1 0 5.6V20a1 1 0 1 1-2 0v-3.2a3 3 0 0 1 0-5.6V4a1 1 0 0 1 1-1Zm6 0a1 1 0 0 1 1 1v1.2a3 3 0 0 1 0 5.6V20a1 1 0 1 1-2 0v-9.2a3 3 0 0 1 0-5.6V4a1 1 0 0 1 1-1Zm6 0a1 1 0 0 1 1 1v9.2a3 3 0 0 1 0 5.6V20a1 1 0 1 1-2 0v-1.2a3 3 0 0 1 0-5.6V4a1 1 0 0 1 1-1Z"
+            />
+        </svg>
+    );
+}
+
+function MixerButton({ compact }: { compact?: boolean; }) {
+    return (
+        <button
+            className={compact ? "vc-vm-row-btn vc-vm-row-btn-compact" : "vc-vm-row-btn"}
+            onClick={openMixer}
+            aria-label="Open voice mixer"
+            title="Voice mixer"
+        >
+            <MixerIcon />
+            {compact && <span>Voice mixer</span>}
+        </button>
+    );
+}
+
 export default definePlugin({
     name: "VoiceMeeter",
-    description: "Built-in voice mixer: mic meter in the voice panel, plus a mixer for your mic, output and everyone in the call. Optional Voicemeeter control",
+    description: "Voice mixer button next to camera and screen share: your mic, output and everyone in the call in one window. Optional Voicemeeter control",
     authors: [Devs.DG],
 
     settings,
 
     patches: [
         {
-            // Voice panel: add our row right after the camera / screen share / activity / soundboard buttons
             find: '"RTCConnectionMenu"',
-            replacement: {
-                match: /canGoLive:\i\}\)(?=\])/,
-                replace: "$&,$self.renderPanel()"
-            }
+            replacement: [
+                {
+                    // Wrap the camera / screen share / activity / soundboard row so the mixer button sits at its end
+                    match: /(\(0,\i\.jsxs?\)\(\i,\{(?:[^{}]|\{[^{}]*\})*?canGoLive:\i\}\))(?=\])/,
+                    replace: "$self.wrapActionRow($1)"
+                },
+                {
+                    // Only matches if the wrap above didn't apply: put a slim mixer button under the row instead
+                    match: /canGoLive:\i\}\)(?=\])/,
+                    replace: "$&,$self.renderFallbackButton()"
+                }
+            ]
         }
     ],
 
@@ -37,10 +69,21 @@ export default definePlugin({
         "Open Voice Mixer": openMixer
     },
 
-    renderPanel() {
+    wrapActionRow(row: ReactNode) {
+        return (
+            <div className="vc-vm-row" key="vc-voicemeeter-row">
+                <div className="vc-vm-row-original">{row}</div>
+                <ErrorBoundary noop>
+                    <MixerButton />
+                </ErrorBoundary>
+            </div>
+        );
+    },
+
+    renderFallbackButton() {
         return (
             <ErrorBoundary key="vc-voicemeeter" noop>
-                <PanelWrapper />
+                <MixerButton compact />
             </ErrorBoundary>
         );
     },
@@ -54,8 +97,3 @@ export default definePlugin({
         Native?.stop();
     }
 });
-
-function PanelWrapper() {
-    const { showInPanel } = settings.use(["showInPanel"]);
-    return showInPanel ? <VoicePanel /> : null;
-}

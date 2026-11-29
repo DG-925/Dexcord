@@ -5,10 +5,13 @@
  */
 
 export default {
+    "Adds an Instagram button to the title bar that opens Instagram in a popup window. Your login is saved": "يضيف زر انستقرام في شريط العنوان يفتح انستقرام في نافذة منبثقة. تسجيل دخولك ينحفظ",
+    "Adds a TikTok button to the title bar that opens TikTok in a popup window. Your login is saved": "يضيف زر تيك توك في شريط العنوان يفتح تيك توك في نافذة منبثقة. تسجيل دخولك ينحفظ",
+    "Adds an X (Twitter) button to the title bar that opens X in a popup window. Your login is saved": "يضيف زر X (تويتر) في شريط العنوان يفتح X في نافذة منبثقة. تسجيل دخولك ينحفظ",
     "Adds a WhatsApp button to the title bar that opens WhatsApp Web in a popup window. Your login is saved": "يضيف زر واتساب في شريط العنوان يفتح واتساب ويب في نافذة منبثقة. تسجيل دخولك ينحفظ",
     "Browse themes from the Vencord and BetterDiscord theme stores and install them with one click": "تصفّح ثيمات متجر Vencord ومتجر BetterDiscord وثبّتها بضغطة وحدة",
     "Title bar button to clear Discord's cache, watch RAM / freezes, and turn on lag-reducing tweaks (Potato Mode)": "زر في شريط العنوان يمسح كاش ديسكورد، ويراقب الرام والتهنيج، ويشغّل تعديلات تخفف اللاق (وضع البطاطس)",
-    "Built-in voice mixer: mic meter in the voice panel, plus a mixer for your mic, output and everyone in the call. Optional Voicemeeter control": "ميكسر صوت مدمج: مؤشر صوت المايك في لوحة الفويس، وميكسر للمايك والسماعة وكل اللي في المكالمة. مع تحكم اختياري في Voicemeeter",
+    "Voice mixer button next to camera and screen share: your mic, output and everyone in the call in one window. Optional Voicemeeter control": "زر ميكسر الصوت جنب الكاميرا ومشاركة الشاشة: المايك والسماعة وكل اللي في المكالمة في نافذة وحدة. مع تحكم اختياري في Voicemeeter",
     "Restart required!": "لازم إعادة تشغيل!",
     "Restart now to apply new plugins and their settings": "أعد التشغيل الحين عشان تتطبّق البلقنز الجديدة وإعداداتها",
     "Restart": "إعادة تشغيل",

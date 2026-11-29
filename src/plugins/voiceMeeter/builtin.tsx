@@ -4,10 +4,12 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
+import { showToast, useEffect, useState } from "@webpack/common";
+
 import { Fader, Knob, LevelMeter, Toggle } from "./controls";
 import {
-    CallMember, getCallMembers, getMic, getOutput, memberLevelSource, members, mic, MIC_MIN_DB, micLevelSource,
-    output, thresholdMarker, useAudioStores
+    CallMember, getCallMembers, getMic, getOutput, getSoloId, memberLevelSource, members, mic, MIC_MIN_DB, micLevelSource,
+    output, Preset, presets, thresholdMarker, toggleSolo, useAudioStores
 } from "./discordAudio";
 
 const pct = (v: number) => `${Math.round(v)}%`;
@@ -36,6 +38,11 @@ function MicColumn() {
             </header>
 
             <div className="vc-vm-col-body">
+                <div className="vc-vm-segment" role="radiogroup" aria-label="Input mode">
+                    <button role="radio" aria-checked={vad} className={vad ? "vc-vm-on" : ""} onClick={() => mic.setMode("VOICE_ACTIVITY")}>Voice activity</button>
+                    <button role="radio" aria-checked={!vad} className={vad ? "" : "vc-vm-on"} onClick={() => mic.setMode("PUSH_TO_TALK")}>Push to talk</button>
+                </div>
+
                 <div className="vc-vm-field">
                     <div className="vc-vm-field-head">
                         <span>Sensitivity</span>
@@ -105,7 +112,8 @@ function OutputColumn() {
     );
 }
 
-function MemberColumn({ m }: { m: CallMember; }) {
+function MemberColumn({ m, everyone }: { m: CallMember; everyone: string[]; }) {
+    const soloed = getSoloId() === m.id;
     const status = m.selfDeaf ? "Deafened" : m.selfMute ? "Muted" : m.speaking ? "Speaking" : "";
     return (
         <section className={`vc-vm-col vc-vm-col-member${m.speaking ? " vc-vm-speaking" : ""}`} aria-label={m.name}>
@@ -128,16 +136,76 @@ function MemberColumn({ m }: { m: CallMember; }) {
                 meter={<LevelMeter source={memberLevelSource(m.id)} variant="mic" />}
             />
 
-            <div className="vc-vm-col-foot">
+            <div className="vc-vm-col-foot vc-vm-foot-2">
+                <Toggle label="Solo" tone="solo" on={soloed} onClick={() => toggleSolo(m.id, everyone)} title="Only hear this person. Press again to undo" />
                 <Toggle label="Mute" tone="mute" on={m.muted} onClick={() => members.toggleMute(m.id)} title="Mute for you only" />
             </div>
         </section>
     );
 }
 
+type Sort = "name" | "talking" | "volume";
+
+const SORTERS: Record<Sort, (a: CallMember, b: CallMember) => number> = {
+    name: (a, b) => a.name.localeCompare(b.name),
+    talking: (a, b) => Number(b.speaking) - Number(a.speaking) || a.name.localeCompare(b.name),
+    volume: (a, b) => b.volume - a.volume || a.name.localeCompare(b.name)
+};
+
+function Presets({ people }: { people: CallMember[]; }) {
+    const [all, setAll] = useState<Record<string, Preset>>({});
+    const [selected, setSelected] = useState("");
+    const [name, setName] = useState("");
+
+    useEffect(() => { presets.getAll().then(setAll); }, []);
+
+    const names = Object.keys(all).sort();
+    const current = names.includes(selected) ? selected : names[0] ?? "";
+
+    async function save() {
+        const n = name.trim();
+        if (!n) return;
+        setAll(await presets.save(n, people));
+        setSelected(n);
+        setName("");
+        showToast({ text: `Saved levels as "${n}"` });
+    }
+
+    return (
+        <div className="vc-vm-toolbar vc-vm-presets">
+            <span className="vc-vm-toolbar-label">Presets</span>
+            {names.length > 0 && (
+                <>
+                    <select className="vc-vm-select" aria-label="Preset" value={current} onChange={e => setSelected(e.currentTarget.value)}>
+                        {names.map(n => <option key={n} value={n}>{n}</option>)}
+                    </select>
+                    <button className="vc-vm-tool" onClick={() => { presets.apply(all[current]); showToast({ text: `Applied "${current}"` }); }}>Apply</button>
+                    <button className="vc-vm-tool" onClick={async () => setAll(await presets.remove(current))}>Delete</button>
+                </>
+            )}
+            <input
+                className="vc-vm-input"
+                placeholder={people.length ? "Name these levels..." : "Join a call to save levels"}
+                aria-label="Preset name"
+                value={name}
+                disabled={!people.length}
+                onChange={e => setName(e.currentTarget.value)}
+                onKeyDown={e => e.key === "Enter" && save()}
+            />
+            <button className="vc-vm-tool" disabled={!people.length || !name.trim()} onClick={save}>Save</button>
+        </div>
+    );
+}
+
 export function DiscordMixer() {
     useAudioStores();
-    const people = getCallMembers();
+    const [search, setSearch] = useState("");
+    const [sort, setSort] = useState<Sort>("name");
+
+    const everyone = getCallMembers();
+    const ids = everyone.map(m => m.id);
+    const q = search.trim().toLowerCase();
+    const people = everyone.filter(m => !q || m.name.toLowerCase().includes(q)).sort(SORTERS[sort]);
 
     return (
         <div className="vc-vm-mixer">
@@ -149,10 +217,26 @@ export function DiscordMixer() {
                 </div>
             </div>
             <div className="vc-vm-group vc-vm-people">
-                <h4>People in the call{people.length ? ` · ${people.length}` : ""}</h4>
-                {people.length
-                    ? <div className="vc-vm-cols vc-vm-scroll">{people.map(m => <MemberColumn key={m.id} m={m} />)}</div>
-                    : <p className="vc-vm-muted vc-vm-people-empty">Join a voice channel to mix everyone here.</p>}
+                <h4>People in the call{everyone.length ? ` · ${everyone.length}` : ""}</h4>
+                {everyone.length > 0 && (
+                    <div className="vc-vm-toolbar">
+                        <input className="vc-vm-input" placeholder="Find someone..." aria-label="Find someone" value={search} onChange={e => setSearch(e.currentTarget.value)} />
+                        <select className="vc-vm-select" aria-label="Sort people" value={sort} onChange={e => setSort(e.currentTarget.value as Sort)}>
+                            <option value="name">Sort by name</option>
+                            <option value="talking">Talking first</option>
+                            <option value="volume">Loudest first</option>
+                        </select>
+                        <button className="vc-vm-tool" onClick={() => members.setAllMuted(ids, true)}>Mute all</button>
+                        <button className="vc-vm-tool" onClick={() => members.setAllMuted(ids, false)}>Unmute all</button>
+                        <button className="vc-vm-tool" onClick={() => members.resetAll(ids)} title="Volume 100%, pan center, unmuted">Reset all</button>
+                    </div>
+                )}
+                <Presets people={everyone} />
+                {everyone.length === 0 && <p className="vc-vm-muted vc-vm-people-empty">Join a voice channel to mix everyone here.</p>}
+                {everyone.length > 0 && people.length === 0 && <p className="vc-vm-muted vc-vm-people-empty">Nobody matches "{search}".</p>}
+                {people.length > 0 && (
+                    <div className="vc-vm-cols vc-vm-scroll">{people.map(m => <MemberColumn key={m.id} m={m} everyone={ids} />)}</div>
+                )}
             </div>
         </div>
     );

@@ -5,8 +5,8 @@ A Discord client mod based on [Vencord](https://github.com/Vendicated/Vencord), 
 ## What's different from Vencord
 
 - **⚡ AntiLag**: a title bar button with live RAM / CPU stats, a freeze meter, one-click Free RAM and Clear cache, potato mode and auto-cleaning.
-- **🎚️ VoiceMeeter**: a built-in voice mixer with a mic meter, per-person volume and pan, output device control and optional control of a real [Voicemeeter](https://vb-audio.com/Voicemeeter/) install.
-- **💬 WhatsApp**: a WhatsApp button in the title bar that opens WhatsApp Web in a popup window. Scan the QR code once and your login is saved.
+- **🎚️ VoiceMeeter**: a mixer button next to camera and screen share in the voice panel. It opens a mixer for your mic (voice activity or push to talk, noise and echo options), your output, and everyone in the call: volume, pan, mute and solo per person, search, sorting, mute all, reset all and saved presets. It can also control a real [Voicemeeter](https://vb-audio.com/Voicemeeter/) install.
+- **💬 WhatsApp, Instagram, TikTok and X**: one plugin each. Each adds a button to the title bar that opens the site in a popup window. Log in once and the login is saved.
 - **🎨 Theme Library**: a Theme Library page in settings with themes from the Vencord and BetterDiscord theme stores. Press Install and the theme is on.
 - **عربي / English toggle** on the Plugins page: plugin names, descriptions and settings in Arabic. Translations from [BRQCord](https://github.com/Qwwc/BRQCord).
 - Its own installer and updater, which download builds from this repo.

@@ -1,6 +1,5 @@
 /* ---------- tokens ---------- */
 .vc-vm-root,
-.vc-vm-panel,
 .vc-vm-mixer,
 .vc-vm-empty {
     --vm-bg: #1f2a36;
@@ -104,81 +103,6 @@
     bottom: -3px;
     width: 2px;
     transform: translateX(-1px);
-}
-
-/* ---------- voice panel ---------- */
-.vc-vm-panel {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    margin-top: 8px;
-    padding: 8px 8px 8px 10px;
-    border-radius: 8px;
-    background: var(--background-mod-subtle, rgb(255 255 255 / 4%));
-    color: var(--text-default, #dbdee1);
-}
-
-.vc-vm-panel-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--text-muted, #949ba4);
-}
-
-.vc-vm-panel-row {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 12px;
-}
-
-.vc-vm-panel-name {
-    width: 64px;
-    flex-shrink: 0;
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-}
-
-.vc-vm-panel .vc-vm-meter-cover {
-    background: var(--background-base-lowest, #1e1f22);
-}
-
-.vc-vm-panel-gear,
-.vc-vm-panel-mute {
-    display: grid;
-    place-items: center;
-    border: 0;
-    border-radius: 4px;
-    background: transparent;
-    color: var(--interactive-icon-default, #b5bac1);
-    cursor: pointer;
-}
-
-.vc-vm-panel-gear {
-    width: 24px;
-    height: 24px;
-}
-
-.vc-vm-panel-mute {
-    width: 22px;
-    height: 20px;
-    font-size: 11px;
-    font-weight: 700;
-    background: var(--background-mod-normal, rgb(255 255 255 / 6%));
-}
-
-.vc-vm-panel-gear:hover,
-.vc-vm-panel-mute:hover {
-    background: var(--background-mod-strong, rgb(255 255 255 / 10%));
-    color: var(--interactive-icon-hover, #fff);
-}
-
-.vc-vm-panel-mute.vc-vm-on {
-    background: #e5534b;
-    color: #fff;
 }
 
 /* ---------- mixer shell ---------- */
@@ -633,15 +557,6 @@
     color: var(--vm-text);
 }
 
-.vc-vm-toggle:focus-visible,
-.vc-vm-segment button:focus-visible,
-.vc-vm-tabs button:focus-visible,
-.vc-vm-panel-gear:focus-visible,
-.vc-vm-panel-mute:focus-visible {
-    outline: 2px solid var(--vm-accent, #5ccf9b);
-    outline-offset: 1px;
-}
-
 .vc-vm-tone-route.vc-vm-on,
 .vc-vm-tone-plain.vc-vm-on {
     border-color: var(--vm-accent);
@@ -760,4 +675,113 @@
 
 .vc-vm-buttons-col {
     flex-direction: column;
+}
+
+/* ---------- voice panel button ---------- */
+.vc-vm-row {
+    display: flex;
+    gap: 8px;
+    align-items: stretch;
+}
+
+.vc-vm-row-original {
+    flex: 4 1 0;
+    min-width: 0;
+}
+
+.vc-vm-row-btn {
+    display: flex;
+    flex: 1 1 0;
+    gap: 6px;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: var(--background-mod-subtle, rgb(255 255 255 / 6%));
+    color: var(--interactive-normal, #b5bac1);
+    cursor: pointer;
+}
+
+.vc-vm-row-btn:hover {
+    background: var(--background-mod-normal, rgb(255 255 255 / 10%));
+    color: var(--interactive-hover, #dbdee1);
+}
+
+.vc-vm-row-btn:focus-visible {
+    outline: 2px solid var(--focus-primary, #00a8fc);
+}
+
+.vc-vm-row-btn-compact {
+    width: 100%;
+    margin-top: 8px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* ---------- people toolbar and presets ---------- */
+.vc-vm-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.vc-vm-toolbar .vc-vm-select {
+    width: auto;
+    max-width: 180px;
+}
+
+.vc-vm-toolbar-label {
+    color: var(--vm-muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.vc-vm-input {
+    flex: 1 1 160px;
+    min-width: 120px;
+    max-width: 260px;
+    padding: 6px 8px;
+    border: 1px solid var(--vm-line);
+    border-radius: 6px;
+    background: var(--vm-meter-bg);
+    color: var(--vm-text);
+    font-size: 12px;
+}
+
+.vc-vm-input:focus,
+.vc-vm-select:focus {
+    outline: 2px solid var(--vm-accent);
+    outline-offset: -1px;
+}
+
+.vc-vm-tool {
+    padding: 6px 10px;
+    border: 1px solid var(--vm-line);
+    border-radius: 6px;
+    background: var(--vm-panel-2);
+    color: var(--vm-text);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.vc-vm-tool:hover:not(:disabled) {
+    border-color: var(--vm-accent);
+}
+
+.vc-vm-tool:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.vc-vm-presets {
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--vm-line);
 }

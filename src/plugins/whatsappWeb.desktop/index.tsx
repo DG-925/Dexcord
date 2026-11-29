@@ -5,68 +5,21 @@
  */
 
 import { definePluginSettings } from "@api/Settings";
-import { Button } from "@components/Button";
-import ErrorBoundary from "@components/ErrorBoundary";
-import { Paragraph } from "@components/Paragraph";
+import { logoutSetting, renderWebAppButton } from "@pro/webApps/ui";
 import { Devs } from "@utils/constants";
-import definePlugin, { OptionType, PluginNative } from "@utils/types";
-import { findComponentByCodeLazy } from "@webpack";
-import { showToast, useEffect, useState } from "@webpack/common";
+import definePlugin, { PluginNative } from "@utils/types";
 
 const Native = VencordNative.pluginHelpers.WhatsApp as PluginNative<typeof import("./native")>;
-const HeaderBarIcon = findComponentByCodeLazy(".HEADER_BAR_BADGE_BOTTOM,", 'position:"bottom"');
 
 const settings = definePluginSettings({
-    logout: {
-        type: OptionType.COMPONENT,
-        component: () => (
-            <div>
-                <Paragraph style={{ marginBottom: 8 }}>
-                    Your WhatsApp login is saved on this computer. Log out here to remove it.
-                </Paragraph>
-                <Button
-                    variant="dangerPrimary"
-                    size="small"
-                    onClick={async () => {
-                        await Native.logout();
-                        showToast({ text: "Logged out of WhatsApp" });
-                    }}
-                >
-                    Log out of WhatsApp
-                </Button>
-            </div>
-        )
-    }
+    logout: logoutSetting("WhatsApp", Native)
 });
 
-function WhatsAppIcon() {
+function Icon() {
     return (
         <svg viewBox="0 0 24 24" width={20} height={20}>
-            <path
-                fill="currentColor"
-                d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5.1 5.24-1.37A9.9 9.9 0 1 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.1.82.83-3.03-.2-.31a8.2 8.2 0 1 1 6.95 3.85Zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.23-.09-.39-.13-.56.12-.16.25-.64.8-.78.97-.15.16-.29.18-.54.06a6.7 6.7 0 0 1-1.97-1.22 7.4 7.4 0 0 1-1.37-1.7c-.14-.25 0-.38.11-.5l.37-.44c.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.42h-.48a.92.92 0 0 0-.66.31 2.8 2.8 0 0 0-.87 2.07c0 1.22.89 2.4 1.01 2.57.13.16 1.75 2.67 4.24 3.75.6.25 1.06.4 1.42.52.6.19 1.14.16 1.57.1.48-.07 1.46-.6 1.67-1.18.2-.58.2-1.07.15-1.18-.06-.1-.23-.17-.48-.29Z"
-            />
+            <path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5.1 5.24-1.37A9.9 9.9 0 1 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.1.82.83-3.03-.2-.31a8.2 8.2 0 1 1 6.95 3.85Zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.23-.09-.39-.13-.56.12-.16.25-.64.8-.78.97-.15.16-.29.18-.54.06a6.7 6.7 0 0 1-1.97-1.22 7.4 7.4 0 0 1-1.37-1.7c-.14-.25 0-.38.11-.5l.37-.44c.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.42h-.48a.92.92 0 0 0-.66.31 2.8 2.8 0 0 0-.87 2.07c0 1.22.89 2.4 1.01 2.57.13.16 1.75 2.67 4.24 3.75.6.25 1.06.4 1.42.52.6.19 1.14.16 1.57.1.48-.07 1.46-.6 1.67-1.18.2-.58.2-1.07.15-1.18-.06-.1-.23-.17-.48-.29Z" />
         </svg>
-    );
-}
-
-function WhatsAppButton() {
-    const [open, setOpen] = useState(false);
-
-    // Keeps the button in sync when the window is closed with its own X button
-    useEffect(() => {
-        const id = setInterval(async () => setOpen(await Native.isOpen()), 1000);
-        return () => clearInterval(id);
-    }, []);
-
-    return (
-        <HeaderBarIcon
-            className="vc-whatsapp-btn"
-            onClick={async () => setOpen(await Native.toggle())}
-            tooltip={open ? "Hide WhatsApp" : "WhatsApp"}
-            icon={WhatsAppIcon}
-            selected={open}
-        />
     );
 }
 
@@ -89,11 +42,7 @@ export default definePlugin({
     ],
 
     renderButton() {
-        return (
-            <ErrorBoundary key="vc-whatsapp" noop>
-                <WhatsAppButton />
-            </ErrorBoundary>
-        );
+        return renderWebAppButton("WhatsApp", Native, Icon);
     },
 
     stop() {
