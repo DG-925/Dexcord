@@ -11,7 +11,7 @@ import { Paragraph } from "@components/Paragraph";
 import { Devs } from "@utils/constants";
 import definePlugin, { OptionType, PluginNative } from "@utils/types";
 import { findComponentByCodeLazy } from "@webpack";
-import { showToast, useState } from "@webpack/common";
+import { showToast, useEffect, useState } from "@webpack/common";
 
 const Native = VencordNative.pluginHelpers.WhatsApp as PluginNative<typeof import("./native")>;
 const HeaderBarIcon = findComponentByCodeLazy(".HEADER_BAR_BADGE_BOTTOM,", 'position:"bottom"');
@@ -52,6 +52,13 @@ function WhatsAppIcon() {
 
 function WhatsAppButton() {
     const [open, setOpen] = useState(false);
+
+    // Keeps the button in sync when the window is closed with its own X button
+    useEffect(() => {
+        const id = setInterval(async () => setOpen(await Native.isOpen()), 1000);
+        return () => clearInterval(id);
+    }, []);
+
     return (
         <HeaderBarIcon
             className="vc-whatsapp-btn"

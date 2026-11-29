@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { app, BrowserWindow, session, shell } from "electron";
+import { BrowserWindow, session, shell } from "electron";
 
 const URL = "https://web.whatsapp.com/";
 // A persistent partition keeps the WhatsApp login (cookies, IndexedDB) across Discord restarts
@@ -12,9 +12,8 @@ const PARTITION = "persist:procord-whatsapp";
 
 let popup: BrowserWindow | null = null;
 let sessionReady = false;
-let quitting = false;
-
-app.on("before-quit", () => { quitting = true; });
+// Clicking the title bar button focuses Discord first, so remember when WhatsApp was last in front
+let lastBlur = 0;
 
 function getSession() {
     const ses = session.fromPartition(PARTITION);
@@ -46,10 +45,12 @@ function openLinksExternally(contents: Electron.WebContents) {
 
 export function toggle() {
     if (popup && !popup.isDestroyed()) {
-        if (popup.isVisible() && popup.isFocused()) {
-            popup.hide();
+        const wasInFront = popup.isFocused() || Date.now() - lastBlur < 500;
+        if (popup.isVisible() && !popup.isMinimized() && wasInFront) {
+            popup.close();
             return false;
         }
+        if (popup.isMinimized()) popup.restore();
         popup.show();
         popup.focus();
         return true;
@@ -65,25 +66,19 @@ export function toggle() {
         backgroundColor: "#111b21",
         webPreferences: { session: getSession(), contextIsolation: true, sandbox: true }
     });
-    // Hide instead of close so chats stay loaded and notifications keep working
-    popup.on("close", e => {
-        if (!quitting) {
-            e.preventDefault();
-            popup?.hide();
-        }
-    });
+    popup.on("blur", () => { lastBlur = Date.now(); });
     popup.on("closed", () => { popup = null; });
     openLinksExternally(popup.webContents);
     popup.loadURL(URL);
     return true;
 }
 
+export function isOpen() {
+    return !!popup && !popup.isDestroyed() && popup.isVisible();
+}
+
 export function dispose() {
-    if (popup && !popup.isDestroyed()) {
-        quitting = true;
-        popup.close();
-        quitting = false;
-    }
+    if (popup && !popup.isDestroyed()) popup.close();
     popup = null;
 }
 
