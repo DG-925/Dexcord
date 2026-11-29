@@ -38,12 +38,13 @@ jobs:
                   go get -v
                   go install github.com/tc-hib/go-winres@d743268d7ea168077ddd443c4240562d4f5e8c3e  # v0.3.3
 
-            # The installer's self updater compares this hash with the hash at the end of the release title
+            # The installer's self updater compares its built-in hash with the hash at the end of the release title
             - name: Build
               shell: msys2 {0}
               run: |
-                  make GUI=1 VERSION=installer
-                  make ARCH=386 VERSION=installer
+                  VERSION=v$(date -u +%Y.%m.%d)
+                  make GUI=1 VERSION=$VERSION
+                  make ARCH=386 VERSION=$VERSION
 
             - name: Upload artifact
               uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
@@ -64,7 +65,7 @@ jobs:
                   go-version: "1.27"
 
             - name: Build CLI
-              run: make VERSION=installer
+              run: make VERSION=v$(date -u +%Y.%m.%d)
 
             - name: Upload artifact
               uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
@@ -95,7 +96,7 @@ jobs:
 
             - name: Upload to the installer release
               run: |
-                  HASH=$(git rev-parse --short HEAD)
+                  HASH=$(git rev-parse --short=7 HEAD)
                   if ! gh release view installer >/dev/null 2>&1; then
                       gh release create installer --latest=false --title "Installer $HASH" \
                           --notes "Download VencordProInstaller.exe, run it, pick your Discord and press Install."
