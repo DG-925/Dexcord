@@ -1,12 +1,11 @@
 # Vencord Pro
 
-A Discord client mod based on [Vencord](https://github.com/Vendicated/Vencord), with extra built-in plugins and an Arabic interface.
+A Discord client mod based on [Vencord](https://github.com/Vendicated/Vencord), with extra built-in plugins and Arabic plugin settings.
 
 ## What's different from Vencord
 
 - **⚡ AntiLag**: a title bar button with live RAM / CPU stats, a freeze meter, one-click Free RAM and Clear cache, potato mode and auto-cleaning.
 - **🎚️ VoiceMeeter**: a built-in voice mixer with a mic meter, per-person volume and pan, output device control and optional control of a real [Voicemeeter](https://vb-audio.com/Voicemeeter/) install.
-- **🇸🇦 ArabicDiscord**: translates Discord's whole interface into Arabic, with RTL layout, Arabic fonts and localized dates. By [7madh](https://github.com/7madh1/ArabicDiscord).
 - **عربي / English toggle** on the Plugins page: plugin names, descriptions and settings in Arabic. Translations from [BRQCord](https://github.com/Qwwc/BRQCord).
 - Its own installer and updater, which download builds from this repo.
 
@@ -15,7 +14,7 @@ A Discord client mod based on [Vencord](https://github.com/Vendicated/Vencord), 
 1. Download **VencordProInstaller.exe** from the [installer release](https://github.com/DG-925/ProCord/releases/tag/installer).
 2. Run it. Windows SmartScreen may warn you because the exe isn't signed: click **More info → Run anyway**.
 3. Pick your Discord (Stable, PTB or Canary) and press **Install**.
-4. Open Discord and go to **Settings → Vencord Pro → Plugins**. Use the **عربي** button for the Arabic interface and turn on **ArabicDiscord** to translate Discord itself.
+4. Open Discord and go to **Settings → Vencord Pro → Plugins**. Use the **عربي** button to see plugin names and settings in Arabic.
 
 Running the installer again updates or uninstalls Vencord Pro. Vencord Pro also updates itself from **Settings → Vencord Pro Updater**.
 
@@ -50,7 +49,7 @@ git merge upstream/main
 
 ## Credits and license
 
-Vencord Pro is GPL-3.0-or-later, like everything it's built from: [Vencord](https://github.com/Vendicated/Vencord) and its [installer](https://github.com/Vencord/Installer) by Vendicated and contributors, [ArabicDiscord](https://github.com/7madh1/ArabicDiscord) by 7madh, and the Arabic translations from [BRQCord](https://github.com/Qwwc/BRQCord) by Qwwc. Vencord Pro isn't affiliated with or endorsed by the Vencord project.
+Vencord Pro is GPL-3.0-or-later, like everything it's built from: [Vencord](https://github.com/Vendicated/Vencord) and its [installer](https://github.com/Vencord/Installer) by Vendicated and contributors and the Arabic translations from [BRQCord](https://github.com/Qwwc/BRQCord) by Qwwc. Vencord Pro isn't affiliated with or endorsed by the Vencord project.
 
 ## Disclaimer
 
