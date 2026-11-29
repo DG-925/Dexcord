@@ -17,22 +17,6 @@ const Native = VencordNative.pluginHelpers.WhatsApp as PluginNative<typeof impor
 const HeaderBarIcon = findComponentByCodeLazy(".HEADER_BAR_BADGE_BOTTOM,", 'position:"bottom"');
 
 const settings = definePluginSettings({
-    mode: {
-        type: OptionType.SELECT,
-        description: "How WhatsApp opens when you click the button",
-        options: [
-            { label: "Side panel on the right of Discord", value: "panel", default: true },
-            { label: "Separate popup window", value: "popup" }
-        ]
-    },
-    panelWidth: {
-        type: OptionType.SLIDER,
-        description: "Width of the side panel",
-        markers: [320, 420, 520, 620, 720, 820],
-        default: 420,
-        stickToMarkers: false,
-        onChange: (width: number) => Native.setPanelWidth(width)
-    },
     logout: {
         type: OptionType.COMPONENT,
         component: () => (
@@ -71,7 +55,7 @@ function WhatsAppButton() {
     return (
         <HeaderBarIcon
             className="vc-whatsapp-btn"
-            onClick={async () => setOpen(await Native.toggle(settings.store.mode as "panel" | "popup", settings.store.panelWidth))}
+            onClick={async () => setOpen(await Native.toggle())}
             tooltip={open ? "Hide WhatsApp" : "WhatsApp"}
             icon={WhatsAppIcon}
             selected={open}
@@ -81,7 +65,7 @@ function WhatsAppButton() {
 
 export default definePlugin({
     name: "WhatsApp",
-    description: "Adds a WhatsApp button to the title bar that opens WhatsApp Web in a side panel or popup window. Your login is saved",
+    description: "Adds a WhatsApp button to the title bar that opens WhatsApp Web in a popup window. Your login is saved",
     authors: [Devs.DG],
     tags: ["Utility", "Chat"],
     settings,
