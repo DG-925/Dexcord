@@ -14,7 +14,7 @@ import definePlugin from "@utils/types";
 
 import ThemeLibraryTab from "./ThemeLibraryTab";
 
-const KEY = "vencord_pro_theme_library";
+const KEY = "procord_theme_library";
 
 export default definePlugin({
     name: "ThemeLibrary",

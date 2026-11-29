@@ -83,7 +83,7 @@ export async function installExt(id: string) {
 
         const buf = await fetchBuffer(url, {
             headers: {
-                "User-Agent": `Electron ${process.versions.electron} ~ VencordPro (https://github.com/DG-925/ProCord)`
+                "User-Agent": `Electron ${process.versions.electron} ~ ProCord (https://github.com/DG-925/ProCord)`
             }
         });
 

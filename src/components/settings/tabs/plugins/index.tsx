@@ -231,7 +231,7 @@ function PluginSettings() {
 
         if (isRequired) {
             const tooltipText = p.required || !depMap[p.name]
-                ? t("This plugin is required for Vencord Pro to function.")
+                ? t("This plugin is required for ProCord to function.")
                 : makeDependencyList(depMap[p.name]?.filter(d => settings.plugins[d].enabled));
 
             requiredPlugins.push(

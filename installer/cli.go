@@ -79,9 +79,9 @@ func main() {
 	var helpFlag = flag.Bool("help", false, "View usage instructions")
 	var versionFlag = flag.Bool("version", false, "View the program version")
 	var updateSelfFlag = flag.Bool("update-self", false, "Update me to the latest version")
-	var installFlag = flag.Bool("install", false, "Install Vencord Pro")
-	var updateFlag = flag.Bool("repair", false, "Repair Vencord Pro")
-	var uninstallFlag = flag.Bool("uninstall", false, "Uninstall Vencord Pro")
+	var installFlag = flag.Bool("install", false, "Install ProCord")
+	var updateFlag = flag.Bool("repair", false, "Repair ProCord")
+	var uninstallFlag = flag.Bool("uninstall", false, "Uninstall ProCord")
 	var installOpenAsarFlag = flag.Bool("install-openasar", false, "Install OpenAsar")
 	var uninstallOpenAsarFlag = flag.Bool("uninstall-openasar", false, "Uninstall OpenAsar")
 	var locationFlag = flag.String("location", "", "The location of the Discord install to modify")
@@ -95,7 +95,7 @@ func main() {
 
 	if *versionFlag {
 		fmt.Println(
-			styleBoldCyan.Sprint("Vencord Pro Installer Cli"),
+			styleBoldCyan.Sprint("ProCord Installer Cli"),
 			styleGreen.Sprint(buildinfo.InstallerTag),
 			styleFaint.Sprint("("+buildinfo.InstallerGitHash+")"),
 		)
@@ -139,13 +139,13 @@ func main() {
 		interactive = true
 
 		choices := []string{
-			"Install Vencord Pro",
-			"Repair Vencord Pro",
-			"Uninstall Vencord Pro",
+			"Install ProCord",
+			"Repair ProCord",
+			"Uninstall ProCord",
 			"Install OpenAsar",
 			"Uninstall OpenAsar",
 			"View Help Menu",
-			"Update Vencord Pro Installer",
+			"Update ProCord Installer",
 			"Quit",
 		}
 
@@ -161,7 +161,7 @@ func main() {
 				exit(0)
 			case "Quit":
 				return
-			case "Update Vencord Pro Installer":
+			case "Update ProCord Installer":
 				if err := UpdateSelf(); err != nil {
 					Log.Error("Failed to update self:", err)
 					exitFailure()
@@ -208,7 +208,7 @@ func main() {
 			discord, err = promptDiscord("repair", *locationFlag, *branchFlag, false)
 			handlePromptError(err)
 		}
-		Log.Info("Downloading latest Vencord Pro files...")
+		Log.Info("Downloading latest ProCord files...")
 		err = installLatestBuilds()
 		if err == nil {
 			Log.Info("Done!")
@@ -581,7 +581,7 @@ func formatDiscordSelectItem(install *DiscordInstall, maxItemWidth, maxDetailWid
 	sep := " - "
 	badge := ""
 	if install.isPatched {
-		badge = " [Vencord Pro Installed]"
+		badge = " [ProCord Installed]"
 	}
 
 	full := branch + sep + install.path + badge
@@ -611,7 +611,7 @@ func formatDiscordSelectItem(install *DiscordInstall, maxItemWidth, maxDetailWid
 
 	details := wrapDetailLine("Path", install.path, maxDetailWidth, nil)
 	if suffixCut {
-		details += "\n" + wrapDetailLine("Status", "Vencord Pro Installed", maxDetailWidth, styleGreen)
+		details += "\n" + wrapDetailLine("Status", "ProCord Installed", maxDetailWidth, styleGreen)
 	}
 
 	return selectItem{
@@ -634,5 +634,5 @@ func HandleScuffedInstall() {
 	_, _ = styleBoldYellow.Println("Hold On!")
 	_, _ = styleYellow.Println("You have a broken Discord Install.")
 	_, _ = styleYellow.Println("Please reinstall Discord before proceeding!")
-	_, _ = styleYellow.Println("Otherwise, Vencord Pro will likely not work.")
+	_, _ = styleYellow.Println("Otherwise, ProCord will likely not work.")
 }

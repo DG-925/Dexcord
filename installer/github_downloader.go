@@ -127,7 +127,7 @@ func InitGithubDownloader() {
 	//goland:noinspection GoUnhandledErrorResult
 	defer f.Close()
 
-	Log.Debug("Found existing Vencord Pro Install. Checking for hash...")
+	Log.Debug("Found existing ProCord Install. Checking for hash...")
 	scanner := bufio.NewScanner(f)
 	if scanner.Scan() {
 		line := scanner.Text()

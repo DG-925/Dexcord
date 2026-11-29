@@ -1,4 +1,4 @@
-# Vencord Pro
+# ProCord
 
 A Discord client mod based on [Vencord](https://github.com/Vendicated/Vencord), with extra built-in plugins and Arabic plugin settings.
 
@@ -12,14 +12,14 @@ A Discord client mod based on [Vencord](https://github.com/Vendicated/Vencord), 
 
 ## Install (Windows)
 
-1. Download **VencordProInstaller.exe** from the [installer release](https://github.com/DG-925/ProCord/releases/tag/installer).
+1. Download **ProCordInstaller.exe** from the [installer release](https://github.com/DG-925/ProCord/releases/tag/installer).
 2. Run it. Windows SmartScreen may warn you because the exe isn't signed: click **More info → Run anyway**.
 3. Pick your Discord (Stable, PTB or Canary) and press **Install**.
-4. Open Discord and go to **Settings → Vencord Pro → Plugins**. Use the **عربي** button to see plugin names and settings in Arabic, and open **Theme Library** to add themes.
+4. Open Discord and go to **Settings → ProCord → Plugins**. Use the **عربي** button to see plugin names and settings in Arabic, and open **Theme Library** to add themes.
 
-Running the installer again updates or uninstalls Vencord Pro. Vencord Pro also updates itself from **Settings → Vencord Pro Updater**.
+Running the installer again updates or uninstalls ProCord. ProCord also updates itself from **Settings → ProCord Updater**.
 
-> Vencord Pro replaces Vencord on the Discord install you pick and uses the same settings folder, so your existing Vencord settings carry over.
+> ProCord replaces Vencord on the Discord install you pick and uses the same settings folder, so your existing Vencord settings carry over.
 
 ## Build from source
 
@@ -37,8 +37,8 @@ The installer's source is in [`installer/`](installer). To build it yourself, se
 
 GitHub Actions builds everything when `main` changes:
 
-- [`devbuild`](https://github.com/DG-925/ProCord/releases/tag/devbuild): the Vencord Pro files the installer and the updater download (`.github/workflows/build.yml`).
-- [`installer`](https://github.com/DG-925/ProCord/releases/tag/installer): `VencordProInstaller.exe`, `VencordProInstallerCli.exe` and a Linux CLI (`.github/workflows/installer.yml`).
+- [`devbuild`](https://github.com/DG-925/ProCord/releases/tag/devbuild): the ProCord files the installer and the updater download (`.github/workflows/build.yml`).
+- [`installer`](https://github.com/DG-925/ProCord/releases/tag/installer): `ProCordInstaller.exe`, `ProCordInstallerCli.exe` and a Linux CLI (`.github/workflows/installer.yml`).
 
 ## Staying up to date with Vencord
 
@@ -50,7 +50,7 @@ git merge upstream/main
 
 ## Credits and license
 
-Vencord Pro is GPL-3.0-or-later, like everything it's built from: [Vencord](https://github.com/Vendicated/Vencord) and its [installer](https://github.com/Vencord/Installer) by Vendicated and contributors and the Arabic translations from [BRQCord](https://github.com/Qwwc/BRQCord) by Qwwc. Vencord Pro isn't affiliated with or endorsed by the Vencord project.
+ProCord is GPL-3.0-or-later, like everything it's built from: [Vencord](https://github.com/Vendicated/Vencord) and its [installer](https://github.com/Vencord/Installer) by Vendicated and contributors and the Arabic translations from [BRQCord](https://github.com/Qwwc/BRQCord) by Qwwc. ProCord isn't affiliated with or endorsed by the Vencord project.
 
 ## Disclaimer
 
@@ -58,7 +58,7 @@ Discord is trademark of Discord Inc. and solely mentioned for the sake of descri
 Mention of it does not imply any affiliation with or endorsement by Discord Inc.
 
 <details>
-<summary>Using Vencord Pro violates Discord's terms of service</summary>
+<summary>Using ProCord violates Discord's terms of service</summary>
 
 Client modifications are against Discord’s Terms of Service.
 
@@ -66,6 +66,6 @@ However, Discord is pretty indifferent about them and there are no known cases o
 
 Regardless, if your account is very important to you and it getting disabled would be a disaster for you, you should probably not use any client mods (not exclusive to Vencord), just to be safe
 
-Additionally, make sure not to post screenshots with Vencord Pro in a server where you might get banned for it
+Additionally, make sure not to post screenshots with ProCord in a server where you might get banned for it
 
 </details>

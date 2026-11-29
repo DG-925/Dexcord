@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-// Arabic UI for the Vencord Pro settings. Translations are from BRQCord (GPL-3.0-or-later), keyed by the English text.
+// Arabic UI for the ProCord settings. Translations are from BRQCord (GPL-3.0-or-later), keyed by the English text.
 
 import { Settings, useSettings } from "@api/Settings";
 

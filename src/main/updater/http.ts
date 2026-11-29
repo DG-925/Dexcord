@@ -56,7 +56,7 @@ async function listUpdates() {
 }
 
 async function fetchUpdate() {
-    // Vencord Pro builds and installer builds share this repo, so read the devbuild release by its tag
+    // ProCord builds and installer builds share this repo, so read the devbuild release by its tag
     const data = await githubGet("/releases/tags/devbuild");
 
     const hash = data.name.slice(data.name.lastIndexOf(" ") + 1);

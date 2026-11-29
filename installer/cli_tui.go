@@ -208,7 +208,7 @@ func (m selectModel) View() string {
 
 	var b strings.Builder
 	if m.outdated {
-		notice := "Installer outdated: select 'Update Vencord Pro Installer' or run with --update-self"
+		notice := "Installer outdated: select 'Update ProCord Installer' or run with --update-self"
 		b.WriteString(styleYellow.Sprint(truncateEnd(notice, maxWidth)) + "\n")
 	}
 

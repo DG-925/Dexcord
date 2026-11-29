@@ -7,7 +7,7 @@
     "RT_MANIFEST": {
         "#1": {
             "0409": {
-                "description": "An Installer for Vencord Pro, a Discord client mod based on Vencord",
+                "description": "An Installer for ProCord, a Discord client mod based on Vencord",
                 "minimum-os": "win10",
                 "execution-level": "as invoker",
                 "dpi-awareness": "system"
@@ -20,10 +20,10 @@
                 "info": {
                     "0409": {
                         "Comments": "Comments",
-                        "CompanyName": "Vencord Pro",
-                        "FileDescription": "Vencord Pro Installer",
+                        "CompanyName": "ProCord",
+                        "FileDescription": "ProCord Installer",
                         "LegalCopyright": "© 2023 Vendicated and Contributors - GPL3.0",
-                        "ProductName": "Vencord Pro Installer",
+                        "ProductName": "ProCord Installer",
                         "ProductVersion": ""
                     }
                 }

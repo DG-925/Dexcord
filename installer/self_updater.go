@@ -52,12 +52,12 @@ func GetInstallerDownloadLink() string {
 	const BaseUrl = "https://github.com/DG-925/ProCord/releases/download/installer/"
 	switch runtime.GOOS {
 	case "windows":
-		filename := Ternary(buildinfo.UiType == buildinfo.UiTypeCli, "VencordProInstallerCli.exe", "VencordProInstaller.exe")
+		filename := Ternary(buildinfo.UiType == buildinfo.UiTypeCli, "ProCordInstallerCli.exe", "ProCordInstaller.exe")
 		return BaseUrl + filename
 	case "darwin":
-		return BaseUrl + "VencordProInstaller.dmg"
+		return BaseUrl + "ProCordInstaller.dmg"
 	case "linux":
-		filename := Ternary(buildinfo.UiType == buildinfo.UiTypeCli, "VencordProInstallerCli-linux", "VencordProInstaller-linux")
+		filename := Ternary(buildinfo.UiType == buildinfo.UiTypeCli, "ProCordInstallerCli-linux", "ProCordInstaller-linux")
 		return BaseUrl + filename
 	default:
 		return ""
@@ -94,7 +94,7 @@ func UpdateSelf() error {
 	}
 	defer res.Body.Close()
 
-	tmp, err := os.CreateTemp(ownExeDir, "VencordProInstallerUpdate")
+	tmp, err := os.CreateTemp(ownExeDir, "ProCordInstallerUpdate")
 	if err != nil {
 		return fmt.Errorf("Failed to create tempfile: %w", err)
 	}

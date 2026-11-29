@@ -261,4 +261,4 @@ function VencordSettings() {
     );
 }
 
-export default wrapTab(VencordSettings, "Vencord Pro Settings");
+export default wrapTab(VencordSettings, "ProCord Settings");

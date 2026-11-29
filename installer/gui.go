@@ -207,7 +207,7 @@ func handleWheelZoom() {
 
 func main() {
 	const width, height = 1200, 800
-	win = g.NewMasterWindow("Vencord Pro Installer", width, height, 0)
+	win = g.NewMasterWindow("ProCord Installer", width, height, 0)
 	wayland := C.glfwGetPlatform() == C.GLFW_PLATFORM_WAYLAND
 	// GLFW 3.3 scaled the initial window on platforms with pixel-based window coordinates.
 	if runtime.GOOS == "windows" || (runtime.GOOS == "linux" && !wayland) {
@@ -362,7 +362,7 @@ func InstallLatestBuilds() (err error) {
 
 	err = installLatestBuilds()
 	if err != nil {
-		ShowErrorModal("Failed to install the latest Vencord Pro builds from GitHub", err.Error(), "https://github.com/DG-925/ProCord/issues")
+		ShowErrorModal("Failed to install the latest ProCord builds from GitHub", err.Error(), "https://github.com/DG-925/ProCord/issues")
 	}
 	return
 }
@@ -466,7 +466,7 @@ func HandleScuffedInstall() {
 	g.OpenPopup("#scuffed-install")
 }
 
-const fullDiskAccessRetry = "If access is already enabled, remove Vencord Pro Installer from the list, add it again, and restart the installer."
+const fullDiskAccessRetry = "If access is already enabled, remove ProCord Installer from the list, add it again, and restart the installer."
 
 func fullDiskAccessButton() g.Widget {
 	return fontSemiBold(20).style().To(
@@ -591,8 +591,8 @@ func renderFilesDirErr() g.Widget {
 			"FilesDirErrCard",
 			ThemeAccentRed,
 			ThemeBgVisualRed,
-			"Failed to initialize Vencord Pro data directory",
-			"Error: Failed to create "+FilesDirErr.Error()+"\nResolve this error, then restart Vencord Pro Installer.",
+			"Failed to initialize ProCord data directory",
+			"Error: Failed to create "+FilesDirErr.Error()+"\nResolve this error, then restart ProCord Installer.",
 			nil,
 		),
 	}
@@ -937,13 +937,13 @@ func renderHeaderMetadata() g.Widget {
 	case GithubError != nil:
 		buildItems = append(buildItems, rowAlignedLabel("Offline / Release fetch failed", ThemeAccentRed, metaSemi))
 	case !githubDone.Load():
-		buildItems = append(buildItems, rowAlignedLabel("Checking latest Vencord Pro build...", ThemeGrey1, metaFont))
+		buildItems = append(buildItems, rowAlignedLabel("Checking latest ProCord build...", ThemeGrey1, metaFont))
 	case LatestHash != "" && LatestHash != "Unknown":
 		hash := LatestHash
 		url := vencordCommitUrl(hash)
 		buildItems = append(buildItems,
-			rowAlignedLabel("Latest Vencord Pro:", ThemeGrey2, metaFont),
-			rowAlignedLink(hash, "Open Vencord Pro commit "+hash+" on GitHub", metaSemi, padX, padY, func() {
+			rowAlignedLabel("Latest ProCord:", ThemeGrey2, metaFont),
+			rowAlignedLink(hash, "Open ProCord commit "+hash+" on GitHub", metaSemi, padX, padY, func() {
 				g.OpenURL(url)
 			}),
 		)
@@ -955,7 +955,7 @@ func renderHeaderMetadata() g.Widget {
 			buildItems = append(buildItems,
 				rowAlignedLabel("|", ThemeGrey0, metaFont),
 				rowAlignedLabel("Installed:", ThemeGrey2, metaFont),
-				rowAlignedLink(installed, "Open installed Vencord Pro commit "+installed+" on GitHub", metaSemi, padX, padY, func() {
+				rowAlignedLink(installed, "Open installed ProCord commit "+installed+" on GitHub", metaSemi, padX, padY, func() {
 					g.OpenURL(installedUrl)
 				}),
 			)
@@ -991,7 +991,7 @@ func renderHeader() g.Widget {
 		if appIcon != nil {
 			var titleH, metaH float32
 			fontSemiBold(40).style().To(g.Custom(func() {
-				_, titleH = g.CalcTextSize("Vencord Pro Installer")
+				_, titleH = g.CalcTextSize("ProCord Installer")
 			})).Build()
 			fontRegular(18).style().To(g.Custom(func() {
 				_, metaH = g.CalcTextSize("Ag")
@@ -1011,7 +1011,7 @@ func renderHeader() g.Widget {
 		g.Column(
 			fontSemiBold(40).style().
 				SetColor(g.StyleColorText, ThemeAccentPurple).
-				To(g.Label("Vencord Pro Installer")),
+				To(g.Label("ProCord Installer")),
 			renderHeaderMetadata(),
 		).Build()
 	})
@@ -1077,7 +1077,7 @@ func renderInstallListSection(candidates []any, maxListHeight float32) g.Widget 
 				ThemeAccentRed,
 				ThemeBgVisualRed,
 				"Permission denied while looking for Discord",
-				"Enable Full Disk Access for Vencord Pro Installer in System Settings, then click Refresh. "+fullDiskAccessRetry,
+				"Enable Full Disk Access for ProCord Installer in System Settings, then click Refresh. "+fullDiskAccessRetry,
 				fullDiskAccessButton(),
 			)
 		}, nil},
@@ -1119,7 +1119,7 @@ func renderInstallListSection(candidates []any, maxListHeight float32) g.Widget 
 			}
 
 			if d.isPatched {
-				items = append(items, rowAlignedLabel("[Vencord Pro Installed]", ThemeAccentGreen, badgeFont))
+				items = append(items, rowAlignedLabel("[ProCord Installed]", ThemeAccentGreen, badgeFont))
 			}
 			if d.isOpenAsar != nil && *d.isOpenAsar {
 				items = append(items, rowAlignedLabel("[OpenAsar]", ThemeAccentAqua, badgeFont))
@@ -1246,16 +1246,16 @@ func renderActionButtons(currentDiscord *DiscordInstall, isOpenAsar bool) g.Widg
 		installDisabled := GithubError != nil || waitingGithub || noSelection
 		actionDisabled := noSelection
 
-		installTip := "Patch the selected Discord install with Vencord Pro"
+		installTip := "Patch the selected Discord install with ProCord"
 		if GithubError != nil {
-			installTip = "Unavailable: failed to fetch Vencord Pro release info from GitHub"
+			installTip = "Unavailable: failed to fetch ProCord release info from GitHub"
 		} else if waitingGithub {
-			installTip = "Waiting for latest Vencord Pro release info from GitHub..."
+			installTip = "Waiting for latest ProCord release info from GitHub..."
 		} else if noSelection {
 			installTip = "Select a Discord installation first"
 		}
 
-		repairTip := "Re-download the latest Vencord Pro build and repair the selected install"
+		repairTip := "Re-download the latest ProCord build and repair the selected install"
 		if installDisabled {
 			repairTip = installTip
 		}
@@ -1277,7 +1277,7 @@ func renderActionButtons(currentDiscord *DiscordInstall, isOpenAsar bool) g.Widg
 						}
 					}
 				}),
-				accentButton("Uninstall", ThemeAccentRed, btnW, btnH, actionDisabled, "Remove Vencord Pro from the selected Discord install", handleUnpatch),
+				accentButton("Uninstall", ThemeAccentRed, btnW, btnH, actionDisabled, "Remove ProCord from the selected Discord install", handleUnpatch),
 				accentButton(openAsarLabel, openAsarColor, btnW, btnH, actionDisabled, openAsarTip, handleOpenAsar),
 			),
 		).Build()
@@ -1347,7 +1347,7 @@ func renderInstaller() g.Widget {
 			ThemeAccentYellow,
 			ThemeBgVisualYellow,
 			"Official Download Notice",
-			"The GitHub page at github.com/DG-925/ProCord is the only official place to get Vencord Pro. Any other site claiming to be us is malicious.\n"+
+			"The GitHub page at github.com/DG-925/ProCord is the only official place to get ProCord. Any other site claiming to be us is malicious.\n"+
 				"If you downloaded from any other source, delete / uninstall everything immediately, run a malware scan, and change your Discord password.",
 			nil,
 		),
@@ -1373,20 +1373,20 @@ func renderInstaller() g.Widget {
 
 		renderFooter(),
 
-		PostActionModal("#patched", "Installed!", "Vencord Pro was successfully installed!", "Vencord Pro was successfully installed!"),
-		PostActionModal("#unpatched", "Uninstalled", "Vencord Pro has been uninstalled!", "Vencord Pro has been uninstalled!"),
+		PostActionModal("#patched", "Installed!", "ProCord was successfully installed!", "ProCord was successfully installed!"),
+		PostActionModal("#unpatched", "Uninstalled", "ProCord has been uninstalled!", "ProCord has been uninstalled!"),
 		InfoModal("#scuffed-install", "Hold On!", "You have a broken Discord Install.\n"+
 			"Sometimes Discord decides to install to the wrong location for some reason!\n"+
-			"You need to fix this before patching, otherwise Vencord Pro will likely not work.\n\n"+
+			"You need to fix this before patching, otherwise ProCord will likely not work.\n\n"+
 			"Use the below button to jump there and delete any folder called Discord or Squirrel.\n"+
 			"If the folder is now empty, feel free to go back a step and delete that folder too.\n"+
 			"Then see if Discord still starts. If not, reinstall it."),
 		RawInfoModal("#openasar-confirm", "OpenAsar", "OpenAsar is an open-source alternative of Discord desktop's app.asar.\n"+
-			"Vencord Pro is in no way affiliated with OpenAsar.\n"+
+			"ProCord is in no way affiliated with OpenAsar.\n"+
 			"You're installing OpenAsar at your own risk. If you run into issues with OpenAsar,\n"+
 			"no support will be provided, join the OpenAsar Server instead!\n\n"+
 			"To install OpenAsar, press Accept and click 'Install OpenAsar' again.", "", true),
-		InfoModal("#insufficient-permissions", "Insufficient Permissions", "Enable Full Disk Access for Vencord Pro Installer in System Settings.\n"+fullDiskAccessRetry),
+		InfoModal("#insufficient-permissions", "Insufficient Permissions", "Enable Full Disk Access for ProCord Installer in System Settings.\n"+fullDiskAccessRetry),
 		PostActionModal("#openasar-patched", "Successfully Installed OpenAsar", "OpenAsar was successfully installed!", "If Discord is still open, fully close it first. Then start it again and verify OpenAsar installed successfully!"),
 		PostActionModal("#openasar-unpatched", "Successfully Uninstalled OpenAsar", "OpenAsar has been uninstalled!", "If Discord is still open, fully close it first. Then start it again and it should be back to stock!"),
 		InfoModal("#invalid-custom-location", "Invalid Location", "The specified location is not a valid Discord install.\nMake sure you select the base folder.\n\nHint: Discord snap is not supported. Use flatpak or .deb."),
@@ -1415,7 +1415,7 @@ func loop() {
 								ThemeAccentRed,
 								ThemeBgVisualRed,
 								"Failed to fetch release info from GitHub",
-								"Vencord Pro build downloads are currently unavailable.",
+								"ProCord build downloads are currently unavailable.",
 								g.Column(
 									g.Custom(func() {
 										labelFont := fontRegular(20)

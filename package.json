@@ -1,8 +1,8 @@
 {
-    "name": "vencord-pro",
+    "name": "procord",
     "version": "1.15.19",
     "private": "true",
-    "description": "Vencord Pro, a Discord client mod based on Vencord",
+    "description": "ProCord, a Discord client mod based on Vencord",
     "homepage": "https://github.com/DG-925/ProCord#readme",
     "bugs": {
         "url": "https://github.com/DG-925/ProCord/issues"

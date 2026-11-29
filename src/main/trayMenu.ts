@@ -61,7 +61,7 @@ function createVencordMenuItems(): MenuItemConstructorOptions[] {
         { type: "separator" },
         {
             id: "vencord",
-            label: "Vencord Pro",
+            label: "ProCord",
             submenu: [
                 {
                     label: "About Vencord",

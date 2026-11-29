@@ -42,7 +42,7 @@ export interface Settings {
     autoUpdateNotification: boolean,
     useQuickCss: boolean;
     eagerPatches: boolean;
-    /** Language of the Vencord Pro settings UI */
+    /** Language of the ProCord settings UI */
     proLanguage: "ar" | "en";
     disableBackgroundOptimization: boolean;
     enabledThemes: string[];

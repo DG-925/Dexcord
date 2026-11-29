@@ -714,7 +714,7 @@ export const Devs = /* #__PURE__*/ Object.freeze({
         name: "Cramber",
         id: 342564015974907914n
     },
-    // Vencord Pro. Set the real Discord user IDs here to get author badges and profile links
+    // ProCord. Set the real Discord user IDs here to get author badges and profile links
     DG: {
         name: "DG",
         id: 0n
