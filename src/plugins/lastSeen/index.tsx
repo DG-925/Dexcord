@@ -8,7 +8,7 @@ import "./styles.css";
 
 import { ApplicationCommandInputType, ApplicationCommandOptionType, findOption, sendBotMessage } from "@api/Commands";
 import { NavContextMenuPatchCallback } from "@api/ContextMenu";
-import ErrorBoundary from "@components/ErrorBoundary";
+import { addProfileSection, removeProfileSection } from "@api/ProfileSections";
 import { Devs } from "@utils/constants";
 import definePlugin from "@utils/types";
 import { User } from "@vencord/discord-types";
@@ -55,35 +55,7 @@ export default definePlugin({
     description: "Shows when your friends were last online, in their profile, when you right-click them, and with /lastseen. Recorded while your Discord is open",
     authors: [Devs.DG],
     tags: ["Friends", "Utility"],
-    dependencies: ["CommandsAPI"],
-
-    // The three profile patches are the "Member Since" spots used by Equicord's ProfileSectionsAPI
-    patches: [
-        {
-            // Profile sidebar in DMs
-            find: ".SIDEBAR,disableToolbar:",
-            replacement: {
-                match: /(#{intl::USER_PROFILE_MEMBER_SINCE}\),.{0,100}userId:(\i\.id)\}\)\}\))(?=.{0,100}user:\i,widgets:)/,
-                replace: "$1,$self.renderProfileSection({userId:$2})"
-            }
-        },
-        {
-            // Full profile window
-            find: ",applicationRoleConnection:",
-            replacement: {
-                match: /(#{intl::USER_PROFILE_MEMBER_SINCE}\),.{0,100}userId:(\i\.id),.{0,100}}\)}\)),/,
-                replace: "$1,$self.renderProfileSection({userId:$2}),"
-            }
-        },
-        {
-            // Newer full profile window
-            find: ".MODAL_V2,onClose:",
-            replacement: {
-                match: /(#{intl::USER_PROFILE_MEMBER_SINCE}\),.{0,100}userId:(\i\.id),.{0,100}}\)}\)),/,
-                replace: "$1,$self.renderProfileSection({userId:$2}),"
-            }
-        }
-    ],
+    dependencies: ["CommandsAPI", "ProfileSectionsAPI"],
 
     contextMenus: {
         "user-context": UserContext
@@ -110,19 +82,13 @@ export default definePlugin({
         }
     ],
 
-    renderProfileSection({ userId }: { userId: string; }) {
-        return (
-            <ErrorBoundary noop key="vc-lastseen">
-                <ProfileSection userId={userId} />
-            </ErrorBoundary>
-        );
-    },
-
     start() {
+        addProfileSection("vc-lastseen", ({ userId }) => <ProfileSection userId={userId} />);
         startTracking();
     },
 
     stop() {
+        removeProfileSection("vc-lastseen");
         stopTracking();
     }
 });

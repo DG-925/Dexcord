@@ -11,6 +11,14 @@ A Discord client mod based on [Vencord](https://github.com/Vendicated/Vencord), 
 - **😴 ServerSleep**: frees memory by unloading messages from servers you haven't opened in a while (15 minutes by default). They load again when you open the server. The server you're looking at and the one you're in voice in never sleep.
 - **🫥 ScreenshotBlur**: press Ctrl+Shift+B to blur names, profile pictures, server icons and mentions, so screenshots are safe to share.
 - **🚨 PanicButton**: press Ctrl+Alt+P anywhere, even in a game, to hide Discord and its popups, mute your mic and switch to the Friends page. Press it again to bring everything back.
+- **👥 FriendsSorter**: sort your friends list by name, status, who you talked to recently, or newest friends.
+- **📁 CustomFolderIcons**: right-click a server folder to give it any image as its icon (from Equicord, by sadan).
+- **🔴 BusyWhenStreaming**: Do Not Disturb while you share your screen, then your status goes back.
+- **🎨 MessageColors**: colour codes like `#FF0042`, `rgb()` and `hsl()` in messages show their colour (from Equicord, by Hen).
+- **🌤️ WeatherWidget**: the weather for your city in the title bar, with a 3-day forecast (data from Open-Meteo).
+- **📝 BioSwitcher**: save several bios and switch between them in one click, or with `/bio`.
+- **🪪 NameHistory**: your friends' old usernames and display names, in their profile and when you right-click them.
+- **📉 DataSaver**: turns off other people's cameras for you, hides stream previews and stops GIFs and animations, to use less internet.
 - **🎨 Theme Library**: a Theme Library page in settings with themes from the Vencord and BetterDiscord theme stores. Press Install and the theme is on.
 - **عربي / English toggle** on the Plugins page: plugin names, descriptions and settings in Arabic. Translations from [BRQCord](https://github.com/Qwwc/BRQCord).
 - Its own installer and updater, which download builds from this repo.

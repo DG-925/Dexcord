@@ -5,6 +5,14 @@
  */
 
 export default {
+    "Sets you to Do Not Disturb while you share your screen, then puts your status back when you stop": "يحطّك على عدم الإزعاج وقت مشاركة الشاشة، ويرجّع حالتك إذا وقّفت",
+    "Sort your friends list by name, status, who you talked to recently, or newest friends": "رتّب قائمة أصحابك حسب الاسم أو الحالة أو آخر من كلّمته أو أحدث الأصحاب",
+    "Save several bios and switch your profile bio between them in one click": "احفظ أكثر من نبذة وبدّل نبذة بروفايلك بينها بضغطة وحدة",
+    "Customize folder icons with any png": "غيّر أيقونات مجلدات السيرفرات بأي صورة",
+    "Uses less internet: turns off other people's cameras for you, hides stream previews and stops GIFs and animations. Everything goes back when you turn it off": "يقلّل استهلاك النت: يطفّي كاميرات الناس عندك، يخفي معاينات البث ويوقّف الـ GIF والحركات. كل شي يرجع إذا طفّيته",
+    "Displays color codes like #FF0042 inside of messages": "يعرض أكواد الألوان مثل ‎#FF0042 كلون داخل الرسايل",
+    "Remembers your friends' old usernames and display names, shown in their profile and when you right-click them. Recorded while your Discord is open": "يتذكّر أسماء أصحابك القديمة ويعرضها في البروفايل وبالكليك يمين. ينسجل وديسكوردك مفتوح",
+    "Shows the weather for your city in the title bar. Click it for a 3-day forecast": "يعرض طقس مدينتك في شريط العنوان. اضغط عليه لتوقعات ٣ أيام",
     "Blur names, profile pictures and servers with one shortcut (Ctrl+Shift+B) so you can share screenshots safely": "اطمس الأسماء والصور والسيرفرات باختصار واحد (Ctrl+Shift+B) عشان تشارك سكرين شوت بأمان",
     "One shortcut (Ctrl+Alt+P) instantly hides Discord and its popups, mutes you and switches to a harmless page. Press it again to bring everything back": "اختصار واحد (Ctrl+Alt+P) يخبّي ديسكورد ونوافذه فوراً، يكتم المايك ويروح لصفحة عادية. اضغطه مرة ثانية ويرجع كل شي",
     "Frees memory by unloading messages from servers you haven't opened in a while. They load again when you open them": "يوفّر الرام بإنه يشيل رسايل السيرفرات اللي ما فتحتها من فترة من الذاكرة. ترجع تتحمّل إذا فتحتها",

@@ -1,0 +1,74 @@
+.vc-bioswitch {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.vc-bioswitch-item {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    padding: 10px;
+    border: 1px solid var(--border-subtle, rgb(255 255 255 / 8%));
+    border-radius: 8px;
+}
+
+.vc-bioswitch-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.vc-bioswitch-name {
+    color: var(--header-primary, var(--text-default, #f2f3f5));
+    font-weight: 700;
+}
+
+.vc-bioswitch-bio {
+    overflow: hidden;
+    color: var(--text-muted, #949ba4);
+    font-size: 13px;
+    text-overflow: ellipsis;
+    white-space: pre-line;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+.vc-bioswitch-new {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border-subtle, rgb(255 255 255 / 8%));
+}
+
+.vc-bioswitch-input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px 10px;
+    border: 1px solid var(--border-subtle, rgb(255 255 255 / 8%));
+    border-radius: 6px;
+    background: var(--input-background, #1e1f22);
+    color: var(--text-default, #dbdee1);
+    font: inherit;
+    resize: vertical;
+}
+
+.vc-bioswitch-input:focus {
+    outline: 2px solid var(--focus-primary, #00a8fc);
+    outline-offset: -1px;
+}
+
+.vc-bioswitch-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.vc-bioswitch-count {
+    margin-right: auto;
+    color: var(--text-muted, #949ba4);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+}
