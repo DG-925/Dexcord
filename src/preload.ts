@@ -22,7 +22,6 @@ import { contextBridge, webFrame } from "electron/renderer";
 
 import VencordNative, { invoke, sendSync } from "./VencordNative";
 
-
 // Monaco popout
 if (location.href === DESKTOP_MONACO_EDITOR_URL) {
     contextBridge.exposeInMainWorld("setCss", debounce(VencordNative.quickCss.set));

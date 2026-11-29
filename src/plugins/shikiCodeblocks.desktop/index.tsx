@@ -45,14 +45,14 @@ export default definePlugin({
             find: "codeBlock:{react:(",
             replacement: {
                 match: /codeBlock:\{react:\((\i),(\i),(\i)\)=>/,
-                replace: "$&true?$self.renderHighlighter($1,$2,$3):"
+                replace: "$&!$self.isIgnored($1.lang)?$self.renderHighlighter($1,$2,$3):"
             }
         },
         {
             find: "#{intl::PREVIEW_NUM_LINES}",
             replacement: {
                 match: /(?<=function \i\((\i)\)\{)(?=let\{text:\i,language:)/,
-                replace: "return $self.renderHighlighter({lang:$1.language,content:$1.text});"
+                replace: "if(!$self.isIgnored($1.language))return $self.renderHighlighter({lang:$1.language,content:$1.text});"
             }
         }
     ],
@@ -72,6 +72,7 @@ export default definePlugin({
 
     // exports
     shiki,
+    isIgnored: (lang?: string) => !!lang && settings.store.ignoredLanguages.split(",").some(l => l.trim().toLowerCase() === lang.toLowerCase()),
     renderHighlighter: ({ lang, content }: { lang: string; content: string; }) => {
         return <HighlighterContainer lang={lang?.toLowerCase()} content={content} isPreview={false} />;
     },

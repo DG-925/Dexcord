@@ -121,7 +121,7 @@ function CreateDecorationModal(props: RenderModalProps) {
                         />
                     </div>
                 </div>
-                <Card variant="info" defaultPadding className={Margins.bottom8}>
+                <Card variant="brand" defaultPadding className={Margins.bottom8}>
                     To receive updates on your decoration's review, join <Link
                         href={`https://discord.gg/${INVITE_KEY}`}
                         onClick={async e => {

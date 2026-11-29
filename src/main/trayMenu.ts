@@ -60,15 +60,15 @@ function createVencordMenuItems(): MenuItemConstructorOptions[] {
     return [
         { type: "separator" },
         {
-            id: "vencord",
+            id: "procord",
             label: "ProCord",
             submenu: [
                 {
-                    label: "About Vencord",
+                    label: "About ProCord",
                     click: () => openAboutWindow()
                 },
                 {
-                    label: "Update Vencord",
+                    label: "Update ProCord",
                     visible: !IS_UPDATER_DISABLED,
                     async click(_item, window) {
                         if (isUpdating) return;
@@ -77,19 +77,19 @@ function createVencordMenuItems(): MenuItemConstructorOptions[] {
                         try {
                             const updateAvailable = await updater.fetchUpdate();
                             if (!updateAvailable) {
-                                return notify(window, "No Update Available", "You are already using the latest version of Vencord.");
+                                return notify(window, "No Update Available", "You are already using the latest version of ProCord.");
                             }
 
                             const result = await updater.applyUpdate();
                             if (!result) {
-                                return notify(window, "Update Failed", "Failed to apply the update for Vencord.");
+                                return notify(window, "Update Failed", "Failed to apply the update for ProCord.");
                             }
 
-                            await notify(window, "Update Successful", "Now relaunching Vencord to apply the update.");
+                            await notify(window, "Update Successful", "Now relaunching ProCord to apply the update.");
                             app.relaunch();
                             app.exit();
                         } catch (e) {
-                            notify(window, "Update Error", `An error occurred while updating Vencord.\n\n${String(e)}`);
+                            notify(window, "Update Error", `An error occurred while updating ProCord.\n\n${String(e)}`);
                         } finally {
                             isUpdating = false;
                         }
@@ -113,7 +113,7 @@ export function patchTrayMenu(): void {
     const originalBuildFromTemplate = Menu.buildFromTemplate;
 
     Menu.buildFromTemplate = function (template: MenuItemConstructorOptions[]) {
-        if (isTrayMenu(template) && !template.some(item => item.id === "vencord")) {
+        if (isTrayMenu(template) && !template.some(item => item.id === "equicord")) {
             const separatorIndex = template.findIndex(item => item.type === "separator");
             const insertIndex = separatorIndex !== -1 ? separatorIndex : template.length - 1;
             template.splice(insertIndex, 0, ...createVencordMenuItems());

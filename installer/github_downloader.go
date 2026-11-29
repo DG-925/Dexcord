@@ -131,8 +131,9 @@ func InitGithubDownloader() {
 	scanner := bufio.NewScanner(f)
 	if scanner.Scan() {
 		line := scanner.Text()
-		if strings.HasPrefix(line, "// Vencord ") {
-			InstalledHash = line[11:]
+		// Builds made before ProCord moved to Equicord start with "// Vencord <hash>", newer ones with "// Equicord <hash>"
+		if strings.HasPrefix(line, "// Vencord ") || strings.HasPrefix(line, "// Equicord ") {
+			InstalledHash = line[strings.Index(line[3:], " ")+4:]
 			Log.Debug("Existing hash is", InstalledHash)
 		} else {
 			Log.Debug("Didn't find hash")

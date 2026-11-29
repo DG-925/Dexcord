@@ -23,7 +23,7 @@ export default function DecorationGridCreate(props: DecorationGridCreateProps) {
         <PlusIcon />
         <Paragraph
             size="xs"
-            style={{ color: "var(--text-strong, var(--text-default))" }}
+            color="text-strong"
         >
             {getIntlMessage("CREATE")}
         </Paragraph>

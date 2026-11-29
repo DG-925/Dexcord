@@ -114,13 +114,14 @@ function VoiceChannelTooltip({ channel, isLocked }: VoiceChannelTooltipProps) {
     );
 }
 
-export interface VoiceChannelIndicatorProps {
+export type VoiceChannelIndicatorProps = {
     userId: string;
+    isMessageIndicator?: boolean;
     isProfile?: boolean;
     isMessage?: boolean;
     isActionButton?: boolean;
     shouldHighlight?: boolean;
-}
+};
 
 const clickTimers = new Map<string, any>();
 

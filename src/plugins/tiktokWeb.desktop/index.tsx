@@ -32,7 +32,6 @@ export default definePlugin({
     dependencies: ["TitleBarButtonsAPI"],
     settings,
 
-
     start() {
         addTitleBarButton("vc-webapp-TikTok", () => renderWebAppButton("TikTok", Native, Icon), TitleBarOrder.TikTok);
     },

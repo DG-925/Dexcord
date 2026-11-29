@@ -27,11 +27,13 @@ import { Margins } from "@components/margins";
 import { Paragraph } from "@components/Paragraph";
 import { Span } from "@components/Span";
 import { TooltipContainer } from "@components/TooltipContainer";
-import { Devs } from "@utils/constants";
+import { Devs, EquicordDevs, SUPPORT_CHANNEL_IDS } from "@utils/constants";
 import { classNameFactory } from "@utils/css";
 import { Logger } from "@utils/Logger";
 import definePlugin, { OptionType } from "@utils/types";
-import { React, TextInput, useState } from "@webpack/common";
+import { chooseFile, saveFile } from "@utils/web";
+import { Message } from "@vencord/discord-types";
+import { React, Select, showToast, TextInput, UserStore, useState } from "@webpack/common";
 
 const cl = classNameFactory("vc-textReplace-");
 
@@ -40,6 +42,7 @@ interface Rule {
     find: string;
     replace: string;
     onlyIfIncludes: string;
+    scope: string;
     id: string;
 }
 
@@ -60,10 +63,12 @@ const makeEmptyRule: () => Rule = () => ({
     find: "",
     replace: "",
     onlyIfIncludes: "",
+    scope: "myMessages",
     id: crypto.randomUUID()
 });
 
 const makeEmptyRuleArray = () => [makeEmptyRule()];
+const RULE_SETTINGS: ("stringRules" | "regexRules")[] = ["stringRules", "regexRules"];
 
 const settings = definePluginSettings({
     replace: {
@@ -85,6 +90,7 @@ const settings = definePluginSettings({
                         rulesArray={regexRules}
                         isRegex
                     />
+                    <TextReplaceImportExport />
                 </>
             );
         }
@@ -100,6 +106,49 @@ const settings = definePluginSettings({
         description: "Rules for replacing text using regular expressions."
     }
 });
+
+function TextReplaceImportExport() {
+    return (
+        <div>
+            <Heading className={Margins.bottom8}>Import and Export</Heading>
+            <Paragraph>Export your rules as a JSON file or import rules to add them to your existing rules.</Paragraph>
+            <Flex className={cl("import-export-buttons")}>
+                <Button onClick={exportRules}>Export JSON</Button>
+                <Button onClick={importRules}>Import JSON</Button>
+            </Flex>
+        </div>
+    );
+}
+
+function exportRules() {
+    const { stringRules, regexRules } = settings.plain;
+    const json = JSON.stringify({ stringRules, regexRules }, (key, value) => key === "id" ? undefined : value, 4);
+
+    if (IS_DISCORD_DESKTOP) DiscordNative.fileManager.saveWithDialog(new TextEncoder().encode(json), "textreplace-rules.json");
+    else saveFile(new File([json], "textreplace-rules.json", { type: "application/json" }));
+}
+
+async function importRules() {
+    const file = await chooseFile("application/json");
+    if (!file) return;
+
+    try {
+        const data = JSON.parse(await file.text());
+
+        for (const key of RULE_SETTINGS) {
+            const imported = (data[key] ?? [])
+                .filter((rule: Rule) => typeof rule?.find === "string" && rule.find)
+                .map((rule: Rule) => ({ ...makeEmptyRule(), ...rule, id: crypto.randomUUID() }));
+
+            settings.store[key] = [...settings.plain[key].filter(rule => !isEmptyRule(rule)), ...imported, makeEmptyRule()];
+        }
+
+        showToast({ text: "Rules imported successfully.", variant: "success" });
+    } catch (err) {
+        new Logger("TextReplace").error("Failed to import rules:", err);
+        showToast({ text: "Could not import rules. Choose a valid TextReplace JSON file.", variant: "critical" });
+    }
+}
 
 function stringToRegex(str: string) {
     const match = str.match(/^(\/)?(.+?)(?:\/([gimsuyv]*))?$/); // Regex to match regex
@@ -172,6 +221,7 @@ function matchesRuleSearch(rule: Rule, query: string) {
 
 function normalizeRule(rule: Rule) {
     rule.name ??= "";
+    rule.scope ??= "myMessages";
     rule.id ??= crypto.randomUUID();
 }
 
@@ -194,6 +244,12 @@ function TextReplace({ title, description, rulesArray, isRegex = false }: TextRe
             rulesArray.splice(index, 1);
         }
     }
+
+    const scopeOptions = [
+        { label: "Apply to your messages (visible to everyone)", value: "myMessages" },
+        { label: "Apply to others' messages (only visible to you)", value: "othersMessages" },
+        { label: "Apply to all messages", value: "allMessages" }
+    ];
 
     const filteredRules = rulesArray.reduce((acc: RuleWithIndex[], rule, index) => {
         if (matchesRuleSearch(rule, searchQuery)) {
@@ -293,6 +349,14 @@ function TextReplace({ title, description, rulesArray, isRegex = false }: TextRe
                                             onChange={e => onChange(e, index, "onlyIfIncludes")}
                                         />
                                     </div>
+                                    <div style={{ marginTop: "0.25em" }}>
+                                        <Select
+                                            options={scopeOptions}
+                                            isSelected={e => e === rule.scope}
+                                            select={e => onChange(e, index, "scope")}
+                                            serialize={e => e}
+                                        />
+                                    </div>
                                     {isRegex && renderFindError(rule.find)}
                                     <Button
                                         className={cl("delete-button")}
@@ -350,13 +414,13 @@ function TextReplaceTesting() {
             <Heading className={Margins.bottom8}>Rule Tester</Heading>
             <Flex flexDirection="column" gap={6}>
                 <TextInput placeholder="Type a message to test rules on" onChange={setValue} />
-                <TextInput placeholder="Message with rules applied" editable={false} value={applyRules(value)} style={{ opacity: 0.7 }} />
+                <TextInput placeholder="Message with rules applied" editable={false} value={applyRules(value, "allMessages")} style={{ opacity: 0.7 }} />
             </Flex>
         </div>
     );
 }
 
-function applyRules(content: string): string {
+function applyRules(content: string, scope: "myMessages" | "othersMessages" | "allMessages"): string {
     if (content.length === 0) {
         return content;
     }
@@ -364,6 +428,7 @@ function applyRules(content: string): string {
     for (const rule of settings.store.stringRules) {
         if (!rule.find) continue;
         if (rule.onlyIfIncludes && !content.includes(rule.onlyIfIncludes)) continue;
+        if (rule.scope !== "allMessages" && rule.scope !== scope && scope !== "allMessages") continue;
 
         content = ` ${content} `.replaceAll(rule.find, rule.replace.replaceAll("\\n", "\n")).replace(/^\s|\s$/g, "");
     }
@@ -371,6 +436,7 @@ function applyRules(content: string): string {
     for (const rule of settings.store.regexRules) {
         if (!rule.find) continue;
         if (rule.onlyIfIncludes && !content.includes(rule.onlyIfIncludes)) continue;
+        if (rule.scope !== "allMessages" && rule.scope !== scope && scope !== "allMessages") continue;
 
         try {
             const regex = stringToRegex(rule.find);
@@ -384,14 +450,42 @@ function applyRules(content: string): string {
     return content;
 }
 
-const TEXT_REPLACE_RULES_CHANNEL_ID = "1102784112584040479";
+function modifyIncomingMessage(message: Message) {
+    const currentUser = UserStore.getCurrentUser();
+    const messageAuthor = message.author;
+
+    if (!message.content || !currentUser?.id || !messageAuthor?.id || messageAuthor.id === currentUser.id) {
+        return message.content;
+    }
+
+    return applyRules(message.content, "othersMessages");
+}
+
+const TEXT_REPLACE_RULES_EXEMPT_CHANNEL_IDS = [
+    "1102784112584040479", // Vencord's Text Replace Rules Channel
+    "1419347113745059961", // Equicord's Requests Channel
+    ...SUPPORT_CHANNEL_IDS
+];
+
 export default definePlugin({
     name: "TextReplace",
     description: "Replace text in your messages. You can find pre-made rules in the #textreplace-rules channel in Vencord's Server",
+    dependencies: ["MessagePopoverAPI"],
     tags: ["Chat", "Customisation", "Utility"],
-    authors: [Devs.AutumnVN, Devs.TheKodeToad],
-
+    authors: [Devs.AutumnVN, Devs.TheKodeToad, EquicordDevs.Etorix, EquicordDevs.Ape, EquicordDevs.rot],
+    isModified: true,
     settings,
+    modifyIncomingMessage,
+
+    patches: [
+        {
+            find: "!1,hideSimpleEmbedContent",
+            replacement: {
+                match: /(let{toAST:.{0,125}?)\(\i\?\?\i\).content/,
+                replace: "const textReplaceContent=$self.modifyIncomingMessage(arguments[2]?.contentMessage??arguments[1]);$1textReplaceContent"
+            }
+        },
+    ],
 
     start() {
         const { stringRules, regexRules } = settings.store;
@@ -401,8 +495,8 @@ export default definePlugin({
     },
 
     onBeforeMessageSend(channelId, msg) {
-        // Channel used for sharing rules, applying rules here would be messy
-        if (channelId === TEXT_REPLACE_RULES_CHANNEL_ID) return;
-        msg.content = applyRules(msg.content);
+        // Replacing text in channels used for sharing/requesting rules may be messy.
+        if (TEXT_REPLACE_RULES_EXEMPT_CHANNEL_IDS.includes(channelId)) return;
+        msg.content = applyRules(msg.content, "myMessages");
     }
 });

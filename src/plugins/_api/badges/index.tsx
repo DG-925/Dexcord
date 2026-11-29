@@ -20,20 +20,19 @@ import "./fixDiscordBadgePadding.css";
 
 import { _getBadges, BadgePosition, BadgeRarity, BadgeUserArgs, DirectoryBadge, ProfileBadge } from "@api/Badges";
 import ErrorBoundary from "@components/ErrorBoundary";
-import { Flex } from "@components/Flex";
-import { Heart } from "@components/Heart";
 import { CopyIcon, LinkIcon } from "@components/Icons";
-import { Paragraph } from "@components/Paragraph";
-import DonateButton from "@components/settings/DonateButton";
 import { openContributorModal } from "@components/settings/tabs";
-import { Text } from "@components/Text";
 import { Devs } from "@utils/constants";
 import { copyWithToast } from "@utils/discord";
 import { Logger } from "@utils/Logger";
-import { Margins } from "@utils/margins";
-import { shouldShowContributorBadge } from "@utils/misc";
+import { shouldShowContributorBadge, shouldShowEquicordContributorBadge } from "@utils/misc";
 import definePlugin from "@utils/types";
-import { ContextMenuApi, Menu, Modal, openModal, showToast, UserStore } from "@webpack/common";
+import { ContextMenuApi, Menu, showToast, UserStore } from "@webpack/common";
+
+import Plugins, { PluginMeta } from "~plugins";
+
+import { BadgeDirectoryDetail } from "./BadgeDirectoryDetail";
+import { EquicordDonorModal, EquicordTranslatorModal, VencordDonorModal } from "./modals";
 
 const ContributorBadge: ProfileBadge = {
     id: "vencord_contributor_badge",
@@ -47,6 +46,48 @@ const ContributorBadge: ProfileBadge = {
     onClick: (_, { userId }) => openContributorModal(UserStore.getUser(userId))
 };
 
+const EquicordContributorBadge: ProfileBadge = {
+    id: "equicord_contributor_badge",
+    description: "Equicord Contributor",
+    infoLabel: "Equicord",
+    rarity: BadgeRarity.MYTHIC,
+    iconSrc: "https://cdn.discordapp.com/emojis/1563740725726683167.webp?size=128",
+    largeIconSrc: "https://cdn.discordapp.com/emojis/1563740725726683167.webp?size=512",
+    position: BadgePosition.START,
+    shouldShow: ({ userId }) => shouldShowEquicordContributorBadge(userId),
+    onClick: (_, { userId }) => openContributorModal(UserStore.getUser(userId)),
+    props: {
+        style: {
+            borderRadius: "50%",
+            transform: "scale(0.9)"
+        }
+    },
+};
+
+const UserPluginContributorBadge: ProfileBadge = {
+    id: "user_plugin_contributor_badge",
+    description: "User Plugin Contributor",
+    infoLabel: "Equicord",
+    rarity: BadgeRarity.MYTHIC,
+    iconSrc: "https://cdn.discordapp.com/emojis/1419345679729295420.webp?size=128",
+    largeIconSrc: "https://cdn.discordapp.com/emojis/1419345679729295420.webp?size=512",
+    position: BadgePosition.START,
+    shouldShow: ({ userId }) => {
+        if (!IS_DEV) return false;
+        const allPlugins = Object.values(Plugins);
+        return allPlugins.some(p => {
+            const pluginMeta = PluginMeta[p.name];
+            return pluginMeta?.userPlugin && p.authors.some(a => a.id.toString() === userId);
+        });
+    },
+    onClick: (_, { userId }) => openContributorModal(UserStore.getUser(userId)),
+    props: {
+        style: {
+            borderRadius: "50%",
+            transform: "scale(0.9)"
+        }
+    },
+};
 
 interface DonorBadge {
     tooltip?: string;
@@ -55,15 +96,27 @@ interface DonorBadge {
 }
 
 let DonorBadges = {} as Record<string, Array<DonorBadge>>;
+let EquicordDonorBadges = {} as Record<string, Array<Record<"tooltip" | "badge", string>>>;
 let DirectoryBadges = {} as Record<string, DirectoryBadge>;
+let directoryState = {} as {
+    badge?: DirectoryBadge;
+    userId?: string;
+    isViewingOtherUser?: boolean;
+};
 
-async function loadBadges(noCache = false) {
+async function loadBadges(url: string, noCache = false) {
     const init = {} as RequestInit;
-    if (noCache)
-        init.cache = "no-cache";
+    if (noCache) init.cache = "no-cache";
 
-    DonorBadges = await fetch("https://badges.vencord.dev/badges.json", init)
-        .then(r => r.json());
+    return await fetch(url, init).then(r => r.json());
+}
+
+async function loadAllBadges(noCache = false) {
+    const vencordBadges = await loadBadges("https://badges.vencord.dev/badges.json", noCache);
+    const equicordBadges = await loadBadges("https://badge.equicord.org/badges.json", noCache);
+
+    DonorBadges = vencordBadges;
+    EquicordDonorBadges = equicordBadges;
     DirectoryBadges = {};
 }
 
@@ -76,7 +129,7 @@ function toDirectoryBadge(b: ProfileBadge, userId: string): DirectoryBadge {
         badge_id: id,
         name: b.name ?? b.description ?? "",
         description: b.detail ?? b.description ?? b.name ?? "",
-        info_label: b.infoLabel ?? "Vencord",
+        info_label: b.infoLabel ?? "Equicord",
         rarity: b.rarity ?? BadgeRarity.COMMON,
         simple_icon_url: b.iconSrc!,
         complex_icon_static_url: b.largeIconSrc ?? b.iconSrc!,
@@ -84,11 +137,13 @@ function toDirectoryBadge(b: ProfileBadge, userId: string): DirectoryBadge {
         is_earnable: false,
         owned: true,
         hidden: false,
-        tiers: []
+        tiers: [],
+        userId,
+        originalBadgeId: b.id
     };
 }
 
-function BadgeContextMenu({ badge }: { badge: Omit<ProfileBadge, "id"> & BadgeUserArgs; }) {
+export function BadgeContextMenu({ badge }: { badge: Omit<ProfileBadge, "id"> & BadgeUserArgs; }) {
     return (
         <Menu.Menu
             navId="vc-badge-context"
@@ -165,10 +220,20 @@ export default definePlugin({
         },
         {
             find: "badge_directory_closed",
-            replacement: {
-                match: /(\i\.\i\.getBadges\((\i)\))(?=:\[\],\[\2\]\))/,
-                replace: "[...$1,...$self.getDirectoryBadges($2)]"
-            }
+            replacement: [
+                {
+                    match: /(\i\.\i\.getBadges\((\i)\))(?=:\[\],\[\2\]\))/,
+                    replace: "[...$1,...$self.getDirectoryBadges($2)]"
+                },
+                {
+                    match: /(?<=\}\),)(?=null!=(\i)&&(?:\(\i\?)?\(0,\i\.jsx\)\(\i,\{badge:\1,.{0,100}?isViewingOtherUser:(\i),.{0,100}?displayedUserId:(\i))/,
+                    replace: "$self.setDirectoryBadgeState($1,$3,$2),"
+                },
+                {
+                    match: /(?<=!\i&&\i)(?=\]\}\))/,
+                    replace: ",$self.renderDirectoryBadgeContent()"
+                }
+            ]
         }
     ],
 
@@ -177,25 +242,29 @@ export default definePlugin({
         return DonorBadges;
     },
 
+    get EquicordDonorBadges() {
+        return EquicordDonorBadges;
+    },
+
     toolboxActions: {
         async "Refetch Badges"() {
-            await loadBadges(true);
+            await loadAllBadges(true);
             showToast({ text: "Successfully refetched badges!", variant: "success" });
         }
     },
 
-    userProfileBadge: ContributorBadge,
+    userProfileBadges: [ContributorBadge, EquicordContributorBadge, UserPluginContributorBadge],
 
     async start() {
-        await loadBadges();
-
+        await loadAllBadges();
         clearInterval(intervalId);
-        intervalId = setInterval(loadBadges, 1000 * 60 * 30); // 30 minutes
+        intervalId = setInterval(loadAllBadges, 1000 * 60 * 30); // 30 minutes
     },
 
     async stop() {
         clearInterval(intervalId);
         DirectoryBadges = {};
+        directoryState = {};
     },
 
     getBadges(profile: { userId: string; guildId: string; }) {
@@ -233,6 +302,28 @@ export default definePlugin({
         return <Component {...badge} />;
     }, { noop: true }),
 
+    setDirectoryBadgeState(badge?: DirectoryBadge, userId?: string, isViewingOtherUser?: boolean) {
+        directoryState = { badge, userId, isViewingOtherUser };
+        return null;
+    },
+
+    renderDirectoryBadgeContent() {
+        const badgeId = typeof directoryState.badge?.badge_id === "string"
+            ? directoryState.badge.badge_id
+            : typeof directoryState.badge?.badge_id === "number"
+                ? String(directoryState.badge.badge_id)
+                : "";
+
+        return (
+            <ErrorBoundary key={badgeId} noop>
+                <BadgeDirectoryDetail
+                    badge={directoryState.badge}
+                    userId={directoryState.userId}
+                    isViewingOtherUser={directoryState.isViewingOtherUser}
+                />
+            </ErrorBoundary>
+        );
+    },
 
     getBadgeMouseEventHandlers(badge: ProfileBadge & BadgeUserArgs) {
         const handlers = {} as Record<string, (e: React.MouseEvent) => void>;
@@ -275,63 +366,33 @@ export default definePlugin({
                     ContextMenuApi.openContextMenu(event, () => <BadgeContextMenu badge={badge} />);
                 },
                 onClick() {
-                    openModal(props => (
-                        <ErrorBoundary noop onError={() => {
-                            props.onClose();
-                            VencordNative.native.openExternal("https://github.com/sponsors/Vendicated");
-                        }}>
-                            <Modal
-                                {...props}
-                                title={
-                                    <Text
-                                        size="lg"
-                                        weight="semibold"
-                                        style={{
-                                            width: "100%",
-                                            textAlign: "center"
-                                        }}
-                                    >
-                                        <Flex justifyContent="center" alignItems="center" gap="0.5em">
-                                            <Heart />
-                                            Vencord Donor
-                                        </Flex>
-                                    </Text>
-                                }
-                            >
-                                <div>
-                                    <Flex>
-                                        <img
-                                            role="presentation"
-                                            src="https://cdn.discordapp.com/emojis/1026533070955872337.png"
-                                            alt=""
-                                            style={{ margin: "auto" }}
-                                        />
-                                        <img
-                                            role="presentation"
-                                            src="https://cdn.discordapp.com/emojis/1026533090627174460.png"
-                                            alt=""
-                                            style={{ margin: "auto" }}
-                                        />
-                                    </Flex>
-                                    <div style={{ padding: "1em" }}>
-                                        <Paragraph>
-                                            This badge is a special perk for Vencord Donors
-                                        </Paragraph>
-                                        <Paragraph className={Margins.top16}>
-                                            Please consider supporting the development of Vencord by becoming a donor. It would mean a lot!!
-                                        </Paragraph>
-                                    </div>
-                                </div>
-                                <div>
-                                    <Flex justifyContent="center" style={{ width: "100%" }}>
-                                        <DonateButton variant="overlayPrimary" />
-                                    </Flex>
-                                </div>
-                            </Modal>
-                        </ErrorBoundary>
-                    ));
+                    return VencordDonorModal();
                 },
             } satisfies ProfileBadge;
         });
+    },
+
+    getEquicordDonorBadges(userId: string) {
+        return EquicordDonorBadges[userId]?.map((badge, idx) => ({
+            id: `equicord_donor_badge_${idx}`,
+            iconSrc: badge.badge,
+            description: badge.tooltip,
+            name: badge.tooltip,
+            infoLabel: badge.tooltip === "Equicord Translator" ? "Equicord" : "Equicord Donor",
+            rarity: BadgeRarity.MYTHIC,
+            position: BadgePosition.START,
+            props: {
+                style: {
+                    borderRadius: "50%",
+                    transform: "scale(0.9)" // The image is a bit too big compared to default badges
+                }
+            },
+            onContextMenu(event, badge) {
+                ContextMenuApi.openContextMenu(event, () => <BadgeContextMenu badge={badge} />);
+            },
+            onClick() {
+                return badge.tooltip === "Equicord Translator" ? EquicordTranslatorModal() : EquicordDonorModal();
+            },
+        } satisfies ProfileBadge));
     }
 });

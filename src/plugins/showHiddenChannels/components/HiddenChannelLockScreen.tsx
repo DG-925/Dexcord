@@ -19,6 +19,7 @@
 import ErrorBoundary from "@components/ErrorBoundary";
 import { Heading } from "@components/Heading";
 import { Paragraph } from "@components/Paragraph";
+import { Text } from "@components/Text";
 import { cl } from "@plugins/showHiddenChannels";
 import { classes } from "@utils/misc";
 import { formatDurationVerbose } from "@utils/text";
@@ -106,36 +107,44 @@ function HiddenChannelLockScreen({ channel }: { channel: Channel; }) {
                 )}
 
                 {(rateLimitPerUser ?? 0) > 0 &&
-                    <Paragraph size="md">Slowmode: {formatDurationVerbose(rateLimitPerUser!, "seconds")}</Paragraph>
+                    <Text size="md">Slowmode: {formatDurationVerbose(rateLimitPerUser!, "seconds")}</Text>
                 }
                 {(defaultThreadRateLimitPerUser ?? 0) > 0 &&
-                    <Paragraph size="md">
+                    <Text size="md">
                         Default thread slowmode: {formatDurationVerbose(defaultThreadRateLimitPerUser!, "seconds")}
-                    </Paragraph>
+                    </Text>
                 }
                 {((channel.isGuildVoice() || channel.isGuildStageVoice()) && bitrate != null) &&
-                    <Paragraph size="md">Bitrate: {bitrate} bits</Paragraph>
+                    <Text size="md">
+                        Bitrate: {bitrate} bits
+                    </Text>
                 }
                 {rtcRegion !== undefined &&
-                    <Paragraph size="md">Region: {rtcRegion ?? "Automatic"}</Paragraph>
+                    <Text size="md">
+                        Region: {rtcRegion ?? "Automatic"}
+                    </Text>
                 }
                 {(channel.isGuildVoice() || channel.isGuildStageVoice()) &&
-                    <Paragraph size="md">Video quality mode: {VideoQualityModesToNames[videoQualityMode ?? VideoQualityModes.AUTO]}</Paragraph>
+                    <Text size="md">Video quality mode: {VideoQualityModesToNames[videoQualityMode ?? VideoQualityModes.AUTO]}</Text>
                 }
                 {(defaultAutoArchiveDuration ?? 0) > 0 &&
-                    <Paragraph size="md">
+                    <Text size="md">
                         Default inactivity duration before archiving {channel.isForumChannel() ? "posts" : "threads"}:
                         {" " + formatDurationVerbose(defaultAutoArchiveDuration!, "minutes")}
-                    </Paragraph>
+                    </Text>
                 }
                 {defaultForumLayout != null &&
-                    <Paragraph size="md">Default layout: {ForumLayoutTypesToNames[defaultForumLayout]}</Paragraph>
+                    <Text size="md">
+                        Default layout: {ForumLayoutTypesToNames[defaultForumLayout]}
+                    </Text>
                 }
                 {defaultSortOrder != null &&
-                    <Paragraph size="md">Default sort order: {SortOrderTypesToNames[defaultSortOrder]}</Paragraph>
+                    <Text size="md">
+                        Default sort order: {SortOrderTypesToNames[defaultSortOrder]}
+                    </Text>
                 }
                 {channel.hasFlag(ChannelFlags.REQUIRE_TAG) &&
-                    <Paragraph size="md">Posts on this forum require a tag to be set.</Paragraph>
+                    <Text size="md">Posts on this forum require a tag to be set.</Text>
                 }
             </div>
         </div>

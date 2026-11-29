@@ -1,7 +1,11 @@
 # Authoring Plugins
 
-All public plugins go in `src/plugins`. Use `src/userplugins` for local private plugins.
-Folder names can be suffixed to limit scope, e.g. `myPlugin.desktop`. Scopes are `web, browser, discordDesktop, vesktop, desktop, dev`
+Equicord plugins go in `src/equicordplugins`. `src/plugins` holds upstream Vencord plugins; set `isModified: true` on any you change. Use `src/userplugins` for local private plugins.
+Folder names can be suffixed to limit scope, e.g. `myPlugin.desktop`. Scopes are `web, browser, discordDesktop, vesktop, equibop, desktop, dev`
+
+Use `Devs` or `EquicordDevs` from `@utils/constants` for `authors`, never inline objects.
+
+See `.rules` for the full Equicord rules.
 
 Look at existing plugins for examples. See the `PluginDef` interface for all available methods.
 

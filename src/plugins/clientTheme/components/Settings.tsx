@@ -13,11 +13,10 @@ import { relativeLuminance } from "@plugins/clientTheme/utils/colorUtils";
 import { createOrUpdateThemeColorVars } from "@plugins/clientTheme/utils/styleUtils";
 import { classNameFactory } from "@utils/css";
 import { Margins } from "@utils/margins";
-import { findByCodeLazy, findStoreLazy } from "@webpack";
-import { ColorPicker, ThemeStore, useStateFromStores } from "@webpack/common";
+import { findByCodeLazy } from "@webpack";
+import { ClientThemesBackgroundStore, ColorPicker, ThemeStore, useStateFromStores } from "@webpack/common";
 
 const saveClientTheme = findByCodeLazy('type:"UNSYNCED_USER_SETTINGS_UPDATE', '"system"===');
-const NitroThemeStore = findStoreLazy("ClientThemesBackgroundStore");
 
 const cl = classNameFactory("vc-clientTheme-");
 
@@ -44,7 +43,7 @@ export function ThemeSettingsComponent() {
     const isLightTheme = currentTheme === "light";
     const oppositeTheme = isLightTheme ? "Dark" : "Light";
 
-    const nitroThemeEnabled = useStateFromStores([NitroThemeStore], () => NitroThemeStore.gradientPreset != null);
+    const nitroThemeEnabled = useStateFromStores([ClientThemesBackgroundStore], () => ClientThemesBackgroundStore.gradientPreset != null);
 
     const selectedLuminance = relativeLuminance(settings.store.color);
 

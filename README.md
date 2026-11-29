@@ -1,8 +1,8 @@
 # ProCord
 
-A Discord client mod based on [Vencord](https://github.com/Vendicated/Vencord), with extra built-in plugins and Arabic plugin settings.
+A Discord client mod based on [Equicord](https://github.com/Equicord/Equicord) and [Vencord](https://github.com/Vendicated/Vencord), with about 390 plugins: everything from Vencord and Equicord, plus ProCord's own plugins and Arabic plugin settings.
 
-## What's different from Vencord
+## ProCord's own plugins
 
 - **⚡ AntiLag**: a title bar button with live RAM / CPU stats, a freeze meter, one-click Free RAM and Clear cache, potato mode and auto-cleaning.
 - **🎚️ VoiceMeeter**: a mixer button next to camera and screen share in the voice panel. It opens a mixer for your mic (voice activity or push to talk, noise and echo options), your output, and everyone in the call: volume, pan, mute and solo per person, search, sorting, mute all, reset all and saved presets. It can also control a real [Voicemeeter](https://vb-audio.com/Voicemeeter/) install.
@@ -12,9 +12,7 @@ A Discord client mod based on [Vencord](https://github.com/Vendicated/Vencord), 
 - **🫥 ScreenshotBlur**: press Ctrl+Shift+B to blur names, profile pictures, server icons and mentions, so screenshots are safe to share.
 - **🚨 PanicButton**: press Ctrl+Alt+P anywhere, even in a game, to hide Discord and its popups, mute your mic and switch to the Friends page. Press it again to bring everything back.
 - **👥 FriendsSorter**: sort your friends list by name, status, who you talked to recently, or newest friends.
-- **📁 CustomFolderIcons**: right-click a server folder to give it any image as its icon (from Equicord, by sadan).
 - **🔴 BusyWhenStreaming**: Do Not Disturb while you share your screen, then your status goes back.
-- **🎨 MessageColors**: colour codes like `#FF0042`, `rgb()` and `hsl()` in messages show their colour (from Equicord, by Hen).
 - **🌤️ WeatherWidget**: the weather for your city in the title bar, with a 3-day forecast (data from Open-Meteo).
 - **📝 BioSwitcher**: save several bios and switch between them in one click, or with `/bio`.
 - **🪪 NameHistory**: your friends' old usernames and display names, in their profile and when you right-click them.
@@ -53,17 +51,19 @@ GitHub Actions builds everything when `main` changes:
 - [`devbuild`](https://github.com/DG-925/ProCord/releases/tag/devbuild): the ProCord files the installer and the updater download (`.github/workflows/build.yml`).
 - [`installer`](https://github.com/DG-925/ProCord/releases/tag/installer): `ProCordInstaller.exe`, `ProCordInstallerCli.exe` and a Linux CLI (`.github/workflows/installer.yml`).
 
-## Staying up to date with Vencord
+## Staying up to date
+
+ProCord merges updates from Equicord, which itself follows Vencord:
 
 ```sh
-git remote add upstream https://github.com/Vendicated/Vencord.git
-git fetch upstream
-git merge upstream/main
+git remote add equicord https://github.com/Equicord/Equicord.git
+git fetch equicord
+git merge equicord/main
 ```
 
 ## Credits and license
 
-ProCord is GPL-3.0-or-later, like everything it's built from: [Vencord](https://github.com/Vendicated/Vencord) and its [installer](https://github.com/Vencord/Installer) by Vendicated and contributors and the Arabic translations from [BRQCord](https://github.com/Qwwc/BRQCord) by Qwwc. ProCord isn't affiliated with or endorsed by the Vencord project.
+ProCord is GPL-3.0-or-later, like everything it's built from: [Equicord](https://github.com/Equicord/Equicord) by the Equicord team, [Vencord](https://github.com/Vendicated/Vencord) and its [installer](https://github.com/Vencord/Installer) by Vendicated and contributors, and the Arabic translations from [BRQCord](https://github.com/Qwwc/BRQCord) by Qwwc. ProCord isn't affiliated with or endorsed by the Vencord or Equicord projects.
 
 ## Disclaimer
 

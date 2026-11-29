@@ -14,6 +14,19 @@
             }
         },
         {
+            // for use with the vencord companion extension
+            "label": "Build Companion Reporter",
+            "type": "shell",
+            "command": "pnpm build --dev --reporter --companion-test",
+            "presentation": {
+                "echo": true,
+                "reveal": "silent",
+                "panel": "shared",
+                "showReuseMessage": true,
+                "clear": true
+            }
+        },
+        {
             "label": "Reporter",
             "detail": "Build with the reporter that will test all patches and finds, then report errors to console",
             "type": "shell",

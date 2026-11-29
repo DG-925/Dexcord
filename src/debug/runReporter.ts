@@ -4,11 +4,26 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
+import { initWs } from "@plugins/devCompanion.dev/initWs";
 import { Logger } from "@utils/Logger";
 import * as Webpack from "@webpack";
 import { getBuildNumber, patches } from "@webpack/patcher";
 
 import { loadLazyChunks } from "./loadLazyChunks";
+import { reporterData } from "./reporterData";
+
+const LazySearchNames: Partial<Record<Webpack.TypeWebpackSearchHistory, string>> = {
+    find: "findLazy",
+    findByProps: "findByPropsLazy",
+    findByCode: "findByCodeLazy",
+    findStore: "findStoreLazy",
+    findComponent: "findComponentLazy",
+    findComponentByCode: "findComponentByCodeLazy",
+    findExportedComponent: "findExportedComponentLazy",
+    findCssClasses: "findCssClassesLazy",
+    mapMangledModule: "mapMangledModuleLazy",
+    extractAndLoadChunks: "extractAndLoadChunksLazy"
+};
 
 async function runReporter() {
     const ReporterLogger = new Logger("Reporter");
@@ -41,7 +56,7 @@ async function runReporter() {
             } catch { }
         }
 
-        if (IS_REPORTER && IS_WEB && !IS_VESKTOP) {
+        if (IS_REPORTER && IS_WEB && !IS_VESKTOP && !IS_EQUIBOP) {
             console.log("[REPORTER_META]", {
                 buildNumber: getBuildNumber(),
                 buildHash: window.GLOBAL_ENV.SENTRY_TAGS.buildId
@@ -51,6 +66,8 @@ async function runReporter() {
         for (const patch of patches) {
             if (!patch.all) {
                 new Logger("WebpackPatcher").warn(`Patch by ${patch.plugin} found no module (Module id is -): ${patch.find}`);
+                if (IS_COMPANION_TEST)
+                    reporterData.failedPatches.foundNoModule.push(patch);
             }
         }
 
@@ -61,7 +78,7 @@ async function runReporter() {
         //     }
         // }
 
-        for (const [searchType, args] of Webpack.lazyWebpackSearchHistory) {
+        for (const [searchType, args, stack] of Webpack.lazyWebpackSearchHistory) {
             let method = searchType;
 
             if (searchType === "findComponent") method = "find";
@@ -93,7 +110,7 @@ async function runReporter() {
 
                 if (result == null || (result.$$vencordGetWrappedComponent != null && result.$$vencordGetWrappedComponent() == null)) throw new Error("Webpack Find Fail");
             } catch (e) {
-                let logMessage = searchType;
+                let logMessage = LazySearchNames[searchType] ?? searchType;
                 if (method === "find" || method === "proxyLazyWebpack" || method === "LazyComponentWebpack") {
                     if (args[0].$$vencordProps != null) {
                         logMessage += `(${args[0].$$vencordProps.map(arg => `"${arg}"`).join(", ")})`;
@@ -104,22 +121,34 @@ async function runReporter() {
                     logMessage += `([${args[0].map(arg => `"${arg}"`).join(", ")}], ${args[1].toString()})`;
                 } else if (method === "mapMangledModule") {
                     const failedMappings = Object.keys(args[1]).filter(key => result?.[key] == null);
+                    const mappings = failedMappings.map(mapping => {
+                        const filter = args[1][mapping];
+                        if (filter.$$vencordProps == null) return `\t${mapping}: ${filter.toString().slice(0, 147)}...`;
 
-                    logMessage += `("${args[0]}", {\n${failedMappings.map(mapping => `\t${mapping}: ${args[1][mapping].toString().slice(0, 147)}...`).join(",\n")}\n})`;
+                        return `\t${mapping}: filters.${filter.$$vencordFilter}(${filter.$$vencordProps.map(arg => `'${arg}'`).join(", ")})`;
+                    });
+
+                    logMessage += `('${args[0]}', {\n${mappings.join(",\n")}\n})`;
                 } else {
                     logMessage += `(${args.map(arg => `"${arg}"`).join(", ")})`;
                 }
-
-                ReporterLogger.log("Webpack Find Fail:", logMessage);
+                if (IS_COMPANION_TEST)
+                    reporterData.failedWebpack[method].push(args.map(a => String(a)));
+                ReporterLogger.log("Webpack Find Fail:", logMessage, stack?.split("\n")[2]);
             }
         }
 
+        // if we are running the reporter with companion integration, send the list to vscode as soon as we can
+        if (IS_COMPANION_TEST)
+            initWs();
         ReporterLogger.log("Finished test");
     } catch (e) {
         ReporterLogger.log("A fatal error occurred:", e);
     }
 }
 
-// Run after the Vencord object has been created.
-// We need to add extra properties to it, and it is only created after all of Vencord code has ran
-setTimeout(runReporter, 0);
+// Imported in webpack for reporterData, wrap to avoid running reporter
+// Run after the Equicord object has been created.
+// We need to add extra properties to it, and it is only created after all of Equicord code has ran
+if (IS_REPORTER)
+    setTimeout(runReporter, 0);

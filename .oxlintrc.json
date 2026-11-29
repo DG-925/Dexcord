@@ -4,8 +4,7 @@
     "jsPlugins": [
         { "name": "simple-header", "specifier": "eslint-plugin-simple-header" },
         { "name": "@stylistic", "specifier": "@stylistic/eslint-plugin" },
-        { "name": "simple-import-sort", "specifier": "eslint-plugin-simple-import-sort" },
-        { "name": "path-alias", "specifier": "eslint-plugin-path-alias" }
+        { "name": "simple-import-sort", "specifier": "eslint-plugin-simple-import-sort" }
     ],
     "categories": {
         "correctness": "off"
@@ -13,7 +12,7 @@
     "options": {
         "typeAware": true
     },
-    "ignorePatterns": ["dist", "packages/vencord-types"],
+    "ignorePatterns": ["dist", "browser", "packages/vencord-types", "misc/bundle", "misc/scripts"],
     "settings": {
         "react": {
             "version": "18"
@@ -66,6 +65,10 @@
                 "@stylistic/spaced-comment": ["error", "always", { "markers": ["!"] }],
                 "@stylistic/no-extra-semi": "error",
                 "@stylistic/function-call-spacing": ["error", "never"],
+                "@stylistic/no-multiple-empty-lines": [
+                    "error",
+                    { "max": 1, "maxBOF": 0, "maxEOF": 0 }
+                ],
 
                 // Core Rules
                 "yoda": "error",
@@ -123,8 +126,7 @@
                         "ignoreRestSiblings": true,
                         "destructuredArrayIgnorePattern": "^_"
                     }
-                ],
-                "path-alias/no-relative": "error"
+                ]
             }
         },
         {

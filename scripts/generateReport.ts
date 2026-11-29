@@ -41,8 +41,10 @@ let metaData = {
 const browser = await pup.launch({
     headless: true,
     executablePath: process.env.CHROMIUM_BIN,
-    args: ["--no-sandbox"]
+    args: ["--no-sandbox", "--disable-setuid-sandbox"]
 });
+
+const browserJs = readFileSync("./dist/browser/browser.js", "utf-8");
 
 const page = await browser.newPage();
 await page.setUserAgent("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/108.0.0.0 Safari/537.36");
@@ -71,7 +73,10 @@ const report = {
     }[],
     otherErrors: [] as string[],
     ignoredErrors: [] as string[],
-    badWebpackFinds: [] as string[]
+    badWebpackFinds: [] as {
+        find: string;
+        source: string;
+    }[]
 };
 
 const IGNORED_DISCORD_ERRORS = [
@@ -80,20 +85,28 @@ const IGNORED_DISCORD_ERRORS = [
     "Downloading the full bad domains file",
     /\[GatewaySocket\].{0,110}Cannot access '/,
     "search for 'name' in undefined",
-    "Attempting to set fast connect zstd when unsupported"
+    "Attempting to set fast connect zstd when unsupported",
+    /Cannot read properties of undefined \(reading 'call'\)/,
+    "Could not complete Remote Auth login, trying to restart with a new Remote Auth session."
 ] as Array<string | RegExp>;
 
 function toCodeBlock(s: string, indentation = 0, isDiscord = false) {
     s = s.replace(/```/g, "`\u200B`\u200B`");
 
-    const indentationStr = Array(!isDiscord ? indentation : 0).fill(" ").join("");
-    return `\`\`\`\n${s.split("\n").map(s => indentationStr + s).join("\n")}\n${indentationStr}\`\`\``;
+    s = s.replace(/\\x([0-9A-Fa-f]{2})/g, (_, hex) =>
+        String.fromCharCode(parseInt(hex, 16))
+    );
+
+    const indentationStr = " ".repeat(!isDiscord ? indentation : 0);
+    const content = s.split("\n").map(s => indentationStr + s).join("\n");
+
+    return `\`\`\`\n${content}\n${indentationStr}\`\`\``;
 }
 
 async function printReport() {
     console.log();
 
-    console.log("# Vencord Report" + (CANARY ? " (Canary)" : ""));
+    console.log("# Equicord Report" + (CANARY ? " (Canary)" : ""));
 
     console.log();
 
@@ -108,7 +121,10 @@ async function printReport() {
     console.log();
 
     console.log("## Bad Webpack Finds");
-    report.badWebpackFinds.forEach(p => console.log("- " + toCodeBlock(p, "- ".length)));
+    report.badWebpackFinds.forEach(p => {
+        console.log(`- \`${p.source}\``);
+        console.log(`  - Find: ${toCodeBlock(p.find, "  - Find: ".length)}`);
+    });
 
     console.log();
 
@@ -163,7 +179,7 @@ async function printReport() {
             report.slowPatches.length > 0 && patchesToEmbed("Slow Patches", report.slowPatches, 0xf0b232),
             report.badWebpackFinds.length > 0 && {
                 title: "Bad Webpack Finds",
-                description: report.badWebpackFinds.map(f => toCodeBlock(f, 0, true)).join("\n") || "None",
+                description: report.badWebpackFinds.map(f => `**__${f.source}:__**\n${toCodeBlock(f.find, 0, true)}`).join("\n\n") || "None",
                 color: 0xff0000
             },
             report.badStarts.length > 0 && {
@@ -188,13 +204,13 @@ async function printReport() {
         if (embeds.length === 1) {
             embeds.push({
                 title: "No issues found",
-                description: "Seems like everything is working fine (for now) <:shipit:1330992641466433556>",
+                description: "Seems like everything is working fine (for now)",
                 color: 0x00ff00
             });
         }
 
         const body = JSON.stringify({
-            username: "Vencord Reporter" + (CANARY ? " (Canary)" : ""),
+            username: "Equicord Reporter" + (CANARY ? " (Canary)" : ""),
             embeds
         });
 
@@ -241,7 +257,7 @@ page.on("console", async e => {
 
     const firstArg = await rawArgs[0]?.jsonValue();
 
-    const isVencord = firstArg === "[Vencord]";
+    const isEquicord = firstArg === "[Equicord]";
     const isDebug = firstArg === "[PUP_DEBUG]";
     const isReporterMeta = firstArg === "[REPORTER_META]";
 
@@ -251,14 +267,14 @@ page.on("console", async e => {
     }
 
     outer:
-    if (isVencord) {
+    if (isEquicord) {
         try {
             var args = await Promise.all(e.args().map(a => a.jsonValue()));
         } catch {
             break outer;
         }
 
-        const [, tag, message, otherMessage] = args as Array<string>;
+        const [, tag, message, otherMessage, stack] = args as Array<string>;
 
         switch (tag) {
             case "WebpackPatcher:":
@@ -313,7 +329,11 @@ page.on("console", async e => {
                         break;
                     case "Webpack Find Fail:":
                         process.exitCode = 1;
-                        report.badWebpackFinds.push(otherMessage);
+
+                        const line = Number(stack?.match(/VencordWeb:(\d+)/)?.[1]) - 3;
+                        const source = browserJs.split("\n").slice(0, line).findLast(l => l.trimStart().startsWith("// src/"))?.trim().slice(3);
+
+                        report.badWebpackFinds.push({ find: otherMessage, source: source ?? "Unknown source" });
                         break;
                     case "Finished test":
                         await browser.close();
@@ -353,8 +373,8 @@ page.on("pageerror", (e: any) => {
 
 await page.evaluateOnNewDocument(`
     if (location.host.endsWith("discord.com")) {
-        ${readFileSync("./dist/browser.js", "utf-8")};
+        ${browserJs};
     }
 `);
 
-await page.goto(CANARY ? "https://canary.discord.com/login" : "https://discord.com/login");
+await page.goto(CANARY ? "https://canary.discord.com/login" : "https://discord.com/login", { timeout: 120000 });

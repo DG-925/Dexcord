@@ -30,6 +30,13 @@ const settings = definePluginSettings({
         default: true,
         restartNeeded: true
     },
+    disableStackDumping: {
+        type: OptionType.BOOLEAN,
+        description: "Print a native stack trace to the console when Discord crashes. Requires full restart.",
+        default: false,
+        restartNeeded: true,
+        target: "DESKTOP"
+    },
     allowBadgeTracking: {
         type: OptionType.BOOLEAN,
         description: "Still send the events needed for badges to track your progress (eg: hours played, hours streamed)",
@@ -46,6 +53,7 @@ export default definePlugin({
     name: "NoTrack",
     description: "Disable Discord's tracking (analytics/'science'), metrics and Sentry crash reporting",
     authors: [Devs.Cyn, Devs.Ven, Devs.Nuckyz, Devs.Arrow, Devs.Cramber],
+    tags: ["Utility"],
     required: true,
 
     settings,

@@ -117,7 +117,6 @@ export function useAwaiter<T>(factory: () => Promise<T>, providedOpts?: AwaiterO
                 opts.onError?.(error);
             });
 
-
         return () => void (isAlive = false);
     }, opts.deps);
 
@@ -153,6 +152,24 @@ export function useTimer({ interval = 1000, deps = [] }: TimerOpts) {
             clearInterval(intervalId);
         };
     }, deps);
+
+    return time;
+}
+interface FixedTimerOpts {
+    interval?: number;
+    initialTime?: number;
+}
+
+export function useFixedTimer({ interval = 1000, initialTime = Date.now() }: FixedTimerOpts) {
+    const [time, setTime] = useState(Date.now() - initialTime);
+
+    useEffect(() => {
+        const intervalId = setInterval(() => setTime(Date.now() - initialTime), interval);
+
+        return () => {
+            clearInterval(intervalId);
+        };
+    }, [initialTime]);
 
     return time;
 }

@@ -36,6 +36,7 @@ RendererSettings.addGlobalChangeListener(() => {
     }
 });
 
+ipcMain.handle(IpcEvents.GET_SETTINGS_DIR, () => SETTINGS_DIR);
 ipcMain.on(IpcEvents.GET_SETTINGS, e => e.returnValue = RendererSettings.plain);
 
 ipcMain.handle(IpcEvents.SET_SETTINGS, (_, data: Settings, pathToNotify?: string) => {
@@ -49,11 +50,13 @@ export interface NativeSettings {
         };
     };
     customCspRules: Record<string, string[]>;
+    migratedThemeLinkCsp: boolean;
 }
 
 const DefaultNativeSettings: NativeSettings = {
     plugins: {},
-    customCspRules: {}
+    customCspRules: {},
+    migratedThemeLinkCsp: false
 };
 
 const nativeSettings = readSettings<NativeSettings>("native", NATIVE_SETTINGS_FILE);

@@ -23,7 +23,7 @@ export default function DecorationGridNone(props: DecorationGridNoneProps) {
         <NoEntrySignIcon />
         <Paragraph
             size="xs"
-            style={{ color: "var(--text-strong, var(--text-default))" }}
+            color="text-strong"
         >
             {getIntlMessage("NONE")}
         </Paragraph>

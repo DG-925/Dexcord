@@ -134,4 +134,3 @@ export const Highlighter = ({
         </div>
     );
 };
-

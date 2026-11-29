@@ -127,18 +127,8 @@ export default definePlugin({
                     replace: '$&className:"vc-mutual-gdms-modal-v2-tab-bar",'
                 },
             ]
-        },
-    ],
-
-    getMutualGroupDms(userId: string) {
-        try {
-            return getMutualGroupDms(userId);
-        } catch (e) {
-            logger.error("Failed to get mutual group dms:", e);
         }
-
-        return [];
-    },
+    ],
 
     getProps(props: { user: User, items: any[]; }) {
         try {

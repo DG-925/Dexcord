@@ -5,10 +5,10 @@
     "description": "",
     "keywords": [],
     "license": "GPL-3.0-or-later",
-    "author": "Vencord",
+    "author": "Equicord & Vencord Contributors",
     "repository": {
         "type": "git",
-        "url": "git+https://github.com/Vendicated/Vencord.git",
+        "url": "git+https://github.com/Equicord/Equicord.git",
         "directory": "packages/vencord-types"
     },
     "types": "index.d.ts",
@@ -18,7 +18,7 @@
     },
     "dependencies": {
         "@types/node": "catalog:",
-        "@vencord/discord-types": "workspace:",
+        "@vencord/discord-types": "workspace:^",
         "lodash": "catalog:",
         "moment": "catalog:",
         "ts-pattern": "catalog:",

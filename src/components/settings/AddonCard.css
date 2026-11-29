@@ -32,7 +32,7 @@
 }
 
 .vc-addon-note {
-    height: 36px;
+    height: 34px;
     overflow: hidden;
     text-overflow: ellipsis;
     display: -webkit-box;
@@ -40,6 +40,7 @@
     line-clamp: 2;
     -webkit-box-orient: vertical;
     box-orient: vertical;
+    color: var(--text-default);
 }
 
 .vc-addon-name-author {
@@ -51,7 +52,6 @@
     width: 100%;
     align-items: center;
     flex-grow: 1;
-    gap: 8px;
 }
 
 .vc-addon-author {
@@ -93,4 +93,15 @@
 .vc-addon-title:hover {
     overflow: visible;
     animation: vc-addon-title var(--duration) linear infinite;
+}
+
+.vc-addon-editable {
+    border: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+}
+
+.vc-addon-footer {
+    font-size: small;
 }

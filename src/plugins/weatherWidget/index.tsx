@@ -220,7 +220,6 @@ export default definePlugin({
     dependencies: ["TitleBarButtonsAPI"],
     settings,
 
-
     start() {
         addTitleBarButton("vc-weather", WeatherButton, TitleBarOrder.Weather);
     },

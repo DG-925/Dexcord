@@ -129,7 +129,6 @@ const settings = definePluginSettings({
     }
 });
 
-
 async function fetchMessage(channelId: string, messageId: string) {
     const cacheKey = getCacheKey(channelId, messageId);
 
@@ -162,7 +161,6 @@ async function fetchMessage(channelId: string, messageId: string) {
 
     return message;
 }
-
 
 function getImages(message: Message): Attachment[] {
     const attachments: Attachment[] = [];
@@ -228,7 +226,6 @@ function withEmbeddedBy(message: Message, embeddedBy: string[]) {
         }
     });
 }
-
 
 function MessageEmbedAccessory({ message }: { message: Message; }) {
     // @ts-expect-error
@@ -346,7 +343,7 @@ function AutomodEmbedAccessory(props: MessageEmbedProps): JSX.Element | null {
     return <AutoModEmbed
         channel={channel}
         childrenAccessories={
-            <Span size="xs" weight="medium" style={{ color: "var(--text-muted, var(--text-default))" }} className={`${EmbedClasses.embedAuthor} ${EmbedClasses.embedMargin}`}>
+            <Span size="xs" weight="medium" color="text-muted" className={`${EmbedClasses.embedAuthor} ${EmbedClasses.embedMargin}`}>
                 {iconUrl && <img src={iconUrl} className={EmbedClasses.embedAuthorIcon} alt="" />}
                 <span>
                     <span>{channelLabel} - </span>
@@ -418,7 +415,6 @@ export default definePlugin({
             );
         }, 4 /* just above rich embeds */);
     },
-
     stop() {
         removeMessageAccessory("MessageLinkEmbeds");
     }

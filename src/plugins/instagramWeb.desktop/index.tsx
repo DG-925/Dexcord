@@ -34,7 +34,6 @@ export default definePlugin({
     dependencies: ["TitleBarButtonsAPI"],
     settings,
 
-
     start() {
         addTitleBarButton("vc-webapp-Instagram", () => renderWebAppButton("Instagram", Native, Icon), TitleBarOrder.Instagram);
     },

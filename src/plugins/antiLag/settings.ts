@@ -125,10 +125,12 @@ export const settings = definePluginSettings({
     // ---- internal state ----
     savedDiscord: {
         type: OptionType.CUSTOM,
+        description: "Discord settings AntiLag changed, so it can put them back",
         default: {} as Record<string, unknown[]>
     },
     savedPotato: {
         type: OptionType.CUSTOM,
+        description: "Settings Potato Mode changed, so it can put them back",
         default: {} as Record<string, boolean>
     }
 });

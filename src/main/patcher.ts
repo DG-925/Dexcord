@@ -24,19 +24,17 @@ import { RendererSettings } from "./settings";
 import { patchTrayMenu } from "./trayMenu";
 import { IS_VANILLA } from "./utils/constants";
 
-console.log("[Vencord] Starting up...");
+console.log("[ProCord] Starting up...");
 
 // Our injector file at app/index.js
 const injectorPath = require.main!.filename;
 
-// Original Discord app.asar name
-const asarName = require.main!.path.endsWith("app.asar") ? "_app.asar" : "app.asar";
-
-// Original Discord app.asar
-const asarPath = join(dirname(injectorPath), "..", asarName);
+// The original app.asar
+const asarPath = join(dirname(injectorPath), "..", "_app.asar");
 
 const discordPkg = require(join(asarPath, "package.json"));
 require.main!.filename = join(asarPath, discordPkg.main);
+if (IS_VESKTOP || IS_EQUIBOP) require.main!.filename = join(dirname(injectorPath), "..", "..", "package.json");
 
 // @ts-expect-error Untyped method? Dies from cringe
 app.setAppPath(asarPath);
@@ -45,6 +43,18 @@ if (!IS_VANILLA) {
     const settings = RendererSettings.store;
 
     patchTrayMenu();
+
+    /*
+     * re-apply the patch when discord ships a new host version. skipped
+     * on vesktop and equibop because they manage their own updates.
+     */
+    if (!IS_VESKTOP && !IS_EQUIBOP) {
+        try {
+            require("./hostUpdateHook").installHostUpdateHook();
+        } catch (err) {
+            console.error("[ProCord] Failed to install host update hook", err);
+        }
+    }
 
     // Repatch after host updates on Windows and Linux
     if (process.platform === "win32" || process.platform === "linux") {
@@ -77,19 +87,28 @@ if (!IS_VANILLA) {
                 return;
             }
 
-            const { nativeTitleBar, disableMinSize, transparent, macosVibrancyStyle, windowsMaterial } = settings;
+            const { frameless, mainWindowFrameless, nativeTitleBar, disableMinSize, noRoundCorners, transparent, macosVibrancyStyle, windowsMaterial } = settings;
 
             const original = options.webPreferences.preload;
+            const isMainWindow = options.title === "Discord";
             options.webPreferences.preload = join(__dirname, "preload.js");
             options.webPreferences.sandbox = false;
 
-            if (nativeTitleBar) {
+            if (mainWindowFrameless && isMainWindow) {
+                options.frame = false;
+            } else if (frameless) {
+                options.frame = false;
+            } else if (process.platform === "win32" && nativeTitleBar) {
                 delete options.frame;
             }
 
             if (disableMinSize) {
                 options.minWidth = 0;
                 options.minHeight = 0;
+            }
+
+            if (noRoundCorners) {
+                options.roundedCorners = false;
             }
 
             if (transparent) {
@@ -135,13 +154,14 @@ if (!IS_VANILLA) {
     });
 
     process.env.DATA_DIR = join(app.getPath("userData"), "..", "Vencord");
+    if (settings.plugins?.NoTrack?.disableStackDumping !== false) process.env.ELECTRON_ENABLE_STACK_DUMPING = "true";
 
     if (settings.disableBackgroundOptimization !== false) {
         app.commandLine.appendSwitch("disable-backgrounding-occluded-windows");
     }
 } else {
-    console.log("[Vencord] Running in vanilla mode. Not loading Vencord");
+    console.log("[ProCord] Running in vanilla mode. Not loading ProCord");
 }
 
-console.log("[Vencord] Loading original Discord app.asar");
+console.log("[ProCord] Loading original Discord app.asar");
 require(require.main!.filename);

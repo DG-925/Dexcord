@@ -18,12 +18,11 @@
 
 import "./AddonCard.css";
 
-import { Paragraph } from "@components/Paragraph";
-import { AddonBadge } from "@components/settings/PluginBadge";
+import { Badge } from "@components/Badge";
 import { Switch } from "@components/Switch";
 import { Text } from "@components/Text";
 import { classNameFactory } from "@utils/css";
-import { useRef } from "@webpack/common";
+import { Tooltip, useRef } from "@webpack/common";
 import type { MouseEventHandler, ReactNode } from "react";
 
 const cl = classNameFactory("vc-addon-");
@@ -35,6 +34,8 @@ interface Props {
     setEnabled: (enabled: boolean) => void;
     disabled?: boolean;
     isNew?: boolean;
+    sourceBadge?: ReactNode;
+    tooltip?: string;
     onMouseEnter?: MouseEventHandler<HTMLDivElement>;
     onMouseLeave?: MouseEventHandler<HTMLDivElement>;
 
@@ -43,7 +44,7 @@ interface Props {
     author?: ReactNode;
 }
 
-export function AddonCard({ disabled, isNew, name, infoButton, footer, author, enabled, setEnabled, description, onMouseEnter, onMouseLeave }: Props) {
+export function AddonCard({ disabled, isNew, sourceBadge, tooltip, name, infoButton, footer, author, enabled, setEnabled, description, onMouseEnter, onMouseLeave }: Props) {
     const titleRef = useRef<HTMLDivElement>(null);
     const titleContainerRef = useRef<HTMLDivElement>(null);
 
@@ -55,7 +56,7 @@ export function AddonCard({ disabled, isNew, name, infoButton, footer, author, e
         >
             <div className={cl("header")}>
                 <div className={cl("name-author")}>
-                    <Text weight="bold" className={cl("name")}>
+                    <Text size="md" weight="bold" className={cl("name")}>
                         <div ref={titleContainerRef} className={cl("title-container")}>
                             <div
                                 ref={titleRef}
@@ -71,15 +72,27 @@ export function AddonCard({ disabled, isNew, name, infoButton, footer, author, e
                                 {name}
                             </div>
                         </div>
-                        {isNew && <AddonBadge text="NEW" color="#ED4245" />}
+                        {isNew && <Badge text="NEW" variant="danger" />}
                     </Text>
 
                     {!!author && (
-                        <Paragraph size="md" className={cl("author")}>
+                        <Text size="md" color="text-subtle" className={cl("author")}>
                             {author}
-                        </Paragraph>
+                        </Text>
                     )}
                 </div>
+
+                <Tooltip text={tooltip}>
+                    {({ onMouseEnter, onMouseLeave }) => (
+                        <div
+                            className={cl("source")}
+                            onMouseEnter={onMouseEnter}
+                            onMouseLeave={onMouseLeave}
+                        >
+                            {sourceBadge}
+                        </div>
+                    )}
+                </Tooltip>
 
                 {infoButton}
 
@@ -90,9 +103,15 @@ export function AddonCard({ disabled, isNew, name, infoButton, footer, author, e
                 />
             </div>
 
-            <Paragraph className={cl("note")}>{description}</Paragraph>
+            <div
+                className={cl("note")}
+                style={{ lineHeight: "1.25em", fontSize: "small" }}
+                title={description ? description.toString() : ""}
+            >
+                {description}
+            </div>
 
-            {footer}
-        </div >
+            {footer && <div className={cl("footer")}>{footer}</div>}
+        </div>
     );
 }

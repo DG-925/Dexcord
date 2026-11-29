@@ -16,13 +16,16 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
 
-import { addServerListElement, removeServerListElement, ServerListRenderPosition } from "@api/ServerList";
+import "./styles.css";
+
+import { addServerListElement, removeServerListElement, ServerListItem, ServerListRenderPosition } from "@api/ServerList";
 import { definePluginSettings } from "@api/Settings";
-import ErrorBoundary from "@components/ErrorBoundary";
-import { Devs } from "@utils/constants";
+import { FriendsIcon, ServerIcon } from "@components/Icons";
+import { Text } from "@components/Text";
+import { Devs, EquicordDevs } from "@utils/constants";
+import { classNameFactory } from "@utils/css";
 import definePlugin, { OptionType } from "@utils/types";
-import { findStoreLazy } from "@webpack";
-import { GuildStore, PresenceStore, RelationshipStore, useStateFromStores } from "@webpack/common";
+import { GuildStore, PresenceStore, RelationshipStore, UserGuildJoinRequestStore, useStateFromStores } from "@webpack/common";
 
 const enum IndicatorType {
     SERVER = 1 << 0,
@@ -30,22 +33,13 @@ const enum IndicatorType {
     BOTH = SERVER | FRIEND,
 }
 
-const UserGuildJoinRequestStore = findStoreLazy("UserGuildJoinRequestStore");
+let onlineFriendsCount = 0;
+let guildCount = 0;
 
-const settings = definePluginSettings({
-    mode: {
-        description: "Mode",
-        type: OptionType.SELECT,
-        options: [
-            { label: "Only online friend count", value: IndicatorType.FRIEND, default: true },
-            { label: "Only server count", value: IndicatorType.SERVER },
-            { label: "Both server and online friend counts", value: IndicatorType.BOTH },
-        ]
-    }
-});
+const cl = classNameFactory("vc-indicators-");
 
 function FriendsIndicator() {
-    const onlineFriendsCount = useStateFromStores([RelationshipStore, PresenceStore], () => {
+    onlineFriendsCount = useStateFromStores([RelationshipStore, PresenceStore], () => {
         let count = 0;
 
         const friendIds = RelationshipStore.getFriendIDs();
@@ -62,22 +56,15 @@ function FriendsIndicator() {
     });
 
     return (
-        <span id="vc-friendcount" style={{
-            display: "inline-block",
-            width: "100%",
-            fontSize: "12px",
-            fontWeight: "600",
-            color: "var(--text-default)",
-            textTransform: "uppercase",
-            textAlign: "center",
-        }}>
-            {onlineFriendsCount} online
-        </span>
+        <div id="vc-friendcount" className={cl("item")} aria-label={onlineFriendsCount + " Friends"}>
+            <FriendsIcon width="12px" height="12px" />
+            <Text size="xs" id="vc-friendcount-text">{onlineFriendsCount}</Text>
+        </div>
     );
 }
 
 function ServersIndicator() {
-    const guildCount = useStateFromStores([GuildStore, UserGuildJoinRequestStore], () => {
+    guildCount = useStateFromStores([GuildStore, UserGuildJoinRequestStore], () => {
         const guildJoinRequests: string[] = UserGuildJoinRequestStore.computeGuildIds();
         const guilds = GuildStore.getGuilds();
 
@@ -86,36 +73,65 @@ function ServersIndicator() {
     });
 
     return (
-        <span id="vc-guildcount" style={{
-            display: "inline-block",
-            width: "100%",
-            fontSize: "12px",
-            fontWeight: "600",
-            color: "var(--text-default)",
-            textTransform: "uppercase",
-            textAlign: "center",
-        }}>
-            {guildCount} servers
-        </span>
+        <div id="vc-guildcount" className={cl("item")} aria-label={guildCount + " Servers"}>
+            <ServerIcon width="12px" height="12px"/>
+            <Text size="xs" id="vc-guildcount-text">{guildCount}</Text>
+        </div>
     );
 }
+
+export const settings = definePluginSettings({
+    mode: {
+        description: "Mode",
+        type: OptionType.SELECT,
+        options: [
+            { label: "Only online friend count", value: IndicatorType.FRIEND, default: true },
+            { label: "Only server count", value: IndicatorType.SERVER },
+            { label: "Both server and online friend counts", value: IndicatorType.BOTH },
+        ]
+    }
+});
 
 export default definePlugin({
     name: "ServerListIndicators",
     description: "Add online friend count or server count in the server list",
     tags: ["Servers", "Appearance"],
-    authors: [Devs.Rini],
+    authors: [Devs.Rini, EquicordDevs.Panniku],
     dependencies: ["ServerListAPI"],
     settings,
 
     renderIndicator: () => {
         const { mode } = settings.store;
-        return <ErrorBoundary noop>
-            <div style={{ marginBottom: "4px" }}>
-                {!!(mode & IndicatorType.FRIEND) && <FriendsIndicator />}
-                {!!(mode & IndicatorType.SERVER) && <ServersIndicator />}
-            </div>
-        </ErrorBoundary>;
+        let text: string;
+        // switch is simply better
+        switch (mode) {
+            case IndicatorType.BOTH:
+                text = `${onlineFriendsCount} Friends, ${guildCount} Servers`;
+                break;
+            case IndicatorType.FRIEND:
+                text = `${onlineFriendsCount} Friends`;
+                break;
+            case IndicatorType.SERVER:
+                text = `${guildCount} Servers`;
+                break;
+        }
+
+        const items = () => {
+            return (
+                <div id={cl("group")}>
+                    {!!(mode & IndicatorType.FRIEND) && <FriendsIndicator />}
+                    {!!(mode & IndicatorType.SERVER) && <ServersIndicator />}
+                </div>
+            );
+        };
+
+        return (
+            <ServerListItem
+                id={cl("container")}
+                icon={items}
+                tooltip={text}
+            />
+        );
     },
 
     start() {

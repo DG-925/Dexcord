@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { Paragraph } from "@components/Paragraph";
+import { Text } from "@components/Text";
 import { t } from "@pro/i18n";
 import { classNameFactory } from "@utils/css";
 import { classes } from "@utils/misc";
@@ -58,12 +58,12 @@ export function SettingsSection({ tag: Tag = "div", name, id, description, error
         <Tag className={cl("section")}>
             <div className={classes(cl("content"), inlineSetting && cl("inline"))}>
                 <div className={cl("label")}>
-                    <Paragraph size="md" weight="medium" className={cl("title")}>{name ?? wordsToTitle(wordsFromCamel(id))}</Paragraph>
-                    {description && <Paragraph className={cl("description")}>{t(description)}</Paragraph>}
+                    <Text className={cl("title")} size="md" weight="medium">{name ?? wordsToTitle(wordsFromCamel(id))}</Text>
+                    {description && <Text className={cl("description")} size="sm">{t(description)}</Text>}
                 </div>
                 {children}
             </div>
-            {error && <Paragraph className={cl("error")}>{error}</Paragraph>}
+            {error && <Text className={cl("error")} size="sm">{error}</Text>}
         </Tag>
     );
 }

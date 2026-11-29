@@ -32,7 +32,6 @@ export default definePlugin({
     dependencies: ["TitleBarButtonsAPI"],
     settings,
 
-
     start() {
         addTitleBarButton("vc-webapp-X", () => renderWebAppButton("X", Native, Icon), TitleBarOrder.X);
     },

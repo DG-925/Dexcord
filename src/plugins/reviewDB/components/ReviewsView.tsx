@@ -124,7 +124,6 @@ function ReviewList({ refetch, reviews, hideOwnReview, profileId, type }: { refe
     );
 }
 
-
 export function ReviewsInputComponent(
     { discordId, isAuthor, refetch, name, modalKey }: { discordId: string, name: string; isAuthor: boolean; refetch(): void; modalKey?: string; }
 ) {

@@ -7,10 +7,10 @@
 import { Text, TextProps, TextTag } from "./Text";
 export * from "./Text";
 
-// #region Old compability
+// #region Old compatibility
 
 /** @deprecated use `Text` from `@components/Text` instead */
-export const BaseText = Text as never;
+export const BaseText = Text;
 export type BaseTextProps<Tag extends TextTag = "div"> = TextProps<Tag>;
 
 // #endregion

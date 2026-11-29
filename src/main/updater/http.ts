@@ -42,14 +42,10 @@ async function githubGet<T = any>(endpoint: string) {
 }
 
 async function listUpdates() {
-    const isOutdated = await fetchUpdate();
-    if (!isOutdated) return [];
-
     const data = await githubGet(`/compare/${gitHash}...HEAD`);
 
     return data.commits.map((c: any) => ({
-        // github api only sends the long sha
-        hash: c.sha.slice(0, 7),
+        hash: c.sha,
         author: c.author?.login ?? c.commit?.author?.name ?? "Unknown Author",
         message: c.commit.message.split("\n")[0]
     }));
@@ -63,6 +59,7 @@ async function fetchUpdate() {
     if (hash === gitHash)
         return false;
 
+    PendingUpdates = [];
     data.assets.forEach(({ name, browser_download_url }) => {
         if (VENCORD_FILES.some(s => name.startsWith(s))) {
             PendingUpdates.push([name, browser_download_url]);
@@ -72,15 +69,14 @@ async function fetchUpdate() {
     return true;
 }
 
+// ProCord installs separate files (patcher.js, preload.js, renderer.js, renderer.css) next to each other
 async function applyUpdate() {
     const fileContents = await Promise.all(PendingUpdates.map(async ([name, url]) => {
         const contents = await fetchBuffer(url);
         return [join(__dirname, name), contents] as const;
     }));
 
-    await Promise.all(fileContents.map(async ([filename, contents]) =>
-        writeFile(filename, contents))
-    );
+    await Promise.all(fileContents.map(([filename, contents]) => writeFile(filename, contents)));
 
     PendingUpdates = [];
     return true;

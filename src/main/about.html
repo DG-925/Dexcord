@@ -2,7 +2,7 @@
 <meta charset="utf-8" />
 
 <head>
-    <title>About Vencord</title>
+    <title>About ProCord</title>
     <style>
         body {
             padding: 2em;
@@ -22,9 +22,9 @@
         }
 
         :root {
-            --bg: #282828;
-            --fg: #d4be98;
-            --fg-secondary: #ddc7a0;
+            --bg: #0d0d0d;
+            --fg: #ffffff;
+            --fg-secondary: #a1a1a1;
         }
 
         html,
@@ -114,21 +114,19 @@
 
 <body>
     <header class="header">
-        <img src="https://vencord.dev/assets/favicon-dark.png" alt="Vencord" />
+        <img src="https://equicord.org/assets/favicon.png" alt="" />
         <div class="header-text">
             <div class="header-top">
-                <h1>Vencord</h1>
+                <h1>ProCord</h1>
                 <span class="version">
-                    <a href="https://github.com/Vendicated/Vencord/releases/tag/v{{VERSION}}">
-                        v{{VERSION}}
-                    </a>
-                    (<a href="https://github.com/Vendicated/Vencord/commit/{{GIT_HASH}}"
-                        >{{GIT_HASH}}</a
+                    <a href="https://github.com/DG-925/ProCord/releases"> v{{VERSION}} </a>
+                    (<a href="https://github.com/DG-925/ProCord/commit/{{GIT_HASH}}">{{GIT_HASH}}</a
                     >)
                 </span>
             </div>
             <p class="tagline">
-                A lightweight, user friendly Discord mod focused on privacy and stability.
+                An enhanced version of Vencord. A fork that offers a wider selection of plugins from
+                the community.
             </p>
         </div>
     </header>
@@ -137,23 +135,27 @@
         <h2>Links</h2>
         <ul>
             <li>
-                <a href="https://vencord.dev" target="_blank">Vencord Website</a>
+                <a href="https://github.com/DG-925/ProCord" target="_blank">ProCord on GitHub</a>
             </li>
             <li>
-                <a href="https://docs.vencord.dev" target="_blank">Vencord Docs</a>
+                <a href="https://docs.equicord.org" target="_blank">Equicord Docs</a>
             </li>
             <li>
-                <a href="https://github.com/Vendicated/Vencord" target="_blank">Source Code</a>
+                <a href="https://github.com/Equicord/Equicord" target="_blank"
+                    >Equicord (ProCord is based on it)</a
+                >
             </li>
             <li>
-                <a href="https://vencord.dev/discord" target="_blank">Support Server</a>
+                <a href="https://github.com/DG-925/ProCord/issues" target="_blank"
+                    >Report a problem</a
+                >
             </li>
         </ul>
     </section>
     <section>
         <h2>License</h2>
         <p>
-            Vencord is licensed under the
+            ProCord is licensed under the
             <a href="https://www.gnu.org/licenses/gpl-3.0.txt" target="_blank"
                 >GNU General Public License v3.0</a
             >.
@@ -161,5 +163,21 @@
             This is free software, and you are welcome to redistribute it under certain conditions;
             see the license for details.
         </p>
+    </section>
+    <section>
+        <h2>Acknowledgements</h2>
+        <p>These awesome libraries/projects empower ProCord</p>
+        <ul>
+            <li>
+                <a href="https://github.com/Vendicated/Vencord" target="_blank">Vencord</a>
+                - Vencord is a modification for Discord that adds plugins and custom styles, blocks
+                Discord's tracking and what we are a fork of!
+            </li>
+            <li>
+                <a href="https://github.com/verticalsync/Suncord" target="_blank">Suncord</a>
+                - Suncord was a newer fork of Vencord which eventually merged into Equicord and
+                brought many new users!
+            </li>
+        </ul>
     </section>
 </body>

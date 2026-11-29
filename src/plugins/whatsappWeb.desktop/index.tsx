@@ -32,7 +32,6 @@ export default definePlugin({
     dependencies: ["TitleBarButtonsAPI"],
     settings,
 
-
     start() {
         addTitleBarButton("vc-webapp-WhatsApp", () => renderWebAppButton("WhatsApp", Native, Icon), TitleBarOrder.WhatsApp);
     },

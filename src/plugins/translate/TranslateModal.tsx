@@ -73,8 +73,7 @@ function AutoTranslateToggle() {
     );
 }
 
-
-function TranslateModal({ rootProps }: { rootProps: RenderModalProps; }) {
+export function TranslateModal({ rootProps }: { rootProps: RenderModalProps; }) {
     return (
         <Modal
             {...rootProps}

@@ -9,9 +9,9 @@ import definePlugin from "@utils/types";
 
 export default definePlugin({
     name: "BetterGifPicker",
-    description: "Makes the gif picker open the favourite category by default",
-    authors: [Devs.Samwich],
+    description: "Makes the gif picker open the favorite category by default",
     tags: ["Emotes", "Customisation"],
+    authors: [Devs.Samwich],
     patches: [
         {
             find: "renderHeaderContent(){",
@@ -21,6 +21,6 @@ export default definePlugin({
                     replace: '"Favorites"'
                 }
             ]
-        }
-    ]
+        },
+    ],
 });

@@ -17,16 +17,14 @@
 */
 
 import { NoticeColors, showNotice } from "@api/Notices";
+import { migratePluginSettings } from "@api/Settings";
 import { Heading } from "@components/Heading";
 import { Link } from "@components/Link";
 import { Margins } from "@components/margins";
 import { Paragraph } from "@components/Paragraph";
 import { Devs } from "@utils/constants";
 import definePlugin, { ReporterTestable } from "@utils/types";
-import { findByCodeLazy } from "@webpack";
-import { ApplicationAssetUtils, FluxDispatcher, showToast } from "@webpack/common";
-
-const fetchApplicationsRPC = findByCodeLazy('"Invalid Origin"', ".application");
+import { ApplicationAssetUtils, fetchApplicationsRPC, FluxDispatcher, showToast } from "@webpack/common";
 
 async function lookupAsset(applicationId: string, key: string): Promise<string> {
     return (await ApplicationAssetUtils.fetchAssetIds(applicationId, [key]))[0];
@@ -40,13 +38,15 @@ async function lookupApp(applicationId: string): Promise<string> {
 }
 
 let ws: WebSocket;
+
+migratePluginSettings("WebRichPresence", "WebRichPresence (arRPC)");
 export default definePlugin({
-    name: "WebRichPresence (arRPC)",
+    name: "WebRichPresence",
     description: "Client plugin for arRPC to enable RPC on Discord Web (experimental)",
     tags: ["Activity", "Utility"],
     authors: [Devs.Ducko],
     reporterTestable: ReporterTestable.None,
-    hidden: IS_VESKTOP || "legcord" in window,
+    hidden: IS_EQUIBOP || IS_VESKTOP || "legcord" in window,
 
     settingsAboutComponent: () => (
         <>
