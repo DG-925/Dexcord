@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { app, BrowserWindow, IpcMainInvokeEvent, session, shell, WebContentsView } from "electron";
+import { app, BaseWindow, BrowserWindow, IpcMainInvokeEvent, session, shell, View, WebContentsView } from "electron";
 
 const URL = "https://web.whatsapp.com/";
 // A persistent partition keeps the WhatsApp login (cookies, IndexedDB) across Discord restarts
@@ -14,7 +14,7 @@ const TITLE_BAR_HEIGHT = 36;
 
 let popup: BrowserWindow | null = null;
 let panel: WebContentsView | null = null;
-let panelHost: BrowserWindow | null = null;
+let panelHost: BaseWindow | null = null;
 let panelWidth = 420;
 let sessionReady = false;
 let quitting = false;
@@ -65,7 +65,7 @@ function destroyPanel() {
     panel = panelHost = null;
 }
 
-function togglePanel(host: BrowserWindow) {
+function togglePanel(host: BaseWindow) {
     if (panel && panelHost === host) {
         const visible = !panel.getVisible();
         panel.setVisible(visible);
@@ -87,6 +87,19 @@ function togglePanel(host: BrowserWindow) {
     layoutPanel();
     panel.webContents.loadURL(URL);
     return true;
+}
+
+function containsContents(view: View, contents: Electron.WebContents): boolean {
+    if (view instanceof WebContentsView && view.webContents === contents) return true;
+    return view.children.some(child => containsContents(child, contents));
+}
+
+// Discord's page can live directly in a BrowserWindow or in a WebContentsView inside a window, so try both
+function findHost(sender: Electron.WebContents): BaseWindow | null {
+    const usable = (w: BaseWindow | null | undefined) => w && !w.isDestroyed() && w !== popup ? w : null;
+    return usable(BrowserWindow.fromWebContents(sender))
+        ?? usable(BaseWindow.getAllWindows().find(w => w !== popup && !w.isDestroyed() && containsContents(w.contentView, sender)))
+        ?? usable(BaseWindow.getFocusedWindow());
 }
 
 function togglePopup() {
@@ -131,8 +144,11 @@ export function toggle(e: IpcMainInvokeEvent, mode: "panel" | "popup", width: nu
     }
 
     popup?.hide();
-    const host = BrowserWindow.fromWebContents(e.sender);
-    if (!host) return togglePopup();
+    const host = findHost(e.sender);
+    if (!host) {
+        console.warn("[WhatsApp] Couldn't find Discord's window, opening a popup instead");
+        return togglePopup();
+    }
     return togglePanel(host);
 }
 
