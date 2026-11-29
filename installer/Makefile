@@ -4,7 +4,7 @@ PLATFORM 	?= $(shell go env GOOS)
 ARCH		?= $(shell go env GOARCH)
 
 VERSION 	?= $(shell git describe --tags --abbrev=0)
-HASH 		:= $(shell git rev-parse --short HEAD | xargs)
+HASH 		:= $(shell git rev-parse --short=7 HEAD | xargs)
 
 # "Developer ID Application: <name> (<team-id>)" or "-"
 IDENTITY 	?= -
