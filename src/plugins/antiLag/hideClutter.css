@@ -1,0 +1,18 @@
+/* "Active Now" column on the Friends page */
+[class*="nowPlayingColumn"] {
+    display: none !important;
+}
+
+/* Nitro / Shop / Quests links in the DM list */
+li:has(a[href="/store"]),
+li:has(a[href="/shop"]),
+li:has(a[href="/collectibles-shop"]),
+li:has(a[href^="/quest-home"]),
+li:has(a[href^="/discovery/quests"]) {
+    display: none !important;
+}
+
+/* Gift button in the message box */
+button[aria-label="Send a gift"] {
+    display: none !important;
+}

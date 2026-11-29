@@ -1,0 +1,152 @@
+.vc-antilag-dash {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    color: var(--text-default, #dbdee1);
+    padding-bottom: 8px;
+}
+
+.vc-antilag-muted {
+    color: var(--text-muted, #949ba4);
+    font-size: 12px;
+}
+
+.vc-antilag-tiles {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.vc-antilag-tile {
+    background: var(--background-mod-subtle, rgb(255 255 255 / 4%));
+    border-radius: 8px;
+    padding: 10px 12px;
+}
+
+.vc-antilag-tile-value {
+    font-size: 22px;
+    font-weight: 700;
+    margin-top: 2px;
+    font-variant-numeric: tabular-nums;
+}
+
+.vc-antilag-tile-sub {
+    margin-top: 2px;
+}
+
+.vc-antilag-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.vc-antilag-chart-head {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 4px;
+}
+
+.vc-antilag-chart-head h3 {
+    font-size: 14px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.vc-antilag-chart-body {
+    position: relative;
+    width: 100%;
+}
+
+.vc-antilag-chart-body svg {
+    display: block;
+    overflow: visible;
+}
+
+.vc-antilag-grid {
+    stroke: var(--text-muted, #949ba4);
+    stroke-opacity: 0.18;
+    stroke-width: 1;
+}
+
+.vc-antilag-axis {
+    fill: var(--text-muted, #949ba4);
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+}
+
+.vc-antilag-crosshair {
+    stroke: var(--text-default, #dbdee1);
+    stroke-opacity: 0.5;
+    stroke-width: 1;
+    pointer-events: none;
+}
+
+.vc-antilag-limit {
+    stroke: var(--text-muted, #949ba4);
+    stroke-width: 1;
+    stroke-dasharray: 4 4;
+}
+
+.vc-antilag-tip {
+    position: absolute;
+    top: 6px;
+    pointer-events: none;
+    background: var(--background-floating, #111214);
+    border-radius: 6px;
+    padding: 6px 8px;
+    box-shadow: 0 4px 12px rgb(0 0 0 / 35%);
+    min-width: 120px;
+    z-index: 2;
+}
+
+.vc-antilag-tip-value {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.vc-antilag-legend {
+    display: inline-flex;
+    gap: 12px;
+}
+
+.vc-antilag-legend i {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    margin-right: 4px;
+}
+
+.vc-antilag-procs {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.vc-antilag-proc {
+    display: grid;
+    grid-template-columns: 220px 1fr 130px;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+}
+
+.vc-antilag-proc-track {
+    height: 8px;
+    border-radius: 4px;
+    background: var(--background-mod-subtle, rgb(255 255 255 / 6%));
+    overflow: hidden;
+}
+
+.vc-antilag-proc-bar {
+    display: block;
+    height: 100%;
+    border-radius: 4px;
+}
+
+.vc-antilag-proc-value {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-muted, #949ba4);
+}
