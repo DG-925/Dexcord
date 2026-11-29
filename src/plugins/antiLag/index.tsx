@@ -8,6 +8,7 @@ import "./styles.css";
 
 import { disableStyle, enableStyle } from "@api/Styles";
 import ErrorBoundary from "@components/ErrorBoundary";
+import { Devs } from "@utils/constants";
 import definePlugin from "@utils/types";
 
 import {
@@ -26,7 +27,7 @@ let running = false;
 export default definePlugin({
     name: "AntiLag",
     description: "Title bar button to clear Discord's cache, watch RAM / freezes, and turn on lag-reducing tweaks (Potato Mode)",
-    authors: [{ name: "DG", id: 0n }],
+    authors: [Devs.DG],
 
     settings,
 

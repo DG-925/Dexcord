@@ -10,6 +10,7 @@ import { disableStyle, enableStyle } from "@api/Styles";
 import { Button } from "@components/Button";
 import { Flex } from "@components/Flex";
 import { Paragraph } from "@components/Paragraph";
+import { Devs } from "@utils/constants";
 import { runtimeHashMessageKey } from "@utils/intlHash";
 import { Logger } from "@utils/Logger";
 import definePlugin, { OptionType, StartAt } from "@utils/types";
@@ -1574,7 +1575,7 @@ function patchMessageLoader() {
 export default definePlugin({
     name: "ArabicDiscord",
     description: "Full Arabic localization for Discord with Arabic fonts and RTL layout support",
-    authors: [{ name: "7madh", id: 0n }],
+    authors: [Devs.Hmadh],
     tags: ["Appearance", "Customisation", "Utility"],
     settings,
     startAt: StartAt.Init,

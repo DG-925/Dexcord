@@ -713,6 +713,15 @@ export const Devs = /* #__PURE__*/ Object.freeze({
     Cramber: {
         name: "Cramber",
         id: 342564015974907914n
+    },
+    // Vencord Pro. Set the real Discord user IDs here to get author badges and profile links
+    DG: {
+        name: "DG",
+        id: 0n
+    },
+    Hmadh: {
+        name: "7madh",
+        id: 0n
     }
 } satisfies Record<string, Dev>);
 

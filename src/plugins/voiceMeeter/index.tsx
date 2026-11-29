@@ -7,6 +7,7 @@
 import "./styles.css";
 
 import ErrorBoundary from "@components/ErrorBoundary";
+import { Devs } from "@utils/constants";
 import definePlugin from "@utils/types";
 
 import { openMixer } from "./mixer";
@@ -17,7 +18,7 @@ import { Native } from "./store";
 export default definePlugin({
     name: "VoiceMeeter",
     description: "Built-in voice mixer: mic meter in the voice panel, plus a mixer for your mic, output and everyone in the call. Optional Voicemeeter control",
-    authors: [{ name: "DG", id: 0n }],
+    authors: [Devs.DG],
 
     settings,
 
