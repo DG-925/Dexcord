@@ -739,6 +739,31 @@ export const Devs = /* #__PURE__*/ Object.freeze({
     DG: {
         name: "DG",
         id: 0n
+    },
+    // Authors of plugins taken from github.com/viciouscal/Vencord
+    viciouscal: {
+        name: "viciouscal",
+        id: 883820228360929320n
+    },
+    Phzzy: {
+        name: "pluckerpilple",
+        id: 375402345971974147n
+    },
+    coll: {
+        name: "stealingweed",
+        id: 1058459294640648192n
+    },
+    mar: {
+        name: "mar",
+        id: 672868164161372171n
+    },
+    nyiq: {
+        name: "nyiq",
+        id: 372557867300945921n
+    },
+    Yazan: {
+        name: "Yazan",
+        id: 1098240987983269918n
     }
 } satisfies Record<string, Dev>);
 
