@@ -59,7 +59,8 @@ export default definePlugin({
                 {
                     // Only matches if the wrap above didn't apply: put a slim mixer button under the row instead
                     match: /canGoLive:\i\}\)(?=\])/,
-                    replace: "$&,$self.renderFallbackButton()"
+                    replace: "$&,$self.renderFallbackButton()",
+                    noWarn: true
                 }
             ]
         }

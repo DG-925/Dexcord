@@ -41,30 +41,46 @@ async function githubGet<T = any>(endpoint: string) {
     });
 }
 
-async function listUpdates() {
-    const data = await githubGet(`/compare/${gitHash}...HEAD`);
+// GitHub allows 60 requests an hour without logging in, so the release is read once and reused for a few minutes
+let releaseCache: { at: number; data: any; } | null = null;
 
-    return data.commits.map((c: any) => ({
-        hash: c.sha,
-        author: c.author?.login ?? c.commit?.author?.name ?? "Unknown Author",
-        message: c.commit.message.split("\n")[0]
-    }));
+async function getRelease() {
+    if (!releaseCache || Date.now() - releaseCache.at > 5 * 60_000)
+        releaseCache = { at: Date.now(), data: await githubGet("/releases/tags/devbuild") };
+    return releaseCache.data;
+}
+
+const latestHash = (release: any): string => release.name.slice(release.name.lastIndexOf(" ") + 1);
+
+async function listUpdates() {
+    const release = await getRelease();
+    const hash = latestHash(release);
+    if (hash === gitHash) return [];
+
+    // The commit list is only for showing what changed. If GitHub refuses it, still report the update
+    try {
+        const data = await githubGet(`/compare/${gitHash}...${hash}`);
+        if (data.commits?.length) {
+            return data.commits.map((c: any) => ({
+                hash: c.sha,
+                author: c.author?.login ?? c.commit?.author?.name ?? "Unknown Author",
+                message: c.commit.message.split("\n")[0]
+            }));
+        }
+    } catch (e) {
+        console.warn("[ProCord] Couldn't load the list of changes for this update", e);
+    }
+
+    return [{ hash, author: "ProCord", message: "A new ProCord build is available" }];
 }
 
 async function fetchUpdate() {
-    // ProCord builds and installer builds share this repo, so read the devbuild release by its tag
-    const data = await githubGet("/releases/tags/devbuild");
+    const release = await getRelease();
+    if (latestHash(release) === gitHash) return false;
 
-    const hash = data.name.slice(data.name.lastIndexOf(" ") + 1);
-    if (hash === gitHash)
-        return false;
-
-    PendingUpdates = [];
-    data.assets.forEach(({ name, browser_download_url }) => {
-        if (VENCORD_FILES.some(s => name.startsWith(s))) {
-            PendingUpdates.push([name, browser_download_url]);
-        }
-    });
+    PendingUpdates = release.assets
+        .filter(({ name }) => VENCORD_FILES.some(s => name.startsWith(s)))
+        .map(({ name, browser_download_url }) => [name, browser_download_url] as [string, string]);
 
     return true;
 }
