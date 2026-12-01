@@ -18,6 +18,8 @@ A Discord client mod based on [Equicord](https://github.com/Equicord/Equicord) a
 - **🪪 NameHistory**: your friends' old usernames and display names, in their profile and when you right-click them.
 - **📉 DataSaver**: turns off other people's cameras for you, hides stream previews and stops GIFs and animations, to use less internet.
 - **From [viciouscal/Vencord](https://github.com/viciouscal/Vencord)**: PasscodeLock (lock Discord with a passcode), SmoothType (smooth typing caret), ArabicUI (Arabic for Discord's interface), BetterNotesBox and FollowUser.
+- **👀 RecentProfiles**: a list of the profiles you opened lately, from `/recentprofiles` or the toolbox.
+- **🔇 WhoMutedMe**: tells you who server muted or deafened you, when you can view the server's audit log. Recent ones are in `/whomutedme`.
 - **🎨 Theme Library**: a Theme Library page in settings with themes from the Vencord and BetterDiscord theme stores. Press Install and the theme is on.
 - **عربي / English toggle** on the Plugins page: plugin names, descriptions and settings in Arabic. Translations from [BRQCord](https://github.com/Qwwc/BRQCord).
 - Its own installer and updater, which download builds from this repo.
