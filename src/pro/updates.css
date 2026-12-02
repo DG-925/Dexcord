@@ -1,0 +1,64 @@
+.vc-procord-updates-intro {
+    margin-bottom: 16px;
+}
+
+.vc-procord-updates-day {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.vc-procord-updates-date {
+    color: var(--text-muted);
+    text-transform: uppercase;
+}
+
+.vc-procord-updates-entry {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px 14px;
+}
+
+.vc-procord-updates-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: baseline;
+}
+
+.vc-procord-updates-time {
+    color: var(--text-muted);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+}
+
+.vc-procord-updates-title {
+    flex: 1;
+    color: var(--header-primary, var(--text-default));
+    font-weight: 600;
+}
+
+.vc-procord-updates-badge {
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #2f6bff;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.vc-procord-updates-details {
+    color: var(--text-default);
+    font-size: 13px;
+    line-height: 1.5;
+    white-space: pre-line;
+}
+
+.vc-procord-updates-hash {
+    align-self: flex-end;
+    color: var(--text-muted);
+    font-family: var(--font-code);
+    font-size: 11px;
+}

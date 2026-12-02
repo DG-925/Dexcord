@@ -6,8 +6,8 @@
 
 import "./styles.css";
 
-import { ApplicationCommandInputType } from "@api/Commands";
 import * as DataStore from "@api/DataStore";
+import { addTitleBarButton, removeTitleBarButton, TitleBarOrder } from "@api/TitleBarButtons";
 import { Button } from "@components/Button";
 import ErrorBoundary from "@components/ErrorBoundary";
 import { Paragraph } from "@components/Paragraph";
@@ -16,7 +16,10 @@ import { classNameFactory } from "@utils/css";
 import { openUserProfile } from "@utils/discord";
 import definePlugin from "@utils/types";
 import { RenderModalProps } from "@vencord/discord-types";
+import { findComponentByCodeLazy } from "@webpack";
 import { IconUtils, Modal, moment, openModal, UserStore, useState } from "@webpack/common";
+
+const HeaderBarIcon = findComponentByCodeLazy(".HEADER_BAR_BADGE_BOTTOM,", 'position:"bottom"');
 
 const cl = classNameFactory("vc-recentprofiles-");
 const KEY = "RecentProfiles_v1";
@@ -92,11 +95,24 @@ function openList() {
     ));
 }
 
+function HistoryIcon() {
+    return (
+        <svg width="20" height="20" viewBox="0 0 24 24">
+            <path fill="currentColor" d="M12 2a10 10 0 1 1-9.4 13.4 1 1 0 0 1 1.9-.7A8 8 0 1 0 6.3 6.3H8a1 1 0 0 1 0 2H4a1 1 0 0 1-1-1V3.3a1 1 0 0 1 2 0v1.6A10 10 0 0 1 12 2Zm0 4a1 1 0 0 1 1 1v4.6l3 1.8a1 1 0 0 1-1 1.7l-3.5-2.1A1 1 0 0 1 11 12V7a1 1 0 0 1 1-1Z" />
+        </svg>
+    );
+}
+
+function RecentProfilesButton() {
+    return <HeaderBarIcon onClick={openList} tooltip="Recently viewed profiles" icon={HistoryIcon} />;
+}
+
 export default definePlugin({
     name: "RecentProfiles",
-    description: "Keeps a list of the profiles you opened lately. Open it with /recentprofiles or from the toolbox.",
+    description: "Keeps a list of the profiles you opened lately. Open it from the clock button in the title bar.",
     authors: [Devs.DG],
     tags: ["Friends", "Utility"],
+    dependencies: ["TitleBarButtonsAPI"],
 
     flux: {
         USER_PROFILE_MODAL_OPEN({ userId }: { userId: string; }) {
@@ -112,16 +128,12 @@ export default definePlugin({
         "Recently viewed profiles": openList
     },
 
-    commands: [
-        {
-            name: "recentprofiles",
-            description: "Show the profiles you opened lately",
-            inputType: ApplicationCommandInputType.BUILT_IN,
-            execute: () => { openList(); }
-        }
-    ],
-
     async start() {
+        addTitleBarButton("vc-recent-profiles", RecentProfilesButton, TitleBarOrder.RecentProfiles);
         views = (await DataStore.get<View[]>(KEY)) ?? [];
+    },
+
+    stop() {
+        removeTitleBarButton("vc-recent-profiles");
     }
 });

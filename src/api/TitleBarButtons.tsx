@@ -26,6 +26,7 @@ export const TitleBarOrder = {
     Instagram: 21,
     TikTok: 22,
     X: 23,
+    RecentProfiles: 25,
     AntiLag: 30
 } as const;
 

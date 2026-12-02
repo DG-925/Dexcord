@@ -234,6 +234,40 @@ export const gitHashPlugin = {
 };
 
 /**
+ * ProCord's own updates, read from git at build time so the settings page works offline.
+ * ProCord commits carry a Claude-Session trailer; upstream Vencord and Equicord commits don't.
+ * @type {import("esbuild").Plugin}
+ */
+export const procordChangelogPlugin = {
+    name: "procord-changelog-plugin",
+    setup: build => {
+        const filter = /^~procord-changelog$/;
+        build.onResolve({ filter }, args => ({
+            namespace: "procord-changelog", path: args.path
+        }));
+        build.onLoad({ filter, namespace: "procord-changelog" }, async () => {
+            let entries = [];
+            try {
+                const { stdout } = await promisify(exec)(
+                    'git log --grep=Claude-Session --grep="^ProCord: AntiLag" --grep="^Merge Vencord upstream" --format=%H%x1f%ct%x1f%s%x1f%b%x1e',
+                    { encoding: "utf-8", maxBuffer: 16 * 1024 * 1024 }
+                );
+                entries = stdout.split("\x1e").map(r => r.trim()).filter(Boolean).map(r => {
+                    const [hash, time, title, body = ""] = r.split("\x1f");
+                    const details = body.split("\n")
+                        .filter(l => !/^(Co-Authored-By|Claude-Session|Assisted-by):/i.test(l.trim()))
+                        .join("\n").trim();
+                    return { hash, at: Number(time) * 1000, title, details };
+                }).filter(e => !/^Merge (remote-tracking branch|branch )/.test(e.title));
+            } catch (e) {
+                console.warn("Couldn't read the ProCord changelog from git:", String(e));
+            }
+            return { contents: `export default ${JSON.stringify(entries)}`, loader: "js" };
+        });
+    }
+};
+
+/**
  * @type {import("esbuild").Plugin}
  */
 export const gitRemotePlugin = {
@@ -368,7 +402,7 @@ export const commonOpts = {
     sourcemap: watch ? "inline" : "external",
     legalComments: "linked",
     banner,
-    plugins: [fileUrlPlugin, gitHashPlugin, gitRemotePlugin, stylePlugin],
+    plugins: [fileUrlPlugin, gitHashPlugin, gitRemotePlugin, procordChangelogPlugin, stylePlugin],
     external: ["~plugins", "~git-hash", "~git-remote", "/assets/*"],
     inject: [join(dirname(fileURLToPath(import.meta.url)), "inject/react.mjs")],
     jsx: "transform",

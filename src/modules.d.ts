@@ -36,6 +36,10 @@ declare module "~git-remote" {
     const remote: string;
     export default remote;
 }
+declare module "~procord-changelog" {
+    const entries: { hash: string; at: number; title: string; details: string; }[];
+    export default entries;
+}
 
 declare module "file://*" {
     const content: string;

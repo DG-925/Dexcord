@@ -1266,8 +1266,8 @@ func renderActionButtons(currentDiscord *DiscordInstall, isOpenAsar bool) g.Widg
 
 		fontSemiBold(20).style().To(
 			g.Row(
-				accentButton("Install", ThemeAccentGreen, btnW, btnH, installDisabled, installTip, handlePatch),
-				accentButton("Reinstall / Repair", ThemeAccentBlue, btnW, btnH, installDisabled, repairTip, func() {
+				accentButton("Install", ThemeAccentPurple, btnW, btnH, installDisabled, installTip, handlePatch),
+				accentButton("Reinstall / Repair", ThemeAccentAqua, btnW, btnH, installDisabled, repairTip, func() {
 					if IsDevInstall {
 						handlePatch()
 					} else {
