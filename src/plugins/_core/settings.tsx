@@ -5,7 +5,7 @@
  */
 
 import { definePluginSettings } from "@api/Settings";
-import { BackupRestoreIcon, CloudIcon, LogIcon, PaintbrushIcon, PatchHelperIcon, PluginsIcon, UpdaterIcon } from "@components/Icons";
+import { BackupRestoreIcon, CloudIcon, LogIcon, MainSettingsIcon, PaintbrushIcon, PatchHelperIcon, PluginsIcon, UpdaterIcon } from "@components/Icons";
 import {
     BackupAndRestoreTab,
     ChangelogTab,
@@ -16,6 +16,7 @@ import {
     UpdaterTab,
     VencordTab,
 } from "@components/settings";
+import ProCordHomeTab from "@pro/hub";
 import { ProCordLogo } from "@pro/logo";
 import ProCordUpdatesTab from "@pro/UpdatesTab";
 import { gitHashShort } from "@shared/vencordUserAgent";
@@ -187,11 +188,17 @@ export default definePlugin({
 
         const equicordEntries: SettingsLayoutNode[] = [
             buildEntry({
+                key: "procord_home",
+                title: "ProCord Home",
+                Component: ProCordHomeTab,
+                Icon: ProCordLogo
+            }),
+            buildEntry({
                 key: "equicord_main",
                 title: "ProCord",
                 panelTitle: "ProCord Settings",
                 Component: VencordTab,
-                Icon: ProCordLogo
+                Icon: MainSettingsIcon
             }),
             buildEntry({
                 key: "equicord_plugins",

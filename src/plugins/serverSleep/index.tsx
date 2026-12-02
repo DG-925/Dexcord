@@ -17,7 +17,7 @@ const MINUTE = 60_000;
 
 // When you last looked at each server (DMs count as one place, "@me")
 const lastVisit = new Map<string, number>();
-const stats = { channels: 0, messages: 0 };
+export const stats = { channels: 0, messages: 0 };
 let timer: ReturnType<typeof setInterval> | null = null;
 
 const settings = definePluginSettings({
@@ -76,7 +76,7 @@ function markVisited(guildId: string | null | undefined) {
 
 // Discord keeps every channel's loaded messages in memory until restart. Clearing them is what Discord
 // itself does on reconnect, and the messages load again the next time the channel opens.
-function sleepInactive(afterMs: number) {
+export function sleepInactive(afterMs: number) {
     const now = Date.now();
     const currentChannel = SelectedChannelStore.getChannelId();
     const voiceChannel = SelectedChannelStore.getVoiceChannelId();

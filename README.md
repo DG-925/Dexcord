@@ -22,6 +22,7 @@ A Discord client mod based on [Equicord](https://github.com/Equicord/Equicord) a
 - **🔨 WhoDidIt**: tells you who server muted, deafened, moved or disconnected you, from the audit log. The history opens from the button next to your mute and deafen buttons.
 - **🖱️ ScrollVolume**: hold Shift and scroll over someone in a voice channel to change their volume.
 - **🚨 DiscordOutageAlert**: tells you when Discord itself is having problems.
+- **🏠 ProCord Home**: one settings page with tabs for your ProCord plugins, plugin profiles, shortcuts, performance, privacy, language, backups, plugin health and reporting a problem.
 - **📜 ProCord Updates**: a page in settings listing every ProCord update with its date and time.
 - **🎨 Theme Library**: a Theme Library page in settings with themes from the Vencord and BetterDiscord theme stores. Press Install and the theme is on.
 - **عربي / English toggle** on the Plugins page: plugin names, descriptions and settings in Arabic. Translations from [BRQCord](https://github.com/Qwwc/BRQCord).

@@ -1,0 +1,107 @@
+.vc-procord-hub-body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.vc-procord-hub-hero {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.vc-procord-hub-muted {
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.vc-procord-hub-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding: 12px 14px;
+}
+
+.vc-procord-hub-row-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.vc-procord-hub-row-title {
+    color: var(--header-primary, var(--text-default));
+    font-weight: 600;
+}
+
+.vc-procord-hub-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 8px;
+}
+
+.vc-procord-hub-stat {
+    padding: 14px;
+}
+
+.vc-procord-hub-stat-value {
+    color: #60a5fa;
+    font-size: 24px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.vc-procord-hub-buttons,
+.vc-procord-hub-inline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+.vc-procord-hub-inline {
+    flex-wrap: nowrap;
+    margin-top: 8px;
+}
+
+.vc-procord-hub-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 8px;
+}
+
+.vc-procord-hub-kbd {
+    flex: none;
+    min-width: 72px;
+    padding: 4px 8px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    background: var(--background-base-lowest);
+    color: var(--text-default);
+    font-family: var(--font-code);
+    font-size: 12px;
+    text-align: center;
+}
+
+.vc-procord-hub-textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    background: var(--input-background, var(--background-base-lowest));
+    color: var(--text-default);
+    font: inherit;
+    resize: vertical;
+}
+
+.vc-procord-hub-pre {
+    overflow: auto;
+    max-height: 200px;
+    padding: 10px;
+    border-radius: 8px;
+    background: var(--background-base-lowest);
+    color: var(--text-muted);
+    font-size: 12px;
+    white-space: pre-wrap;
+}
