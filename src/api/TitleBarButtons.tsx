@@ -123,7 +123,7 @@ function DexcordButton({ items }: { items: TitleBarMenuItem[]; }) {
                     selected={isShown}
                     icon={() => (
                         <span className="vc-procord-menu-icon">
-                            <DexcordLogo width={20} height={20} />
+                            <DexcordLogo width={34} height={20} />
                             {items.map(({ label, Badge }) => Badge && <ErrorBoundary noop key={label}><Badge /></ErrorBoundary>)}
                         </span>
                     )}

@@ -45,7 +45,7 @@ function HomeTab({ go }: { go(tab: Tab): void; }) {
     return (
         <>
             <div className={cl("hero")}>
-                <DexcordLogo width={72} height={72} />
+                <DexcordLogo width={126} height={72} />
                 <div>
                     <Heading tag="h2">Dexcord</Heading>
                     <Paragraph className={cl("muted")}>

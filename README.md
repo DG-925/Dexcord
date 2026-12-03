@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="badges/dexcord-logo.png" alt="Dexcord" width="300">
+
 # Dexcord
 
 **Discord, but better.** Faster, more private, and packed with features Discord doesn't have.
