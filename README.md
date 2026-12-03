@@ -21,7 +21,7 @@ A Discord client mod based on [Equicord](https://github.com/Equicord/Equicord) a
 - **👀 RecentProfiles**: a list of the profiles you opened lately, from the clock button in the title bar.
 - **🔨 WhoDidIt**: tells you who server muted, deafened, moved or disconnected you, from the audit log. The history opens from the button next to your mute and deafen buttons.
 - **🖱️ ScrollVolume**: hold Shift and scroll over someone in a voice channel to change their volume.
-- **🚨 DiscordOutageAlert**: tells you when Discord itself is having problems.
+- **🚦 DiscordStatus**: a button in the title bar with a coloured dot showing if Discord is down. Opens a window with every part of Discord (API, voice, messages and more), current problems, planned maintenance, your ping to Discord and a link to Downdetector, so you know if it is Discord or your internet. Notifies you when Discord breaks and when it is fixed.
 - **🏠 ProCord Home**: one settings page with tabs for your ProCord plugins, plugin profiles, shortcuts, performance, privacy, language, backups, plugin health and reporting a problem.
 - **🏅 ProCord badge**: a badge on the profiles of the people listed in [`badges/badges.json`](badges/badges.json). Edit that file to add or remove people, no update needed. Only ProCord users see it.
 - **📜 ProCord Updates**: a page in settings listing every ProCord update with its date and time.

@@ -1,0 +1,75 @@
+.vc-discord-status-window {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-bottom: 8px;
+}
+
+.vc-discord-status-header,
+.vc-discord-status-component,
+.vc-discord-status-verdict {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.vc-discord-status-verdict {
+    padding: 12px 14px;
+}
+
+.vc-discord-status-verdict-emoji {
+    font-size: 22px;
+}
+
+.vc-discord-status-dot {
+    flex: none;
+    border-radius: 50%;
+}
+
+.vc-discord-status-component-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.vc-discord-status-component-name {
+    color: var(--header-primary, var(--text-default));
+    font-weight: 600;
+}
+
+.vc-discord-status-muted {
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.vc-discord-status-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.vc-discord-status-stat {
+    padding: 12px;
+}
+
+.vc-discord-status-stat-value {
+    color: #60a5fa;
+    font-size: 20px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.vc-discord-status-components {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.vc-discord-status-component {
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: var(--background-base-lower, var(--background-secondary));
+}
+
+.vc-discord-status-incident {
+    padding: 12px 14px;
+}
