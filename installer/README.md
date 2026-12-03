@@ -1,12 +1,12 @@
 # Dexcord Installer
 
-Installs [Dexcord](https://github.com/DG-925/ProCord) into Discord. It's a fork of the [Vencord Installer](https://github.com/Vencord/Installer) that downloads Dexcord builds from this repo's `devbuild` release.
+Installs [Dexcord](https://github.com/DG-925/Dexcord) into Discord. It's a fork of the [Vencord Installer](https://github.com/Vencord/Installer) that downloads Dexcord builds from this repo's `devbuild` release.
 
 <img width="1777" height="1144" alt="Screenshot From 2026-11-27 17-57-05" src="https://github.com/user-attachments/assets/8d439d1f-b6c9-40f0-9008-e0d8fddf8a44" />
 
 ## Usage
 
-Download `DexcordInstaller.exe` from https://github.com/DG-925/ProCord/releases/tag/installer
+Download `DexcordInstaller.exe` from https://github.com/DG-925/Dexcord/releases/tag/installer
 
 ## Building from source
 

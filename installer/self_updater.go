@@ -49,7 +49,7 @@ func init() {
 }
 
 func GetInstallerDownloadLink() string {
-	const BaseUrl = "https://github.com/DG-925/ProCord/releases/download/installer/"
+	const BaseUrl = "https://github.com/DG-925/Dexcord/releases/download/installer/"
 	switch runtime.GOOS {
 	case "windows":
 		filename := Ternary(buildinfo.UiType == buildinfo.UiTypeCli, "DexcordInstallerCli.exe", "DexcordInstaller.exe")

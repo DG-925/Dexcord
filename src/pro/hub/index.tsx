@@ -160,7 +160,7 @@ function ReportTab() {
 
     function report() {
         const body = `**What happened**\n${what || "(describe the problem)"}\n\n**Info**\n\`\`\`\n${info}\n\`\`\``.slice(0, 6000);
-        VencordNative.native.openExternal(`https://github.com/DG-925/ProCord/issues/new?title=${encodeURIComponent("Problem: " + (what.split("\n")[0].slice(0, 80) || "describe it here"))}&body=${encodeURIComponent(body)}`);
+        VencordNative.native.openExternal(`https://github.com/DG-925/Dexcord/issues/new?title=${encodeURIComponent("Problem: " + (what.split("\n")[0].slice(0, 80) || "describe it here"))}&body=${encodeURIComponent(body)}`);
     }
 
     return (

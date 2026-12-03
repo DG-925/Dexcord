@@ -4,14 +4,14 @@
 
 **Discord, but better.** Faster, more private, and packed with features Discord doesn't have.
 
-[![Download](https://img.shields.io/badge/Download-DexcordInstaller.exe-2563eb?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/DG-925/ProCord/releases/tag/installer)
+[![Download](https://img.shields.io/badge/Download-DexcordInstaller.exe-2563eb?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/DG-925/Dexcord/releases/tag/installer)
 
-[![Build](https://img.shields.io/github/actions/workflow/status/DG-925/ProCord/build.yml?branch=main&label=build&style=flat-square)](https://github.com/DG-925/ProCord/actions)
+[![Build](https://img.shields.io/github/actions/workflow/status/DG-925/Dexcord/build.yml?branch=main&label=build&style=flat-square)](https://github.com/DG-925/Dexcord/actions)
 [![License](https://img.shields.io/badge/license-GPL--3.0-blue?style=flat-square)](LICENSE)
 ![Plugins](https://img.shields.io/badge/plugins-390%2B-60a5fa?style=flat-square)
 ![Arabic](https://img.shields.io/badge/عربي-supported-22d3ee?style=flat-square)
 
-[Features](#-features) · [Install](#-install) · [FAQ](#-faq) · [Report a problem](https://github.com/DG-925/ProCord/issues)
+[Features](#-features) · [Install](#-install) · [FAQ](#-faq) · [Report a problem](https://github.com/DG-925/Dexcord/issues)
 
 </div>
 
@@ -86,7 +86,7 @@ Also included from [viciouscal/Vencord](https://github.com/viciouscal/Vencord): 
 
 ## 📥 Install
 
-1. Download **[DexcordInstaller.exe](https://github.com/DG-925/ProCord/releases/tag/installer)**.
+1. Download **[DexcordInstaller.exe](https://github.com/DG-925/Dexcord/releases/tag/installer)**.
 2. Run it. If Windows warns you, click **More info**, then **Run anyway**. It warns about every program that isn't signed.
 3. Pick your Discord (Stable, PTB or Canary) and press **Install**.
 4. Open Discord. You'll find everything under **Settings → Dexcord Home**.
@@ -131,8 +131,8 @@ Run the installer, pick your Discord and press **Uninstall**.
 <summary>Build from source</summary>
 
 ```sh
-git clone https://github.com/DG-925/ProCord
-cd ProCord
+git clone https://github.com/DG-925/Dexcord
+cd Dexcord
 pnpm install
 pnpm build
 pnpm inject
@@ -146,8 +146,8 @@ The installer's source is in [`installer/`](installer). See that folder's README
 
 GitHub Actions builds everything when `main` changes:
 
-- [`devbuild`](https://github.com/DG-925/ProCord/releases/tag/devbuild): the files the installer and the updater download (`.github/workflows/build.yml`).
-- [`installer`](https://github.com/DG-925/ProCord/releases/tag/installer): `DexcordInstaller.exe`, `DexcordInstallerCli.exe` and a Linux CLI (`.github/workflows/installer.yml`).
+- [`devbuild`](https://github.com/DG-925/Dexcord/releases/tag/devbuild): the files the installer and the updater download (`.github/workflows/build.yml`).
+- [`installer`](https://github.com/DG-925/Dexcord/releases/tag/installer): `DexcordInstaller.exe`, `DexcordInstallerCli.exe` and a Linux CLI (`.github/workflows/installer.yml`).
 </details>
 
 <details>
@@ -162,12 +162,8 @@ git merge equicord/main
 ```
 </details>
 
-## 📜 Credits and license
+## 📜 License
 
-Dexcord is GPL-3.0-or-later, like everything it's built on:
+Dexcord is made by **DG-925** and licensed under [GPL-3.0-or-later](LICENSE). It includes code from Vencord, Equicord and BRQCord, used under the same license.
 
-- [Equicord](https://github.com/Equicord/Equicord) by the Equicord team
-- [Vencord](https://github.com/Vendicated/Vencord) and its [installer](https://github.com/Vencord/Installer) by Vendicated and contributors
-- Arabic translations from [BRQCord](https://github.com/Qwwc/BRQCord) by Qwwc
-
-Dexcord isn't affiliated with or endorsed by Vencord, Equicord or Discord. Discord is a trademark of Discord Inc. and is only mentioned to describe what Dexcord works with.
+Dexcord isn't affiliated with or endorsed by Discord. Discord is a trademark of Discord Inc.

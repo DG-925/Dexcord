@@ -38,8 +38,8 @@ import (
 )
 
 const (
-	VencordRepoUrl   = "https://github.com/DG-925/ProCord"
-	InstallerRepoUrl = "https://github.com/DG-925/ProCord/tree/main/installer"
+	VencordRepoUrl   = "https://github.com/DG-925/Dexcord"
+	InstallerRepoUrl = "https://github.com/DG-925/Dexcord/tree/main/installer"
 )
 
 var (
@@ -362,7 +362,7 @@ func InstallLatestBuilds() (err error) {
 
 	err = installLatestBuilds()
 	if err != nil {
-		ShowErrorModal("Failed to install the latest Dexcord builds from GitHub", err.Error(), "https://github.com/DG-925/ProCord/issues")
+		ShowErrorModal("Failed to install the latest Dexcord builds from GitHub", err.Error(), "https://github.com/DG-925/Dexcord/issues")
 	}
 	return
 }
@@ -459,7 +459,7 @@ func handleErr(di *DiscordInstall, err error, action string) {
 		}
 	}
 
-	ShowErrorModal("Failed to "+action+" this Install.", err.Error(), "https://github.com/DG-925/ProCord/issues")
+	ShowErrorModal("Failed to "+action+" this Install.", err.Error(), "https://github.com/DG-925/Dexcord/issues")
 }
 
 func HandleScuffedInstall() {
@@ -1290,12 +1290,12 @@ func renderFooter() g.Widget {
 	padY := scaled(3)
 
 	items := []alignedRowItem{
-		rowAlignedLink("Releases", "https://github.com/DG-925/ProCord/releases", footerFont, padX, padY, func() {
-			g.OpenURL("https://github.com/DG-925/ProCord/releases")
+		rowAlignedLink("Releases", "https://github.com/DG-925/Dexcord/releases", footerFont, padX, padY, func() {
+			g.OpenURL("https://github.com/DG-925/Dexcord/releases")
 		}),
 		rowAlignedLabel("|", ThemeGrey0, footerFont),
-		rowAlignedLink("Support & FAQ", "https://github.com/DG-925/ProCord/issues", footerFont, padX, padY, func() {
-			g.OpenURL("https://github.com/DG-925/ProCord/issues")
+		rowAlignedLink("Support & FAQ", "https://github.com/DG-925/Dexcord/issues", footerFont, padX, padY, func() {
+			g.OpenURL("https://github.com/DG-925/Dexcord/issues")
 		}),
 		rowAlignedLabel("|", ThemeGrey0, footerFont),
 		rowAlignedLink("GitHub", VencordRepoUrl, footerFont, padX, padY, func() {
@@ -1347,7 +1347,7 @@ func renderInstaller() g.Widget {
 			ThemeAccentYellow,
 			ThemeBgVisualYellow,
 			"Official Download Notice",
-			"The GitHub page at github.com/DG-925/ProCord is the only official place to get Dexcord. Any other site claiming to be us is malicious.\n"+
+			"The GitHub page at github.com/DG-925/Dexcord is the only official place to get Dexcord. Any other site claiming to be us is malicious.\n"+
 				"If you downloaded from any other source, delete / uninstall everything immediately, run a malware scan, and change your Discord password.",
 			nil,
 		),
@@ -1431,8 +1431,8 @@ func loop() {
 											rowH,
 											scaled(2),
 											rowAlignedLabel("If this issue persists, visit", ThemeFg1, labelFont),
-											rowAlignedLink("our support page", "https://github.com/DG-925/ProCord/issues", linkFont, padX, padY, func() {
-												g.OpenURL("https://github.com/DG-925/ProCord/issues")
+											rowAlignedLink("our support page", "https://github.com/DG-925/Dexcord/issues", linkFont, padX, padY, func() {
+												g.OpenURL("https://github.com/DG-925/Dexcord/issues")
 											}),
 											rowAlignedLabel("for help.", ThemeFg1, labelFont),
 										).Build()

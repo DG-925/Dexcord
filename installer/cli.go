@@ -127,7 +127,7 @@ func main() {
 
 	if *installFlag || *updateFlag {
 		if !<-GithubDoneChan {
-			die("Not " + Ternary(*installFlag, "installing", "updating") + " as fetching release data failed. If this issue persists, see https://github.com/DG-925/ProCord/issues")
+			die("Not " + Ternary(*installFlag, "installing", "updating") + " as fetching release data failed. If this issue persists, see https://github.com/DG-925/Dexcord/issues")
 		}
 	}
 
@@ -324,9 +324,9 @@ func exitSuccess() {
 
 func exitFailure() {
 	if runtime.GOOS == "windows" {
-		color.HiRed("Failed! If this issue persists, see https://github.com/DG-925/ProCord/issues")
+		color.HiRed("Failed! If this issue persists, see https://github.com/DG-925/Dexcord/issues")
 	} else {
-		color.HiRed("✗ Failed! If this issue persists, see https://github.com/DG-925/ProCord/issues")
+		color.HiRed("✗ Failed! If this issue persists, see https://github.com/DG-925/Dexcord/issues")
 	}
 	exit(1)
 }

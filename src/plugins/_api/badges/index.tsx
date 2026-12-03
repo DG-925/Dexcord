@@ -89,7 +89,7 @@ const UserPluginContributorBadge: ProfileBadge = {
     },
 };
 
-const PROCORD_BADGES = "https://raw.githubusercontent.com/DG-925/ProCord/main/badges/";
+const PROCORD_BADGES = "https://raw.githubusercontent.com/DG-925/Dexcord/main/badges/";
 
 // Who gets a Dexcord badge lives in badges/badges.json in the repo, so people can be added without an update
 let DexcordBadges = {} as Record<string, string>;

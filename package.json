@@ -3,15 +3,15 @@
     "version": "1.15.19",
     "private": "true",
     "description": "Dexcord, a Discord client mod based on Vencord",
-    "homepage": "https://github.com/DG-925/ProCord#readme",
+    "homepage": "https://github.com/DG-925/Dexcord#readme",
     "bugs": {
-        "url": "https://github.com/DG-925/ProCord/issues"
+        "url": "https://github.com/DG-925/Dexcord/issues"
     },
     "license": "GPL-3.0-or-later",
-    "author": "DG-925 (based on Vencord by Vendicated)",
+    "author": "DG-925",
     "repository": {
         "type": "git",
-        "url": "git+https://github.com/DG-925/ProCord.git"
+        "url": "git+https://github.com/DG-925/Dexcord.git"
     },
     "scripts": {
         "build": "node --require=./scripts/suppressExperimentalWarnings.js scripts/build/build.mjs",
