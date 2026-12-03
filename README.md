@@ -80,6 +80,7 @@ These are Dexcord's own plugins. You also get every plugin from Vencord and Equi
 
 - **Dexcord Home:** one settings page with tabs for your Dexcord plugins, plugin profiles (like Gaming or Study), shortcuts, performance, privacy, language, backups, plugin health and reporting a problem.
 - **Dexcord menu:** one tidy button in the title bar for WhatsApp, Instagram, TikTok, X, Discord status, AntiLag, recent profiles and WhoDidIt. A dot on it tells you when something needs a look.
+- **Dexcord home button:** the Dexcord logo replaces the Discord logo above your servers. Turn off DexcordHomeIcon to get Discord's back.
 - **Dexcord Updates:** every update, with its date and time.
 - **Dexcord badge:** a badge on the profiles of people listed in [`badges/badges.json`](badges/badges.json). Only Dexcord users see it.
 - **عربي / English:** plugin names, descriptions and settings in Arabic, translations from [BRQCord](https://github.com/Qwwc/BRQCord). ArabicUI translates Discord itself.

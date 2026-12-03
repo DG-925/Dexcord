@@ -26,7 +26,7 @@ export const PROCORD_PLUGINS = [
     "AntiLag", "VoiceMeeter", "ThemeLibrary", "WhatsApp", "Instagram", "TikTok", "X",
     "LastSeen", "ServerSleep", "ScreenshotBlur", "PanicButton", "FakeDeafen", "FriendsSorter",
     "BusyWhenStreaming", "WeatherWidget", "BioSwitcher", "NameHistory", "DataSaver",
-    "RecentProfiles", "WhoDidIt", "ScrollVolume", "DiscordStatus",
+    "RecentProfiles", "WhoDidIt", "ScrollVolume", "DiscordStatus", "DexcordHomeIcon",
     "PasscodeLock", "SmoothType", "ArabicUI", "BetterNotesBox", "FollowUser"
 ];
 
