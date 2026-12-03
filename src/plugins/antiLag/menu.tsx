@@ -144,7 +144,7 @@ function AntiLagMenu({ onClose }: { onClose(): void; }) {
     );
 }
 
-// Submenu inside the ProCord menu. A plain function, since Discord's Menu only accepts its own item elements
+// Submenu inside the Dexcord menu. A plain function, since Discord's Menu only accepts its own item elements
 export function antiLagMenuItems() {
     const stats = getLatestSample();
     return [
@@ -158,7 +158,7 @@ export function antiLagMenuItems() {
     ];
 }
 
-// The dot on the ProCord menu button, only while Discord uses more RAM than the warning limit
+// The dot on the Dexcord menu button, only while Discord uses more RAM than the warning limit
 export function AntiLagBadge() {
     const { ramWarningMB } = settings.use(["ramWarningMB"]);
     useTick(5000);

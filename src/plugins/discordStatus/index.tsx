@@ -84,7 +84,7 @@ const settings = definePluginSettings({
     },
     titleBarButton: {
         type: OptionType.BOOLEAN,
-        description: "Show Discord status in the title bar, or in the ProCord menu when buttons are grouped.",
+        description: "Show Discord status in the title bar, or in the Dexcord menu when buttons are grouped.",
         default: true,
         onChange: (show: boolean) => show ? addButton() : removeTitleBarButton("vc-discord-status")
     }
@@ -147,7 +147,7 @@ function Verdict({ summary, ping }: { summary: Summary | null; ping: number | nu
     const discordDown = !!summary?.incidents.length || (summary && !["none", "maintenance"].includes(summary.status.indicator));
     const [emoji, text] =
         discordDown ? ["⚠️", "Discord itself is having problems right now. It's not your internet."]
-            : ping === null ? ["🌐", "Discord's status page says everything works, but ProCord couldn't reach Discord. The problem is probably your internet."]
+            : ping === null ? ["🌐", "Discord's status page says everything works, but Dexcord couldn't reach Discord. The problem is probably your internet."]
                 : ping !== undefined && ping > 1500 ? ["🐢", "Discord says everything works, but your connection to it is slow. It's probably your internet."]
                     : ping === undefined ? ["⏳", "Checking your connection..."]
                         : ["✅", "Discord is working and your connection is fine."];
@@ -307,7 +307,7 @@ function PulseIcon() {
     );
 }
 
-// The dot on the ProCord menu button, only while Discord has problems
+// The dot on the Dexcord menu button, only while Discord has problems
 function StatusBadge() {
     const indicator = useStatus(s => s.summary?.status.indicator);
     return indicator && indicator !== "none" ? <span className="vc-procord-menu-badge" style={{ background: COLORS[indicator] }} /> : null;
@@ -326,7 +326,7 @@ function addButton() {
 migratePluginSettings("DiscordStatus", "DiscordOutageAlert");
 export default definePlugin({
     name: "DiscordStatus",
-    description: "Shows if Discord is down, which parts are broken, your ping to Discord and planned maintenance, so you know if it's Discord or your internet. Open it from the ProCord menu in the title bar.",
+    description: "Shows if Discord is down, which parts are broken, your ping to Discord and planned maintenance, so you know if it's Discord or your internet. Open it from the Dexcord menu in the title bar.",
     authors: [Devs.DG],
     tags: ["Notifications", "Utility"],
     dependencies: ["TitleBarButtonsAPI"],

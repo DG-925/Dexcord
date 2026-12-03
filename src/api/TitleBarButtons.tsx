@@ -6,7 +6,7 @@
 
 import { definePluginSettings } from "@api/Settings";
 import ErrorBoundary from "@components/ErrorBoundary";
-import { ProCordLogo } from "@pro/logo";
+import { DexcordLogo } from "@pro/logo";
 import { Logger } from "@utils/Logger";
 import { OptionType } from "@utils/types";
 import { findComponentByCodeLazy } from "@webpack";
@@ -19,12 +19,12 @@ const HeaderBarIcon = findComponentByCodeLazy(".HEADER_BAR_BADGE_BOTTOM,", 'posi
 export const titleBarSettings = definePluginSettings({
     groupButtons: {
         type: OptionType.BOOLEAN,
-        description: "Put ProCord's title bar buttons into one ProCord menu instead of showing each one.",
+        description: "Put Dexcord's title bar buttons into one Dexcord menu instead of showing each one.",
         default: true
     }
 });
 
-/** How a button shows up in the ProCord menu when buttons are grouped */
+/** How a button shows up in the Dexcord menu when buttons are grouped */
 export interface TitleBarMenuItem {
     label: string;
     group: "Apps" | "Tools";
@@ -32,7 +32,7 @@ export interface TitleBarMenuItem {
     action?(): void;
     /** Submenu items. A plain function, since Discord's Menu only accepts its own item elements */
     children?(): ReactNode;
-    /** Rendered on the ProCord button, for example a dot when something needs attention */
+    /** Rendered on the Dexcord button, for example a dot when something needs attention */
     Badge?: ComponentType;
 }
 
@@ -45,7 +45,7 @@ interface TitleBarButton {
 const buttons = new Map<string, TitleBarButton>();
 const listeners = new Set<() => void>();
 
-/** Positions used by ProCord's own buttons, left to right. Lower numbers sit further left */
+/** Positions used by Dexcord's own buttons, left to right. Lower numbers sit further left */
 export const TitleBarOrder = {
     Weather: 10,
     WhatsApp: 20,
@@ -61,7 +61,7 @@ export const TitleBarOrder = {
 /**
  * Adds a button to the title bar, next to Discord's Inbox and Help buttons.
  * Buttons are shown in `order`, so they keep the same place no matter which plugin loads first.
- * With `menu`, the button moves into the ProCord menu while buttons are grouped.
+ * With `menu`, the button moves into the Dexcord menu while buttons are grouped.
  * Pass `null` as the component for an entry that only lives in the menu.
  */
 export function addTitleBarButton(id: string, Component: ComponentType | null, order = 50, menu?: TitleBarMenuItem) {
@@ -74,7 +74,7 @@ export function removeTitleBarButton(id: string) {
     listeners.forEach(l => l());
 }
 
-function ProCordMenu({ items, onClose }: { items: TitleBarMenuItem[]; onClose(): void; }) {
+function DexcordMenu({ items, onClose }: { items: TitleBarMenuItem[]; onClose(): void; }) {
     const { groupButtons } = titleBarSettings.use(["groupButtons"]);
     const groups = (["Apps", "Tools"] as const).map(g => [g, items.filter(i => i.group === g)] as const).filter(([, list]) => list.length);
 
@@ -100,7 +100,7 @@ function ProCordMenu({ items, onClose }: { items: TitleBarMenuItem[]; onClose():
     );
 }
 
-function ProCordButton({ items }: { items: TitleBarMenuItem[]; }) {
+function DexcordButton({ items }: { items: TitleBarMenuItem[]; }) {
     const ref = useRef(null);
     const [show, setShow] = useState(false);
 
@@ -112,18 +112,18 @@ function ProCordButton({ items }: { items: TitleBarMenuItem[]; }) {
             shouldShow={show}
             onRequestClose={() => setShow(false)}
             targetElementRef={ref}
-            renderPopout={() => <ProCordMenu items={items} onClose={() => setShow(false)} />}
+            renderPopout={() => <DexcordMenu items={items} onClose={() => setShow(false)} />}
         >
             {(_, { isShown }) => (
                 <HeaderBarIcon
                     ref={ref}
                     className="vc-procord-menu-btn"
                     onClick={() => setShow(v => !v)}
-                    tooltip={isShown ? null : "ProCord"}
+                    tooltip={isShown ? null : "Dexcord"}
                     selected={isShown}
                     icon={() => (
                         <span className="vc-procord-menu-icon">
-                            <ProCordLogo width={20} height={20} />
+                            <DexcordLogo width={20} height={20} />
                             {items.map(({ label, Badge }) => Badge && <ErrorBoundary noop key={label}><Badge /></ErrorBoundary>)}
                         </span>
                     )}
@@ -156,7 +156,7 @@ function TitleBarButtons() {
             ))}
             {grouped.length > 0 && (
                 <ErrorBoundary noop key="vc-procord-menu">
-                    <ProCordButton items={grouped.map(([, b]) => b.menu).filter(m => m != null)} />
+                    <DexcordButton items={grouped.map(([, b]) => b.menu).filter(m => m != null)} />
                 </ErrorBoundary>
             )}
         </>

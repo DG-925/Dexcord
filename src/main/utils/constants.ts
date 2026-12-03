@@ -22,7 +22,7 @@ import { join } from "path";
 
 const suffix = IS_DEV ? "dev" : "";
 
-// ProCord keeps Vencord's settings folder, so settings carry over from earlier ProCord and Vencord installs
+// Dexcord keeps Vencord's settings folder, so settings carry over from earlier Dexcord and Vencord installs
 export const DATA_DIR = process.env.EQUICORD_USER_DATA_DIR ?? process.env.VENCORD_USER_DATA_DIR ?? (
     process.env.DISCORD_USER_DATA_DIR
         ? join(process.env.DISCORD_USER_DATA_DIR, "..", "VencordData", suffix)
@@ -69,7 +69,7 @@ if (IS_DEV) {
                 app.relaunch();
                 app.exit(0);
             } catch (err) {
-                console.error("[ProCord] Failed to copy prod data:", err);
+                console.error("[Dexcord] Failed to copy prod data:", err);
             }
         }, 5000);
     }

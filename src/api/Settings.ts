@@ -44,7 +44,7 @@ export interface Settings {
     autoUpdateNotification: boolean;
     useQuickCss: boolean;
     eagerPatches: boolean;
-    /** Language of the ProCord settings UI */
+    /** Language of the Dexcord settings UI */
     proLanguage: "ar" | "en";
     disableBackgroundOptimization: boolean;
     enabledThemes: string[];

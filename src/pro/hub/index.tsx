@@ -15,7 +15,7 @@ import { Heading } from "@components/Heading";
 import { Paragraph } from "@components/Paragraph";
 import { SettingsTab, wrapTab } from "@components/settings/tabs/BaseTab";
 import { PluginCard } from "@components/settings/tabs/plugins/PluginCard";
-import { ProCordLogo } from "@pro/logo";
+import { DexcordLogo } from "@pro/logo";
 import { copyWithToast } from "@utils/discord";
 import { Margins } from "@utils/margins";
 import { checkForUpdates, isOutdated } from "@utils/updater";
@@ -45,9 +45,9 @@ function HomeTab({ go }: { go(tab: Tab): void; }) {
     return (
         <>
             <div className={cl("hero")}>
-                <ProCordLogo width={72} height={72} />
+                <DexcordLogo width={72} height={72} />
                 <div>
-                    <Heading tag="h2">ProCord</Heading>
+                    <Heading tag="h2">Dexcord</Heading>
                     <Paragraph className={cl("muted")}>
                         Version {gitHash.slice(0, 7)}{thisBuild ? ` · ${moment(thisBuild.at).format("D MMMM YYYY, HH:mm")}` : ""}
                     </Paragraph>
@@ -56,7 +56,7 @@ function HomeTab({ go }: { go(tab: Tab): void; }) {
 
             <Card variant={outdated ? "warning" : undefined} className={cl("row")}>
                 <div className={cl("row-text")}>
-                    <div className={cl("row-title")}>{outdated ? "A new version of ProCord is ready" : "ProCord is up to date"}</div>
+                    <div className={cl("row-title")}>{outdated ? "A new version of Dexcord is ready" : "Dexcord is up to date"}</div>
                     <div className={cl("muted")}>{thisBuild ? `Latest change: ${thisBuild.title}` : "Updates install from the Updater page."}</div>
                 </div>
                 <Button size="small" variant="secondary" disabled={checking} onClick={async () => {
@@ -70,14 +70,14 @@ function HomeTab({ go }: { go(tab: Tab): void; }) {
 
             <div className={cl("stats")}>
                 <Card className={cl("stat")}><div className={cl("stat-value")}>{pluginsOn}</div><div className={cl("muted")}>Plugins on</div></Card>
-                <Card className={cl("stat")}><div className={cl("stat-value")}>{proOn}</div><div className={cl("muted")}>ProCord plugins on</div></Card>
+                <Card className={cl("stat")}><div className={cl("stat-value")}>{proOn}</div><div className={cl("muted")}>Dexcord plugins on</div></Card>
                 <Card className={cl("stat")}><div className={cl("stat-value")}>{themesOn}</div><div className={cl("muted")}>Themes on</div></Card>
-                <Card className={cl("stat")}><div className={cl("stat-value")}>{changelog.length}</div><div className={cl("muted")}>ProCord updates</div></Card>
+                <Card className={cl("stat")}><div className={cl("stat-value")}>{changelog.length}</div><div className={cl("muted")}>Dexcord updates</div></Card>
             </div>
 
             <Heading tag="h5" className={Margins.top16}>Shortcuts</Heading>
             <div className={cl("buttons")}>
-                <Button variant="secondary" onClick={() => go("My Plugins")}>My ProCord plugins</Button>
+                <Button variant="secondary" onClick={() => go("My Plugins")}>My Dexcord plugins</Button>
                 <Button variant="secondary" onClick={() => openSettings("equicord_plugins")}>All plugins</Button>
                 <Button variant="secondary" onClick={() => openSettings("equicord_themes")}>Themes</Button>
                 <Button variant="secondary" onClick={() => openSettings("procord_updates")}>What's new</Button>
@@ -96,7 +96,7 @@ function LanguageTab() {
     return (
         <>
             <Heading tag="h5">Plugin settings language</Heading>
-            <Paragraph className={Margins.bottom8}>Plugin names, descriptions and settings in ProCord's settings pages.</Paragraph>
+            <Paragraph className={Margins.bottom8}>Plugin names, descriptions and settings in Dexcord's settings pages.</Paragraph>
             <div className={cl("buttons")}>
                 <Button variant={proLanguage === "ar" ? "primary" : "secondary"} onClick={() => Settings.proLanguage = "ar"}>عربي</Button>
                 <Button variant={proLanguage === "ar" ? "secondary" : "primary"} onClick={() => Settings.proLanguage = "en"}>English</Button>
@@ -120,7 +120,7 @@ function BackupTab() {
     return (
         <>
             <Paragraph className={Margins.bottom16}>
-                Save all your ProCord settings, enabled plugins, themes and plugin data to one file, and load it on another computer.
+                Save all your Dexcord settings, enabled plugins, themes and plugin data to one file, and load it on another computer.
             </Paragraph>
             <Card className={cl("row")}>
                 <div className={cl("row-text")}>
@@ -147,7 +147,7 @@ function debugInfo() {
         .map(p => p.name)
         .sort();
     return [
-        `ProCord: ${gitHash.slice(0, 7)}`,
+        `Dexcord: ${gitHash.slice(0, 7)}`,
         `Discord: ${window.GLOBAL_ENV?.RELEASE_CHANNEL ?? "unknown"} build ${window.GLOBAL_ENV?.BUILD_NUMBER ?? "unknown"}`,
         `Platform: ${navigator.platform}`,
         `Plugins on (${plugins.length}): ${plugins.join(", ")}`
@@ -165,11 +165,11 @@ function ReportTab() {
 
     return (
         <>
-            <Paragraph className={Margins.bottom8}>Something broken? Describe it, and ProCord adds your version and plugin list for you.</Paragraph>
+            <Paragraph className={Margins.bottom8}>Something broken? Describe it, and Dexcord adds your version and plugin list for you.</Paragraph>
             <textarea className={cl("textarea")} rows={4} placeholder="What happened, and what were you doing?" value={what} onChange={e => setWhat(e.currentTarget.value)} />
             <div className={cl("buttons")}>
                 <Button onClick={report}>Report on GitHub</Button>
-                <Button variant="secondary" onClick={() => copyWithToast(info, "Copied your ProCord info")}>Copy my info</Button>
+                <Button variant="secondary" onClick={() => copyWithToast(info, "Copied your Dexcord info")}>Copy my info</Button>
             </div>
             <Heading tag="h5" className={Margins.top20}>What gets sent</Heading>
             <pre className={cl("pre")}>{info}</pre>
@@ -177,7 +177,7 @@ function ReportTab() {
     );
 }
 
-function ProCordHome() {
+function DexcordHome() {
     const [tab, setTab] = useState<Tab>("Home");
 
     return (
@@ -201,4 +201,4 @@ function ProCordHome() {
     );
 }
 
-export default wrapTab(ProCordHome, "ProCord Home");
+export default wrapTab(DexcordHome, "Dexcord Home");

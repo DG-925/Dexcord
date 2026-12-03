@@ -18,7 +18,7 @@ const BD_API = "https://api.betterdiscord.app/v3/store";
 const BD_SITE = "https://betterdiscord.app";
 
 async function get(url: string) {
-    const res = await fetch(url, { headers: { "User-Agent": "ProCord-ThemeLibrary" } });
+    const res = await fetch(url, { headers: { "User-Agent": "Dexcord-ThemeLibrary" } });
     if (!res.ok) throw new Error(`${url} returned ${res.status}`);
     return res;
 }

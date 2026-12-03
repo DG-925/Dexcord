@@ -21,7 +21,7 @@ import Plugins from "~plugins";
 
 import { cl, RestartCard } from "./shared";
 
-// ProCord's own plugins and the ones it brought in, shown together on My ProCord Plugins
+// Dexcord's own plugins and the ones it brought in, shown together on My Dexcord Plugins
 export const PROCORD_PLUGINS = [
     "AntiLag", "VoiceMeeter", "ThemeLibrary", "WhatsApp", "Instagram", "TikTok", "X",
     "LastSeen", "ServerSleep", "ScreenshotBlur", "PanicButton", "FakeDeafen", "FriendsSorter",
@@ -42,7 +42,7 @@ export function MyPluginsTab() {
     return (
         <>
             <Paragraph className={Margins.bottom16}>
-                ProCord's own plugins in one place. {list.filter(p => isPluginEnabled(p.name)).length} of {list.length} are on.
+                Dexcord's own plugins in one place. {list.filter(p => isPluginEnabled(p.name)).length} of {list.length} are on.
             </Paragraph>
             <RestartCard needed={needed} />
             <div className={cl("grid")}>
@@ -131,7 +131,7 @@ const SHORTCUTS = [
 export function ShortcutsTab() {
     return (
         <>
-            <Paragraph className={Margins.bottom16}>Every ProCord keyboard shortcut. Press Change to set a different one.</Paragraph>
+            <Paragraph className={Margins.bottom16}>Every Dexcord keyboard shortcut. Press Change to set a different one.</Paragraph>
             {SHORTCUTS.filter(s => Plugins[s.plugin] && !Plugins[s.plugin].hidden).map(s => {
                 const value = String(Settings.plugins[s.plugin]?.[s.key] ?? (Plugins[s.plugin].settings?.def[s.key] as { default?: unknown; } | undefined)?.default ?? "");
                 const on = isPluginEnabled(s.plugin);

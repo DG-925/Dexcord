@@ -127,11 +127,11 @@ func InitGithubDownloader() {
 	//goland:noinspection GoUnhandledErrorResult
 	defer f.Close()
 
-	Log.Debug("Found existing ProCord Install. Checking for hash...")
+	Log.Debug("Found existing Dexcord Install. Checking for hash...")
 	scanner := bufio.NewScanner(f)
 	if scanner.Scan() {
 		line := scanner.Text()
-		// Builds made before ProCord moved to Equicord start with "// Vencord <hash>", newer ones with "// Equicord <hash>"
+		// Builds made before Dexcord moved to Equicord start with "// Vencord <hash>", newer ones with "// Equicord <hash>"
 		if strings.HasPrefix(line, "// Vencord ") || strings.HasPrefix(line, "// Equicord ") {
 			InstalledHash = line[strings.Index(line[3:], " ")+4:]
 			Log.Debug("Existing hash is", InstalledHash)

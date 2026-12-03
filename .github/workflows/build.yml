@@ -21,7 +21,7 @@ jobs:
         runs-on: ubuntu-latest
 
         steps:
-            # Full history, so the ProCord Updates page lists every update
+            # Full history, so the Dexcord Updates page lists every update
             - name: Checkout repository
               uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
               with:
@@ -59,7 +59,7 @@ jobs:
                   # Full hash, because the build embeds the full hash (Equicord's build script)
                   RELEASE_TAG=$(git rev-parse HEAD)
                   TITLE="Update files (not the installer) $RELEASE_TAG"
-                  NOTES="These are the files ProCord's in-app updater and the installer download. You don't need them. To install ProCord, get ProCordInstaller.exe from the installer release: https://github.com/$GITHUB_REPOSITORY/releases/tag/installer"
+                  NOTES="These are the files Dexcord's in-app updater and the installer download. You don't need them. To install Dexcord, get DexcordInstaller.exe from the installer release: https://github.com/$GITHUB_REPOSITORY/releases/tag/installer"
                   if ! gh release view devbuild >/dev/null 2>&1; then
                       gh release create devbuild --prerelease --title "$TITLE" --notes "$NOTES"
                   fi

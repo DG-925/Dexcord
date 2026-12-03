@@ -28,7 +28,7 @@ function UpdatesTab() {
     return (
         <SettingsTab>
             <Paragraph className={cl("intro")}>
-                Every change made to ProCord, newest first. {changelog.length} updates so far.
+                Every change made to Dexcord, newest first. {changelog.length} updates so far.
             </Paragraph>
 
             {changelog.length === 0 && <Paragraph>The update list wasn't included in this build.</Paragraph>}
@@ -53,4 +53,4 @@ function UpdatesTab() {
     );
 }
 
-export default wrapTab(UpdatesTab, "ProCord Updates");
+export default wrapTab(UpdatesTab, "Dexcord Updates");

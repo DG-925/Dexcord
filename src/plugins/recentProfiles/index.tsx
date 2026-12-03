@@ -109,7 +109,7 @@ function RecentProfilesButton() {
 
 export default definePlugin({
     name: "RecentProfiles",
-    description: "Keeps a list of the profiles you opened lately. Open it from the ProCord menu in the title bar.",
+    description: "Keeps a list of the profiles you opened lately. Open it from the Dexcord menu in the title bar.",
     authors: [Devs.DG],
     tags: ["Friends", "Utility"],
     dependencies: ["TitleBarButtonsAPI"],

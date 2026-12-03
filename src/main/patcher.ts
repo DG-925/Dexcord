@@ -24,7 +24,7 @@ import { RendererSettings } from "./settings";
 import { patchTrayMenu } from "./trayMenu";
 import { IS_VANILLA } from "./utils/constants";
 
-console.log("[ProCord] Starting up...");
+console.log("[Dexcord] Starting up...");
 
 // Our injector file at app/index.js
 const injectorPath = require.main!.filename;
@@ -52,7 +52,7 @@ if (!IS_VANILLA) {
         try {
             require("./hostUpdateHook").installHostUpdateHook();
         } catch (err) {
-            console.error("[ProCord] Failed to install host update hook", err);
+            console.error("[Dexcord] Failed to install host update hook", err);
         }
     }
 
@@ -160,8 +160,8 @@ if (!IS_VANILLA) {
         app.commandLine.appendSwitch("disable-backgrounding-occluded-windows");
     }
 } else {
-    console.log("[ProCord] Running in vanilla mode. Not loading ProCord");
+    console.log("[Dexcord] Running in vanilla mode. Not loading Dexcord");
 }
 
-console.log("[ProCord] Loading original Discord app.asar");
+console.log("[Dexcord] Loading original Discord app.asar");
 require(require.main!.filename);

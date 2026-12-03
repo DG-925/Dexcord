@@ -25,7 +25,7 @@ var interRegularBytes []byte
 var interSemiBoldBytes []byte
 
 // Vencord.dev dark theme palette (Gruvbox Material Dark)
-// ProCord's dark navy and blue palette, matching the ProCord logo.
+// Dexcord's dark navy and blue palette, matching the Dexcord logo.
 var (
 	// Backgrounds
 	ThemeBgDim         = color.RGBA{0x07, 0x0b, 0x14, 0xff}

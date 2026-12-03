@@ -7,7 +7,7 @@
     "RT_MANIFEST": {
         "#1": {
             "0409": {
-                "description": "An Installer for ProCord, a Discord client mod based on Vencord",
+                "description": "An Installer for Dexcord, a Discord client mod based on Vencord",
                 "minimum-os": "win10",
                 "execution-level": "as invoker",
                 "dpi-awareness": "system"
@@ -20,10 +20,10 @@
                 "info": {
                     "0409": {
                         "Comments": "Comments",
-                        "CompanyName": "ProCord",
-                        "FileDescription": "ProCord Installer",
+                        "CompanyName": "Dexcord",
+                        "FileDescription": "Dexcord Installer",
                         "LegalCopyright": "© 2023 Vendicated and Contributors - GPL3.0",
-                        "ProductName": "ProCord Installer",
+                        "ProductName": "Dexcord Installer",
                         "ProductVersion": ""
                     }
                 }

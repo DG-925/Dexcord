@@ -269,4 +269,4 @@ function EquicordSettings() {
     );
 }
 
-export default wrapTab(EquicordSettings, "ProCord Settings");
+export default wrapTab(EquicordSettings, "Dexcord Settings");

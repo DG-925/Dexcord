@@ -6,7 +6,7 @@
 
 import type { IconProps } from "@utils/types";
 
-export function ProCordLogo({ width = 24, height = 24, className }: IconProps) {
+export function DexcordLogo({ width = 24, height = 24, className }: IconProps) {
     return (
         <svg className={className} width={width} height={height} viewBox="0 0 256 256" aria-hidden>
             <defs>

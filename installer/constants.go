@@ -10,14 +10,14 @@ import (
 	"vencordinstaller/buildinfo"
 )
 
-// ProCord builds and installer builds live in the same repo, so each has its own fixed release tag.
+// Dexcord builds and installer builds live in the same repo, so each has its own fixed release tag.
 // There is no mirror, so the fallback is the same url, which makes GetGithubRelease give up instead of retrying.
 const ReleaseUrl = "https://api.github.com/repos/DG-925/ProCord/releases/tags/devbuild"
 const ReleaseUrlFallback = ReleaseUrl
 const InstallerReleaseUrl = "https://api.github.com/repos/DG-925/ProCord/releases/tags/installer"
 const InstallerReleaseUrlFallback = InstallerReleaseUrl
 
-var UserAgent = "ProCordInstaller/" + buildinfo.InstallerGitHash + " (https://github.com/DG-925/ProCord/tree/main/installer)"
+var UserAgent = "DexcordInstaller/" + buildinfo.InstallerGitHash + " (https://github.com/DG-925/ProCord/tree/main/installer)"
 
 var LinuxDiscordNames = []string{
 	"Discord",

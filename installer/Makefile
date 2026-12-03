@@ -92,7 +92,7 @@ endif
 		build/VencordInstaller.app
 endif # DMG
 else # GUI
-	mv build/installer-$(ARCH) build/ProCordInstallerCli-$(PLATFORM)
+	mv build/installer-$(ARCH) build/DexcordInstallerCli-$(PLATFORM)
 endif # GUI
 
 else ifeq ($(PLATFORM),windows) # PLATFORM
@@ -103,15 +103,15 @@ else ifeq ($(PLATFORM),windows) # PLATFORM
 	CGO_ENABLED=$(CGO) GOOS=$(PLATFORM) GOARCH=$(ARCH) \
 		go build -v -tags "$(TAGS)" \
 		-ldflags "$(LDFLAGS)" \
-		-o build/ProCordInstaller$(POSTFIX).exe
+		-o build/DexcordInstaller$(POSTFIX).exe
 
 else # PLATFORM
 	CGO_ENABLED=$(CGO) GOOS=$(PLATFORM) GOARCH=$(ARCH) go build \
 		-v \
 		-tags "$(TAGS)" \
 		-ldflags "$(LDFLAGS)" \
-		-o build/ProCordInstaller$(POSTFIX)-$(PLATFORM)
-	chmod +x build/ProCordInstaller$(POSTFIX)-$(PLATFORM)
+		-o build/DexcordInstaller$(POSTFIX)-$(PLATFORM)
+	chmod +x build/DexcordInstaller$(POSTFIX)-$(PLATFORM)
 endif
 
 clean:

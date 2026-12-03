@@ -115,8 +115,8 @@ export const ExcludedReasons: Record<PluginTarget, string> = {
     vesktop: "Vesktop/Equibop apps",
     equibop: "Vesktop/Equibop apps",
     web: "Vesktop/Equibop apps & Discord web",
-    dev: "Developer version of ProCord",
-    browser: "Web Browser version of ProCord"
+    dev: "Developer version of Dexcord",
+    browser: "Web Browser version of Dexcord"
 };
 
 function ExcludedPluginsList({ search }: { search: string; }) {
@@ -281,7 +281,7 @@ export default function PluginSettings() {
 
             if (isRequired) {
                 const tooltipText = p.required || !depMap[p.name]
-                    ? t("This plugin is required for ProCord to function.")
+                    ? t("This plugin is required for Dexcord to function.")
                     : <PluginDependencyList deps={depMap[p.name]?.filter(d => settings.plugins[d].enabled)} />;
 
                 requiredPlugins.push(

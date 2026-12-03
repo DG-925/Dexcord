@@ -68,10 +68,10 @@ async function listUpdates() {
             }));
         }
     } catch (e) {
-        console.warn("[ProCord] Couldn't load the list of changes for this update", e);
+        console.warn("[Dexcord] Couldn't load the list of changes for this update", e);
     }
 
-    return [{ hash, author: "ProCord", message: "A new ProCord build is available" }];
+    return [{ hash, author: "Dexcord", message: "A new Dexcord build is available" }];
 }
 
 async function fetchUpdate() {
@@ -85,7 +85,7 @@ async function fetchUpdate() {
     return true;
 }
 
-// ProCord installs separate files (patcher.js, preload.js, renderer.js, renderer.css) next to each other
+// Dexcord installs separate files (patcher.js, preload.js, renderer.js, renderer.css) next to each other
 async function applyUpdate() {
     const fileContents = await Promise.all(PendingUpdates.map(async ([name, url]) => {
         const contents = await fetchBuffer(url);

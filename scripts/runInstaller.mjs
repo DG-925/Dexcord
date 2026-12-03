@@ -71,7 +71,7 @@ async function ensureBinary() {
 
     const res = await fetch(BASE_URL + filename, {
         headers: {
-            "User-Agent": "ProCord (https://github.com/DG-925/ProCord)",
+            "User-Agent": "Dexcord (https://github.com/DG-925/ProCord)",
             "If-None-Match": etag
         }
     });

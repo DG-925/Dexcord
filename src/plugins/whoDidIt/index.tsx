@@ -226,7 +226,7 @@ function HistoryButton({ iconForeground, hideTooltips, nameplate }: UserAreaRend
 
 export default definePlugin({
     name: "WhoDidIt",
-    description: "Shows who server muted, deafened, moved or disconnected you, from the server's audit log. Open the history from the ProCord menu in the title bar.",
+    description: "Shows who server muted, deafened, moved or disconnected you, from the server's audit log. Open the history from the Dexcord menu in the title bar.",
     authors: [Devs.DG],
     tags: ["Voice", "Notifications"],
 

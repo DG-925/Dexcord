@@ -86,7 +86,7 @@ function ProfileSection({ userId }: { userId: string; }) {
 
 function HistoryList({ userId }: { userId: string; }) {
     const list = [...(history[userId] ?? [])].reverse();
-    if (list.length <= 1) return <Paragraph>No name changes seen yet. ProCord records changes while your Discord is open.</Paragraph>;
+    if (list.length <= 1) return <Paragraph>No name changes seen yet. Dexcord records changes while your Discord is open.</Paragraph>;
 
     return (
         <div className="vc-namehist-list">

@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-// Patches that didn't apply this session, so ProCord Home can show which plugins may be broken
+// Patches that didn't apply this session, so Dexcord Home can show which plugins may be broken
 export const brokenPatches = new Map<string, Set<string>>();
 
 export function recordBrokenPatch(plugin: string, match: string) {

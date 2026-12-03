@@ -16,9 +16,9 @@ import {
     UpdaterTab,
     VencordTab,
 } from "@components/settings";
-import ProCordHomeTab from "@pro/hub";
-import { ProCordLogo } from "@pro/logo";
-import ProCordUpdatesTab from "@pro/UpdatesTab";
+import DexcordHomeTab from "@pro/hub";
+import { DexcordLogo } from "@pro/logo";
+import DexcordUpdatesTab from "@pro/UpdatesTab";
 import { gitHashShort } from "@shared/vencordUserAgent";
 import { Devs } from "@utils/constants";
 import { isTruthy } from "@utils/guards";
@@ -95,7 +95,7 @@ interface SettingsLayoutBuilder {
 const settings = definePluginSettings({
     settingsLocation: {
         type: OptionType.SELECT,
-        description: "Where to put the ProCord settings section",
+        description: "Where to put the Dexcord settings section",
         options: [
             { label: "At the very top", value: "top" },
             { label: "Above Billing section", value: "aboveNitro", default: true },
@@ -107,7 +107,7 @@ const settings = definePluginSettings({
     },
     includeVencordInfoWhenCopying: {
         type: OptionType.BOOLEAN,
-        description: "Also copy ProCord info (ProCord, Electron, Chromium) when clicking the version info in the bottom left area of the Settings page",
+        description: "Also copy Dexcord info (Dexcord, Electron, Chromium) when clicking the version info in the bottom left area of the Settings page",
         default: true
     }
 });
@@ -189,14 +189,14 @@ export default definePlugin({
         const equicordEntries: SettingsLayoutNode[] = [
             buildEntry({
                 key: "procord_home",
-                title: "ProCord Home",
-                Component: ProCordHomeTab,
-                Icon: ProCordLogo
+                title: "Dexcord Home",
+                Component: DexcordHomeTab,
+                Icon: DexcordLogo
             }),
             buildEntry({
                 key: "equicord_main",
-                title: "ProCord",
-                panelTitle: "ProCord Settings",
+                title: "Dexcord",
+                panelTitle: "Dexcord Settings",
                 Component: VencordTab,
                 Icon: MainSettingsIcon
             }),
@@ -215,14 +215,14 @@ export default definePlugin({
             !IS_UPDATER_DISABLED && UpdaterTab && buildEntry({
                 key: "equicord_updater",
                 title: "Updater",
-                panelTitle: "ProCord Updater",
+                panelTitle: "Dexcord Updater",
                 Component: UpdaterTab,
                 Icon: UpdaterIcon
             }),
             buildEntry({
                 key: "procord_updates",
-                title: "ProCord Updates",
-                Component: ProCordUpdatesTab,
+                title: "Dexcord Updates",
+                Component: DexcordUpdatesTab,
                 Icon: LogIcon
             }),
             buildEntry({
@@ -234,7 +234,7 @@ export default definePlugin({
             buildEntry({
                 key: "equicord_cloud",
                 title: "Cloud",
-                panelTitle: "ProCord Cloud",
+                panelTitle: "Dexcord Cloud",
                 Component: CloudTab,
                 Icon: CloudIcon
             }),
@@ -256,7 +256,7 @@ export default definePlugin({
         const equicordSection: SettingsLayoutNode = {
             key: "equicord_section",
             type: LayoutTypes.SECTION,
-            useTitle: () => "ProCord Settings",
+            useTitle: () => "Dexcord Settings",
             buildLayout: () => equicordEntries
         };
 
@@ -322,7 +322,7 @@ export default definePlugin({
     getInfoRows() {
         const { electronVersion, chromiumVersion, getVersionInfo } = this;
 
-        const rows = [`ProCord ${gitHashShort}${getVersionInfo()}`];
+        const rows = [`Dexcord ${gitHashShort}${getVersionInfo()}`];
 
         if (electronVersion) rows.push(`Electron ${electronVersion}`);
         if (chromiumVersion) rows.push(`Chromium ${chromiumVersion}`);

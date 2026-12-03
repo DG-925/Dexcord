@@ -86,6 +86,6 @@ export function describe(state: LastSeen) {
         case "unknown":
             return state.reason === "not-friend"
                 ? "Last seen only works for friends"
-                : "Not seen yet. ProCord records this while your Discord is open";
+                : "Not seen yet. Dexcord records this while your Discord is open";
     }
 }

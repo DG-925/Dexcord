@@ -82,7 +82,7 @@ export function PerformanceTab() {
     );
 }
 
-// What ProCord's own plugins save on this computer
+// What Dexcord's own plugins save on this computer
 const STORED = [
     { plugin: "LastSeen", key: "LastSeen_v1", what: "When your friends were last online" },
     { plugin: "NameHistory", key: "NameHistory_v1", what: "Your friends' old names" },
@@ -122,7 +122,7 @@ export function PrivacyTab() {
     return (
         <>
             <Paragraph className={Margins.bottom16}>
-                Everything ProCord keeps on this computer. Nothing here is uploaded anywhere.
+                Everything Dexcord keeps on this computer. Nothing here is uploaded anywhere.
             </Paragraph>
             <RestartCard needed={restart} />
             {STORED.map(s => (

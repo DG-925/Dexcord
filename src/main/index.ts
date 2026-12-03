@@ -101,8 +101,8 @@ if (!IS_VANILLA && !IS_EXTENSION) {
         try {
             if (RendererSettings.store.enableReactDevtools)
                 installExt("fmkadmapgofadopljbjfkapdkoienihi")
-                    .then(() => console.info("[ProCord] Installed React Developer Tools"))
-                    .catch(err => console.error("[ProCord] Failed to install React Developer Tools", err));
+                    .then(() => console.info("[Dexcord] Installed React Developer Tools"))
+                    .catch(err => console.error("[Dexcord] Failed to install React Developer Tools", err));
         } catch { }
 
         initCsp();

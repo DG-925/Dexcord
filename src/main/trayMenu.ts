@@ -61,14 +61,14 @@ function createVencordMenuItems(): MenuItemConstructorOptions[] {
         { type: "separator" },
         {
             id: "procord",
-            label: "ProCord",
+            label: "Dexcord",
             submenu: [
                 {
-                    label: "About ProCord",
+                    label: "About Dexcord",
                     click: () => openAboutWindow()
                 },
                 {
-                    label: "Update ProCord",
+                    label: "Update Dexcord",
                     visible: !IS_UPDATER_DISABLED,
                     async click(_item, window) {
                         if (isUpdating) return;
@@ -77,19 +77,19 @@ function createVencordMenuItems(): MenuItemConstructorOptions[] {
                         try {
                             const updateAvailable = await updater.fetchUpdate();
                             if (!updateAvailable) {
-                                return notify(window, "No Update Available", "You are already using the latest version of ProCord.");
+                                return notify(window, "No Update Available", "You are already using the latest version of Dexcord.");
                             }
 
                             const result = await updater.applyUpdate();
                             if (!result) {
-                                return notify(window, "Update Failed", "Failed to apply the update for ProCord.");
+                                return notify(window, "Update Failed", "Failed to apply the update for Dexcord.");
                             }
 
-                            await notify(window, "Update Successful", "Now relaunching ProCord to apply the update.");
+                            await notify(window, "Update Successful", "Now relaunching Dexcord to apply the update.");
                             app.relaunch();
                             app.exit();
                         } catch (e) {
-                            notify(window, "Update Error", `An error occurred while updating ProCord.\n\n${String(e)}`);
+                            notify(window, "Update Error", `An error occurred while updating Dexcord.\n\n${String(e)}`);
                         } finally {
                             isUpdating = false;
                         }
