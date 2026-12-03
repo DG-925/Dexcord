@@ -504,7 +504,6 @@ export default definePlugin({
     description: "smooth typing plugin",
     tags: ["Chat", "Appearance"],
     authors: [Devs.Phzzy, Devs.viciouscal, Devs.coll],
-    requiresRestart: true,
     settings,
 
     chatBarButton: {

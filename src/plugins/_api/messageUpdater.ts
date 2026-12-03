@@ -23,6 +23,7 @@ export default definePlugin({
     name: "MessageUpdaterAPI",
     description: "API for updating and re-rendering messages.",
     authors: [Devs.Nuckyz],
+    required: true,
 
     patches: [
         {

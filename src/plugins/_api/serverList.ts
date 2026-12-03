@@ -22,6 +22,7 @@ import definePlugin from "@utils/types";
 export default definePlugin({
     name: "ServerListAPI",
     authors: [Devs.kemo, EquicordDevs.Etorix],
+    required: true,
     description: "API required for plugins that modify the server list.",
     isModified: true,
 

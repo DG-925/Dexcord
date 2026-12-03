@@ -166,6 +166,11 @@ export interface PluginDef {
      */
     requiresRestart?: boolean;
     /**
+     * Apply patches even while the plugin is off, so turning it on or off needs no restart.
+     * Every $self method a patch calls must do nothing until the plugin is started.
+     */
+    patchWhenOff?: boolean;
+    /**
      * When to call the start() method
      * @default StartAt.WebpackReady
      */

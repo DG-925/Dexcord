@@ -32,6 +32,7 @@ export default definePlugin({
     dependencies: ["TitleBarButtonsAPI"],
     settings,
 
+    patchWhenOff: true,
     patches: [
         {
             // Discord's wrapper that hands the game list to the native process watcher

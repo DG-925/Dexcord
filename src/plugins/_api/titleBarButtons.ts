@@ -11,6 +11,7 @@ export default definePlugin({
     name: "TitleBarButtonsAPI",
     description: "API to add buttons to the title bar in a fixed order",
     authors: [Devs.DG],
+    required: true,
 
     patches: [
         {

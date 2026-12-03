@@ -127,7 +127,7 @@ function isReporterTestable(p: Plugin, part: ReporterTestable) {
 }
 
 export function pluginRequiresRestart(p: Plugin) {
-    return p.requiresRestart !== false && (p.requiresRestart || !!p.patches?.length);
+    return p.requiresRestart !== false && (p.requiresRestart || (!!p.patches?.length && !p.patchWhenOff));
 }
 
 export const startAllPlugins = traceFunction("startAllPlugins", function startAllPlugins(target: StartAt) {
@@ -150,7 +150,7 @@ export function startDependenciesRecursive(p: Plugin) {
     const failures: string[] = [];
 
     p.dependencies?.forEach(d => {
-        if (!settings[d].enabled) {
+        if (!isPluginEnabled(d)) {
             const dep = Plugins[d];
             startDependenciesRecursive(dep);
 
@@ -449,7 +449,7 @@ export const initPluginManager = onlyOnce(function init() {
             }
         }
 
-        if (p.patches && isPluginEnabled(p.name)) {
+        if (p.patches && (isPluginEnabled(p.name) || p.patchWhenOff)) {
             if (!IS_REPORTER || isReporterTestable(p, ReporterTestable.Patches)) {
                 for (const patch of p.patches) {
                     addPatch(patch, p.name);

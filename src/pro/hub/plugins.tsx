@@ -5,7 +5,7 @@
  */
 
 import * as DataStore from "@api/DataStore";
-import { isPluginEnabled, isPluginRequired } from "@api/PluginManager";
+import { isPluginEnabled, isPluginRequired, pluginRequiresRestart, startDependenciesRecursive, startPlugin, stopPlugin } from "@api/PluginManager";
 import { Settings } from "@api/Settings";
 import { Button } from "@components/Button";
 import { Card } from "@components/Card";
@@ -81,11 +81,17 @@ export function ProfilesTab() {
 
     function apply(n: string) {
         const wanted = new Set(profiles[n]);
+        let needsRestart = false;
         for (const p of switchable()) {
-            Settings.plugins[p.name].enabled = wanted.has(p.name);
+            const want = wanted.has(p.name);
+            if (isPluginEnabled(p.name) === want) continue;
+            if (want && startDependenciesRecursive(p).restartNeeded || pluginRequiresRestart(p)) needsRestart = true;
+            else if (want) startPlugin(p);
+            else if (p.started) stopPlugin(p);
+            Settings.plugins[p.name].enabled = want;
         }
-        setRestart(true);
-        showToast({ text: `Switched to "${n}". Restart to finish.` });
+        setRestart(needsRestart);
+        showToast({ text: needsRestart ? `Switched to "${n}". Restart to finish.` : `Switched to "${n}"` });
     }
 
     const names = Object.keys(profiles).sort();

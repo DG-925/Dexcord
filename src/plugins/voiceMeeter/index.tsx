@@ -47,6 +47,7 @@ export default definePlugin({
 
     settings,
 
+    patchWhenOff: true,
     patches: [
         {
             find: '"RTCConnectionMenu"',
@@ -71,6 +72,7 @@ export default definePlugin({
     },
 
     wrapActionRow(row: ReactNode) {
+        if (!this.started) return row;
         return (
             <div className="vc-vm-row" key="vc-voicemeeter-row">
                 <div className="vc-vm-row-original">{row}</div>
@@ -82,6 +84,7 @@ export default definePlugin({
     },
 
     renderFallbackButton() {
+        if (!this.started) return null;
         return (
             <ErrorBoundary key="vc-voicemeeter" noop>
                 <MixerButton compact />

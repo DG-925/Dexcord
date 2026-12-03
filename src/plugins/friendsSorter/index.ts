@@ -47,6 +47,7 @@ export default definePlugin({
     tags: ["Friends", "Organisation"],
     settings,
 
+    patchWhenOff: true,
     patches: [{
         // Same sort step SortFriendRequests uses; this wraps whatever comparator is already there
         find: "getRelationshipCounts(){",
@@ -58,7 +59,7 @@ export default definePlugin({
 
     sortKey(original: (row: any) => unknown, row: any) {
         const sort = settings.store.sortBy as Sort;
-        if (sort === "default" || row?.type !== FRIEND || !row.user) return original(row);
+        if (!this.started || sort === "default" || row?.type !== FRIEND || !row.user) return original(row);
 
         const { user } = row;
         switch (sort) {

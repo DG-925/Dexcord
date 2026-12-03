@@ -23,6 +23,7 @@ export default definePlugin({
     name: "MessageAccessoriesAPI",
     description: "API to add message accessories.",
     authors: [Devs.Cyn],
+    required: true,
     patches: [
         {
             find: "#{intl::REMOVE_ATTACHMENT_BODY}",

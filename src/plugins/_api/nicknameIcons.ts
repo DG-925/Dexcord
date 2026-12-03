@@ -11,6 +11,7 @@ export default definePlugin({
     name: "NicknameIconsAPI",
     description: "API to add icons to the nickname, in profiles",
     authors: [Devs.Nuckyz],
+    required: true,
     patches: [
         {
             find: "#{intl::USER_PROFILE_PRONOUNS}",

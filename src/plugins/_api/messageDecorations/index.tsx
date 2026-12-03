@@ -25,6 +25,7 @@ export default definePlugin({
     name: "MessageDecorationsAPI",
     description: "API to add decorations to messages",
     authors: [Devs.TheSun],
+    required: true,
 
     managedStyle,
 

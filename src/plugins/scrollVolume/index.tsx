@@ -50,6 +50,7 @@ export default definePlugin({
     tags: ["Voice", "Utility"],
     settings,
 
+    patchWhenOff: true,
     patches: [
         {
             // Voice user rows in the channel list, the same rows Dragify uses
@@ -62,7 +63,7 @@ export default definePlugin({
     ],
 
     onWheel(e: WheelEvent, user?: User) {
-        if (!user || user.id === UserStore.getCurrentUser()?.id || !modifierHeld(e)) return;
+        if (!this.started || !user || user.id === UserStore.getCurrentUser()?.id || !modifierHeld(e)) return;
         // Shift turns the wheel sideways on most mice, so read whichever axis moved
         const delta = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
         if (!delta) return;

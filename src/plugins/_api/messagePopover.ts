@@ -23,6 +23,7 @@ export default definePlugin({
     name: "MessagePopoverAPI",
     description: "API to add buttons to message popovers.",
     authors: [Devs.KingFish, Devs.Ven, Devs.Nuckyz],
+    required: true,
     patches: [
         {
             find: "#{intl::MESSAGE_UTILITIES_A11Y_LABEL}),children",

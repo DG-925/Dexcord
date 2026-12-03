@@ -25,6 +25,7 @@ export default definePlugin({
     name: "MemberListDecoratorsAPI",
     description: "API to add decorators to member list (both in servers and DMs)",
     authors: [Devs.TheSun, Devs.Ven],
+    required: true,
 
     managedStyle,
 

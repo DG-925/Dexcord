@@ -23,6 +23,7 @@ export default definePlugin({
     name: "MessageEventsAPI",
     description: "Api required by anything using message events.",
     authors: [Devs.Arjix, Devs.hunt, Devs.Ven],
+    required: true,
     patches: [
         {
             find: "#{intl::EDIT_TEXTAREA_HELP}",
