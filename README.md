@@ -23,6 +23,7 @@ A Discord client mod based on [Equicord](https://github.com/Equicord/Equicord) a
 - **🖱️ ScrollVolume**: hold Shift and scroll over someone in a voice channel to change their volume.
 - **🚨 DiscordOutageAlert**: tells you when Discord itself is having problems.
 - **🏠 ProCord Home**: one settings page with tabs for your ProCord plugins, plugin profiles, shortcuts, performance, privacy, language, backups, plugin health and reporting a problem.
+- **🏅 ProCord badge**: a badge on the profiles of the people listed in [`badges/badges.json`](badges/badges.json). Edit that file to add or remove people, no update needed. Only ProCord users see it.
 - **📜 ProCord Updates**: a page in settings listing every ProCord update with its date and time.
 - **🎨 Theme Library**: a Theme Library page in settings with themes from the Vencord and BetterDiscord theme stores. Press Install and the theme is on.
 - **عربي / English toggle** on the Plugins page: plugin names, descriptions and settings in Arabic. Translations from [BRQCord](https://github.com/Qwwc/BRQCord).

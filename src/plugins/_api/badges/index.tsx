@@ -89,6 +89,28 @@ const UserPluginContributorBadge: ProfileBadge = {
     },
 };
 
+const PROCORD_BADGES = "https://raw.githubusercontent.com/DG-925/ProCord/main/badges/";
+
+// Who gets a ProCord badge lives in badges/badges.json in the repo, so people can be added without an update
+let ProCordBadges = {} as Record<string, string>;
+
+const ProCordBadge: ProfileBadge = {
+    id: "procord_badge",
+    position: BadgePosition.START,
+    shouldShow: ({ userId }) => userId in ProCordBadges,
+    getBadges: ({ userId }) => [{
+        id: "procord_badge",
+        description: ProCordBadges[userId],
+        name: ProCordBadges[userId],
+        detail: "Uses ProCord.",
+        infoLabel: "ProCord",
+        rarity: BadgeRarity.MYTHIC,
+        iconSrc: PROCORD_BADGES + "procord-128.png",
+        largeIconSrc: PROCORD_BADGES + "procord-512.png",
+        props: { style: { borderRadius: "22%", transform: "scale(0.9)" } }
+    }]
+};
+
 interface DonorBadge {
     tooltip?: string;
     badge: string;
@@ -118,6 +140,7 @@ async function loadAllBadges(noCache = false) {
     DonorBadges = vencordBadges;
     EquicordDonorBadges = equicordBadges;
     DirectoryBadges = {};
+    ProCordBadges = await loadBadges(PROCORD_BADGES + "badges.json", noCache);
 }
 
 let intervalId: any;
@@ -253,7 +276,7 @@ export default definePlugin({
         }
     },
 
-    userProfileBadges: [ContributorBadge, EquicordContributorBadge, UserPluginContributorBadge],
+    userProfileBadges: [ProCordBadge, ContributorBadge, EquicordContributorBadge, UserPluginContributorBadge],
 
     async start() {
         await loadAllBadges();
