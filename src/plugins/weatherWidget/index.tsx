@@ -8,11 +8,12 @@ import "./styles.css";
 
 import { definePluginSettings } from "@api/Settings";
 import { addTitleBarButton, removeTitleBarButton, TitleBarOrder } from "@api/TitleBarButtons";
+import { Button } from "@components/Button";
 import ErrorBoundary from "@components/ErrorBoundary";
 import { Devs } from "@utils/constants";
 import { Logger } from "@utils/Logger";
 import definePlugin, { OptionType } from "@utils/types";
-import { Popout, useEffect, useRef, useState } from "@webpack/common";
+import { Popout, TextInput, useEffect, useRef, useState } from "@webpack/common";
 
 const logger = new Logger("WeatherWidget");
 const REFRESH_MS = 15 * 60_000;
@@ -45,13 +46,15 @@ interface Weather {
     days: { date: string; code: number; max: number; min: number; }[];
 }
 
-let cache: { key: string; at: number; data: Weather; } | null = null;
+// Weather per city, keyed by "city|units"
+const cache = new Map<string, { at: number; data: Weather; }>();
+const errors = new Map<string, string>();
 const listeners = new Set<() => void>();
 
 const settings = definePluginSettings({
     city: {
         type: OptionType.STRING,
-        description: "Your city, e.g. Riyadh, Kuwait City or Dubai",
+        description: "Your cities, separated by commas, e.g. Riyadh, Kuwait City, Dubai. The first one shows in the title bar. You can also add cities from the weather popup.",
         default: "",
         onChange: () => refresh(true)
     },
@@ -100,34 +103,33 @@ async function load(city: string, units: string): Promise<Weather> {
     };
 }
 
-let lastError = "";
-let loading: Promise<void> | null = null;
+const getCities = () => settings.store.city.split(",").map(c => c.trim()).filter(Boolean);
+const setCities = (list: string[]) => settings.store.city = list.join(", ");
+const keyOf = (city: string) => `${city.toLowerCase()}|${settings.store.units}`;
+
+const loading = new Set<string>();
+
+async function refreshCity(city: string, force: boolean) {
+    const key = keyOf(city);
+    const hit = cache.get(key);
+    if (loading.has(key) || (!force && hit && Date.now() - hit.at < REFRESH_MS)) return;
+
+    loading.add(key);
+    try {
+        cache.set(key, { at: Date.now(), data: await load(city, settings.store.units) });
+        errors.delete(key);
+    } catch (e) {
+        logger.error(`Failed to load weather for ${city}`, e);
+        errors.set(key, e instanceof Error && e.message.startsWith("Couldn't") ? e.message : "Couldn't load the weather. Check your connection");
+    } finally {
+        loading.delete(key);
+        listeners.forEach(l => l());
+    }
+}
 
 async function refresh(force = false) {
-    const { city, units } = settings.store;
-    const key = `${city}|${units}`;
-    if (!city.trim()) {
-        cache = null;
-        lastError = "";
-        listeners.forEach(l => l());
-        return;
-    }
-    if (!force && cache?.key === key && Date.now() - cache.at < REFRESH_MS) return;
-    if (loading) return loading;
-
-    loading = (async () => {
-        try {
-            cache = { key, at: Date.now(), data: await load(city, units) };
-            lastError = "";
-        } catch (e) {
-            logger.error("Failed to load weather", e);
-            lastError = e instanceof Error && e.message.startsWith("Couldn't") ? e.message : "Couldn't load the weather. Check your connection";
-        } finally {
-            loading = null;
-            listeners.forEach(l => l());
-        }
-    })();
-    return loading;
+    listeners.forEach(l => l());
+    await Promise.all(getCities().map(c => refreshCity(c, force)));
 }
 
 function useWeather() {
@@ -138,25 +140,16 @@ function useWeather() {
         refresh();
         return () => { listeners.delete(l); };
     }, []);
-    return cache?.data ?? null;
+    return (city: string | undefined) => city ? cache.get(keyOf(city))?.data ?? null : null;
 }
 
 const round = (n: number) => Math.round(n);
 const weekday = (date: string, i: number) => i === 0 ? "Today" : new Date(date + "T12:00").toLocaleDateString(undefined, { weekday: "short" });
 
-function WeatherPopout() {
-    const w = useWeather();
-    const unit = settings.store.units === "fahrenheit" ? "°F" : "°C";
-
-    if (!settings.store.city.trim()) {
-        return <div className="vc-weather-pop"><p>Set your city in Settings → Plugins → WeatherWidget.</p></div>;
-    }
-    if (!w) return <div className="vc-weather-pop"><p>{lastError || "Loading weather..."}</p></div>;
-
+function Forecast({ w, unit }: { w: Weather; unit: string; }) {
     const now = describe(w.code);
     return (
-        <div className="vc-weather-pop">
-            <div className="vc-weather-place">{w.place}</div>
+        <>
             <div className="vc-weather-now">
                 <span className="vc-weather-big">{now.icon}</span>
                 <div>
@@ -177,7 +170,68 @@ function WeatherPopout() {
                     </div>
                 ))}
             </div>
-            {lastError && <p className="vc-weather-sub">{lastError}</p>}
+        </>
+    );
+}
+
+function WeatherPopout() {
+    const get = useWeather();
+    const cities = getCities();
+    const [selected, setSelected] = useState(cities[0]);
+    const [adding, setAdding] = useState("");
+    const unit = settings.store.units === "fahrenheit" ? "°F" : "°C";
+    const current = cities.includes(selected) ? selected : cities[0];
+    const w = get(current);
+
+    function add() {
+        const name = adding.trim();
+        if (!name) return;
+        if (!cities.some(c => c.toLowerCase() === name.toLowerCase())) setCities([...cities, name]);
+        setSelected(name);
+        setAdding("");
+    }
+
+    return (
+        <div className="vc-weather-pop">
+            {cities.length > 1 && (
+                <div className="vc-weather-cities">
+                    {cities.map((c, i) => {
+                        const cw = get(c);
+                        return (
+                            <div key={c} className={"vc-weather-city" + (c === current ? " vc-weather-city-on" : "")} onClick={() => setSelected(c)}>
+                                <span>{cw ? describe(cw.code).icon : "…"}</span>
+                                <span className="vc-weather-city-name">{cw?.place.split(",")[0] ?? c}</span>
+                                <span>{cw ? `${round(cw.temp)}°` : ""}</span>
+                                <span
+                                    className="vc-weather-city-act"
+                                    title={i === 0 ? "Shown in the title bar" : "Show in the title bar"}
+                                    onClick={e => { e.stopPropagation(); setCities([c, ...cities.filter(x => x !== c)]); }}
+                                >
+                                    {i === 0 ? "⭐" : "☆"}
+                                </span>
+                                <span
+                                    className="vc-weather-city-act"
+                                    title="Remove"
+                                    onClick={e => { e.stopPropagation(); setCities(cities.filter(x => x !== c)); }}
+                                >
+                                    ×
+                                </span>
+                            </div>
+                        );
+                    })}
+                </div>
+            )}
+
+            {current && <div className="vc-weather-place">{w?.place ?? current}</div>}
+            {!current ? <p>Add your city below to see the weather.</p>
+                : w ? <Forecast w={w} unit={unit} />
+                    : <p>{errors.get(keyOf(current)) ?? "Loading weather..."}</p>}
+
+            <form className="vc-weather-add" onSubmit={e => { e.preventDefault(); add(); }}>
+                <TextInput placeholder="Add a city" value={adding} onChange={setAdding} />
+                <Button size="small" type="submit" disabled={!adding.trim()}>Add</Button>
+            </form>
+            {cities.length === 1 && <p className="vc-weather-sub">Add more cities to switch between them here.</p>}
         </div>
     );
 }
@@ -185,7 +239,7 @@ function WeatherPopout() {
 function WeatherButton() {
     const ref = useRef<HTMLButtonElement>(null);
     const [show, setShow] = useState(false);
-    const w = useWeather();
+    const w = useWeather()(getCities()[0]);
 
     useEffect(() => {
         const id = setInterval(() => refresh(), REFRESH_MS);
@@ -214,7 +268,7 @@ function WeatherButton() {
 
 export default definePlugin({
     name: "WeatherWidget",
-    description: "Shows the weather for your city in the title bar. Click it for a 3-day forecast",
+    description: "Shows the weather in the title bar. Click it for a 3-day forecast, and add as many cities as you like.",
     authors: [Devs.DG],
     tags: ["Utility"],
     dependencies: ["TitleBarButtonsAPI"],

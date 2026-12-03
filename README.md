@@ -71,7 +71,7 @@ These are Dexcord's own plugins. You also get every plugin from Vencord and Equi
 | Plugin | What it does |
 | --- | --- |
 | **DiscordStatus** | Is it Discord or your internet? Shows which parts of Discord are down, your ping, planned maintenance and a link to Downdetector. Notifies you when Discord breaks and when it's fixed. |
-| **WeatherWidget** | The weather for your city in the title bar, with a 3-day forecast. |
+| **WeatherWidget** | The weather in the title bar, with a 3-day forecast. Add as many cities as you like and pick which one shows. |
 | **Theme Library** | Browse themes from the Vencord and BetterDiscord stores and install them in one click. |
 
 ### 🏠 Dexcord itself

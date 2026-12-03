@@ -95,3 +95,53 @@
 .vc-weather-day-icon {
     font-size: 16px;
 }
+
+.vc-weather-cities {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border-subtle, rgb(255 255 255 / 8%));
+}
+
+.vc-weather-city {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    padding: 5px 8px;
+    border-radius: 6px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.vc-weather-city:hover,
+.vc-weather-city-on {
+    background: var(--background-mod-subtle, rgb(255 255 255 / 6%));
+}
+
+.vc-weather-city-on {
+    font-weight: 600;
+}
+
+.vc-weather-city-name {
+    overflow: hidden;
+    flex: 1;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.vc-weather-city-act {
+    color: var(--text-muted, #949ba4);
+    opacity: 0.7;
+}
+
+.vc-weather-city-act:hover {
+    color: var(--text-default, #dbdee1);
+    opacity: 1;
+}
+
+.vc-weather-add {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
