@@ -15,7 +15,7 @@ import {
     applyMemberListRule, applyThrottle, CLUTTER_STYLE, DISCORD_TOGGLE_KEYS,
     doClearCache, FLAIR_STYLE, LITE_STYLE
 } from "./features";
-import { AntiLagButton } from "./menu";
+import { AntiLagBadge, AntiLagButton, antiLagMenuItems } from "./menu";
 import {
     restartScheduledClean, startAutoReload, startLagMeter, startSampler,
     stopAutoReload, stopLagMeter, stopSampler, stopScheduledClean
@@ -55,7 +55,7 @@ export default definePlugin({
     },
 
     start() {
-        addTitleBarButton("vc-antilag", AntiLagButton, TitleBarOrder.AntiLag);
+        addTitleBarButton("vc-antilag", AntiLagButton, TitleBarOrder.AntiLag, { label: "AntiLag", group: "Tools", icon: () => <svg viewBox="0 0 24 24" width={18} height={18}><path fill="currentColor" d="M13.5 2 4 13.5h6.5L9 22l10-12h-6.6L13.5 2Z" /></svg>, children: antiLagMenuItems, Badge: AntiLagBadge });
         running = true;
         const s = settings.store;
 

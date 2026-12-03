@@ -9,6 +9,7 @@ import "./styles.css";
 import * as DataStore from "@api/DataStore";
 import { showNotification } from "@api/Notifications";
 import { migratePluginSettings } from "@api/Settings";
+import { addTitleBarButton, removeTitleBarButton, TitleBarOrder,titleBarSettings } from "@api/TitleBarButtons";
 import { UserAreaButton, UserAreaRenderProps } from "@api/UserArea";
 import { Button } from "@components/Button";
 import ErrorBoundary from "@components/ErrorBoundary";
@@ -203,8 +204,15 @@ function GavelIcon({ className }: { className?: string; }) {
     );
 }
 
+function UnseenBadge() {
+    useEvents();
+    return unseen > 0 ? <span className="vc-procord-menu-badge" style={{ background: "#f23f43" }} /> : null;
+}
+
 function HistoryButton({ iconForeground, hideTooltips, nameplate }: UserAreaRenderProps) {
     useEvents();
+    const { groupButtons } = titleBarSettings.use(["groupButtons"]);
+    if (groupButtons) return null;
     return (
         <UserAreaButton
             tooltipText={hideTooltips ? undefined : unseen ? `Who did it: ${unseen} new` : "Who did it"}
@@ -218,7 +226,7 @@ function HistoryButton({ iconForeground, hideTooltips, nameplate }: UserAreaRend
 
 export default definePlugin({
     name: "WhoDidIt",
-    description: "Shows who server muted, deafened, moved or disconnected you, from the server's audit log. Open the history from the button next to your mute and deafen buttons.",
+    description: "Shows who server muted, deafened, moved or disconnected you, from the server's audit log. Open the history from the ProCord menu in the title bar.",
     authors: [Devs.DG],
     tags: ["Voice", "Notifications"],
 
@@ -243,6 +251,11 @@ export default definePlugin({
     },
 
     async start() {
+        addTitleBarButton("vc-whodidit", null, TitleBarOrder.WhoDidIt, { label: "Who did it", group: "Tools", icon: GavelIcon, action: openHistory, Badge: UnseenBadge });
         events = (await DataStore.get<WhoEvent[]>(KEY)) ?? [];
+    },
+
+    stop() {
+        removeTitleBarButton("vc-whodidit");
     }
 });

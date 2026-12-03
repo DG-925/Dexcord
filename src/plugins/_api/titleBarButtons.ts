@@ -4,6 +4,9 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
+import "./titleBarButtons.css";
+
+import { titleBarSettings } from "@api/TitleBarButtons";
 import { Devs } from "@utils/constants";
 import definePlugin from "@utils/types";
 
@@ -12,6 +15,7 @@ export default definePlugin({
     description: "API to add buttons to the title bar in a fixed order",
     authors: [Devs.DG],
     required: true,
+    settings: titleBarSettings,
 
     patches: [
         {

@@ -84,7 +84,7 @@ const settings = definePluginSettings({
     },
     titleBarButton: {
         type: OptionType.BOOLEAN,
-        description: "Show a status button with a coloured dot in the title bar.",
+        description: "Show Discord status in the title bar, or in the ProCord menu when buttons are grouped.",
         default: true,
         onChange: (show: boolean) => show ? addButton() : removeTitleBarButton("vc-discord-status")
     }
@@ -299,14 +299,34 @@ function StatusButton() {
     return <HeaderBarIcon onClick={openStatus} tooltip={summary ? `Discord status: ${summary.status.description}` : failed ? "Discord status: couldn't check" : "Discord status"} icon={Icon} />;
 }
 
+function PulseIcon() {
+    return (
+        <svg width="18" height="18" viewBox="0 0 24 24">
+            <path fill="currentColor" d="M3 12h3.5l2-5 3.5 10 2.5-7 1.5 2H21v2h-4l-1-1.3L12 21 8.5 11 7.8 14H3z" />
+        </svg>
+    );
+}
+
+// The dot on the ProCord menu button, only while Discord has problems
+function StatusBadge() {
+    const indicator = useStatus(s => s.summary?.status.indicator);
+    return indicator && indicator !== "none" ? <span className="vc-procord-menu-badge" style={{ background: COLORS[indicator] }} /> : null;
+}
+
 function addButton() {
-    addTitleBarButton("vc-discord-status", ErrorBoundary.wrap(StatusButton, { noop: true }), TitleBarOrder.DiscordStatus);
+    addTitleBarButton("vc-discord-status", ErrorBoundary.wrap(StatusButton, { noop: true }), TitleBarOrder.DiscordStatus, {
+        label: "Discord status",
+        group: "Tools",
+        icon: PulseIcon,
+        action: openStatus,
+        Badge: StatusBadge
+    });
 }
 
 migratePluginSettings("DiscordStatus", "DiscordOutageAlert");
 export default definePlugin({
     name: "DiscordStatus",
-    description: "Shows if Discord is down, which parts are broken, your ping to Discord and planned maintenance, so you know if it's Discord or your internet. Open it from the title bar.",
+    description: "Shows if Discord is down, which parts are broken, your ping to Discord and planned maintenance, so you know if it's Discord or your internet. Open it from the ProCord menu in the title bar.",
     authors: [Devs.DG],
     tags: ["Notifications", "Utility"],
     dependencies: ["TitleBarButtonsAPI"],

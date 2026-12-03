@@ -6,6 +6,7 @@
 
 // Shared title bar button and logout setting for the WhatsApp, Instagram, TikTok and X popup plugins
 
+import type { TitleBarMenuItem } from "@api/TitleBarButtons";
 import { Button } from "@components/Button";
 import ErrorBoundary from "@components/ErrorBoundary";
 import { Paragraph } from "@components/Paragraph";
@@ -41,6 +42,8 @@ function WebAppButton({ name, native, Icon }: { name: string; native: WebAppNati
         />
     );
 }
+
+export const webAppMenu = (name: string, native: WebAppNative, icon: ComponentType): TitleBarMenuItem => ({ label: name, group: "Apps", icon, action: () => native.toggle() });
 
 export function renderWebAppButton(name: string, native: WebAppNative, Icon: ComponentType) {
     return (

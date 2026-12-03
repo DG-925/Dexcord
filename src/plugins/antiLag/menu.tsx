@@ -144,6 +144,28 @@ function AntiLagMenu({ onClose }: { onClose(): void; }) {
     );
 }
 
+// Submenu inside the ProCord menu. A plain function, since Discord's Menu only accepts its own item elements
+export function antiLagMenuItems() {
+    const stats = getLatestSample();
+    return [
+        <Menu.MenuItem key="stats" id="al-stats" label={stats ? `RAM ${fmtMB(stats.ramMB)} · CPU ${Math.round(stats.cpuPercent)}%` : "Loading stats…"} disabled />,
+        <Menu.MenuItem key="dashboard" id="al-dashboard" label="📊 Open Dashboard (charts)" action={openDashboard} />,
+        <Menu.MenuItem key="free-ram" id="al-free-ram" label="Free RAM" action={doFreeRam} />,
+        <Menu.MenuItem key="clear-cache" id="al-clear-cache" label="Clear Cache" action={() => doClearCache(false)} />,
+        <Menu.MenuItem key="deep-clean" id="al-deep-clean" label="Deep Clean (cache + GPU shaders)" action={() => doClearCache(true)} />,
+        <Menu.MenuCheckboxItem key="potato" id="al-potato" label="🥔 Potato Mode (everything on)" checked={settings.store.potatoMode} action={() => settings.store.potatoMode = !settings.store.potatoMode} />,
+        <Menu.MenuItem key="settings" id="al-settings" label="More Settings…" action={() => openPluginModal(plugins.AntiLag)} />
+    ];
+}
+
+// The dot on the ProCord menu button, only while Discord uses more RAM than the warning limit
+export function AntiLagBadge() {
+    const { ramWarningMB } = settings.use(["ramWarningMB"]);
+    useTick(5000);
+    const stats = getLatestSample();
+    return ramWarningMB > 0 && stats && stats.ramMB > ramWarningMB ? <span className="vc-procord-menu-badge" style={{ background: "#f0b232" }} /> : null;
+}
+
 export function AntiLagButton() {
     const buttonRef = useRef(null);
     const [show, setShow] = useState(false);

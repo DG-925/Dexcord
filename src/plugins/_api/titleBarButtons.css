@@ -1,0 +1,14 @@
+.vc-procord-menu-icon {
+    position: relative;
+    display: flex;
+}
+
+.vc-procord-menu-badge {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    width: 8px;
+    height: 8px;
+    border: 2px solid var(--background-base-lowest);
+    border-radius: 50%;
+}

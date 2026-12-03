@@ -6,7 +6,7 @@
 
 import { definePluginSettings } from "@api/Settings";
 import { addTitleBarButton, removeTitleBarButton, TitleBarOrder } from "@api/TitleBarButtons";
-import { logoutSetting, renderWebAppButton } from "@pro/webApps/ui";
+import { logoutSetting, renderWebAppButton, webAppMenu } from "@pro/webApps/ui";
 import { Devs } from "@utils/constants";
 import definePlugin, { PluginNative } from "@utils/types";
 
@@ -33,7 +33,7 @@ export default definePlugin({
     settings,
 
     start() {
-        addTitleBarButton("vc-webapp-X", () => renderWebAppButton("X", Native, Icon), TitleBarOrder.X);
+        addTitleBarButton("vc-webapp-X", () => renderWebAppButton("X", Native, Icon), TitleBarOrder.X, webAppMenu("X", Native, Icon));
     },
 
     stop() {
